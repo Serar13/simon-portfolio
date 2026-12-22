@@ -161,13 +161,23 @@ export default function ProjectCarousel({ projects }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [next, prev]);
 
+  // Buttons, the title link and the action bar keep their normal behaviour.
+  // The big mockup image IS a link too, but it's where people naturally put
+  // their finger, so dragging may start there (a plain tap still opens it).
+  const startsOnControl = (target) => {
+    const control = target.closest("a, button, .carousel-actions, .carousel-controls");
+    return Boolean(control) && !control.classList.contains("carousel-media-link");
+  };
+
+  // After a drag/swipe, swallow the click so it doesn't open the project.
+  const handleMediaClick = (e) => {
+    if (hasMovedRef.current) e.preventDefault();
+  };
+
   // Mouse drag handlers
   const handleMouseDown = (e) => {
     if (e.button !== 0 || isAnimating) return;
-    // Never start drag when interacting with buttons, links, or action bars
-    if (e.target.closest("a, button, .carousel-actions, .carousel-controls")) {
-      return;
-    }
+    if (startsOnControl(e.target)) return;
     setIsDragging(true);
     hasMovedRef.current = false;
     startXRef.current = e.clientX;
@@ -201,9 +211,7 @@ export default function ProjectCarousel({ projects }) {
   // Touch swipe handlers
   const handleTouchStart = (e) => {
     if (isAnimating) return;
-    if (e.target.closest("a, button, .carousel-actions, .carousel-controls")) {
-      return;
-    }
+    if (startsOnControl(e.target)) return;
     setIsDragging(true);
     hasMovedRef.current = false;
     isHorizontalSwipeRef.current = false;
@@ -333,6 +341,9 @@ export default function ProjectCarousel({ projects }) {
                     to={`/projects/${project.id}`}
                     className="carousel-media-link"
                     title={`Vezi studiul de caz pentru ${project.title}`}
+                    onClick={handleMediaClick}
+                    onDragStart={(e) => e.preventDefault()}
+                    draggable={false}
                   >
                     <ProjectDualMockup project={project} priority={idx === 1} />
                   </Link>
