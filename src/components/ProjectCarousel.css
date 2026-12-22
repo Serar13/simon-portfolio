@@ -165,6 +165,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
   min-height: 100%;
   padding: 0;
   border: none;
@@ -235,7 +236,8 @@
   }
 
   .carousel-card {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) lets the column shrink below the mockup's min-content width */
+    grid-template-columns: minmax(0, 1fr);
     min-height: auto;
     padding: clamp(18px, 4vw, 28px);
   }

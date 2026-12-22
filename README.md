@@ -1,4 +1,6 @@
-# Rareș Simon — Personal Site
+# SIMON. — Rareș Simon's portfolio
+
+**Live:** https://rares-simon-portfolio-2026.web.app
 
 A cinematic personal brand & portfolio built with **React 19** and **GSAP**,
 deployed on **Firebase Hosting** with a contact form that can email
@@ -22,6 +24,18 @@ npm run dev        # http://localhost:5173
 npm run build      # production build in /dist
 npm test           # unit tests
 ```
+
+## 🟠 Brand — SIMON.
+
+The brand is the **SIMON.** wordmark: the name in Poppins ExtraBold followed by
+an amber dot. It is a personal brand — Rareș Simon always appears next to it.
+
+- `src/components/Wordmark.jsx` — the wordmark used in the navbar and footer
+- `brand/icon.html` — the **S.** app icon / favicon
+- `brand/og.html` — the 1200×630 card shown when the link is shared
+
+After editing `brand/*.html`, regenerate the PNGs in `public/` with
+`bash brand/render.sh` (needs Google Chrome).
 
 ## ✏️ Editing content
 

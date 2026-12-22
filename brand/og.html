@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- SIMON. social share card (1200x630) — shown when the site link is shared
+     on LinkedIn, WhatsApp, Slack, etc. Rendered to PNG by brand/render.sh -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Poppins:wght@600;800&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      .card {
+        position: relative;
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        padding: 84px 96px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #faf6f0;
+        font-family: "Inter", sans-serif;
+        background: radial-gradient(circle at 12% 10%, rgba(229, 138, 60, 0.26), transparent 42%),
+          radial-gradient(circle at 92% 95%, rgba(91, 179, 190, 0.14), transparent 40%),
+          #111113;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(circle at 30% 40%, black 10%, transparent 70%);
+      }
+      .top,
+      .bottom {
+        position: relative;
+      }
+      .eyebrow {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #f5a866;
+      }
+      .wordmark {
+        display: flex;
+        align-items: baseline;
+        margin-top: 18px;
+        font-family: "Poppins", sans-serif;
+        font-weight: 800;
+        font-size: 196px;
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+      }
+      .dot {
+        width: 40px;
+        height: 40px;
+        margin-left: 12px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f5a866 0%, #e58a3c 45%, #c86927 100%);
+        box-shadow: 0 0 40px rgba(229, 138, 60, 0.5);
+      }
+      .name {
+        margin-top: 26px;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 35px;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+      .bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-size: 24px;
+        font-weight: 500;
+        color: rgba(250, 246, 240, 0.62);
+      }
+      .chips {
+        display: flex;
+        gap: 12px;
+      }
+      .chip {
+        padding: 10px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(250, 246, 240, 0.85);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="grid"></div>
+      <div class="top">
+        <div class="eyebrow">Portfolio</div>
+        <div class="wordmark">SIMON<span class="dot"></span></div>
+        <div class="name">Rareș Simon — Software Engineer &amp; Product Builder</div>
+      </div>
+      <div class="bottom">
+        <div class="chips">
+          <span class="chip">Mobile</span>
+          <span class="chip">Web</span>
+          <span class="chip">Product</span>
+        </div>
+        <div>Târgu Mureș, Romania</div>
+      </div>
+    </div>
+  </body>
+</html>

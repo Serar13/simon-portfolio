@@ -194,7 +194,7 @@ function Home() {
             <div className="hero-intro-title" ref={introSimonRef} aria-label="SIMON">
               <svg className="hero-intro-title-svg" viewBox="0 0 1200 260" role="img" aria-hidden="true">
                 <text x="50%" y="50%" textAnchor="middle" dominantBaseline="central">
-                  SIMON
+                  SIMON<tspan className="hero-intro-dot">.</tspan>
                 </text>
               </svg>
             </div>
@@ -219,7 +219,9 @@ function Home() {
               </span>
             )}
             <h1 className="hero-title">
-              <span className="hero-title-main">SIMON</span>
+              <span className="hero-title-main">
+                SIMON<span className="wordmark-dot hero-title-dot" aria-hidden="true" />
+              </span>
               <span className="hero-title-subline">{site.tagline}</span>
             </h1>
             <p className="hero-description">{site.intro}</p>

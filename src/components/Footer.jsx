@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { site, navLinks } from "../data/site";
 import SocialLinks from "./SocialLinks";
+import Wordmark from "./Wordmark";
 import "./Footer.css";
 
 function Footer() {
@@ -23,11 +24,10 @@ function Footer() {
 
         <div className="footer-grid">
           <div className="footer-brand">
-            <div className="footer-brand-top">
-              <span className="navbar-dot" />
-              <span className="footer-brand-name">{site.name}</span>
-            </div>
-            <p className="footer-brand-role">{site.title}</p>
+            <Wordmark className="footer-wordmark" />
+            <p className="footer-brand-role">
+              {site.name} · {site.title}
+            </p>
             <p className="footer-brand-loc">{site.location}</p>
           </div>
 
@@ -54,9 +54,9 @@ function Footer() {
 
         <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} SIMON · {site.name}. All rights reserved.
           </p>
-          <p>Designed &amp; built with ❤️</p>
+          <p>Designed &amp; built by SIMON.</p>
         </div>
       </div>
     </footer>

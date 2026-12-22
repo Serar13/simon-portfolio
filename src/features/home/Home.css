@@ -74,6 +74,11 @@
   letter-spacing: -0.08em;
 }
 
+/* The brand dot of SIMON. in the cinematic intro */
+.hero-intro-title-svg .hero-intro-dot {
+  fill: var(--amber);
+}
+
 .hero-intro-prompt {
   display: inline-flex;
   align-items: center;
@@ -199,6 +204,14 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Brand dot after SIMON — sized to the hero type (base style in Wordmark.css) */
+.hero-title-dot {
+  width: 0.19em;
+  height: 0.19em;
+  margin-left: 0.06em;
+  vertical-align: baseline;
 }
 
 .hero-title-subline {

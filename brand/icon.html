@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- SIMON. app icon — the "S." monogram. Rendered to PNG by brand/render.sh -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 512px;
+        height: 512px;
+        overflow: hidden;
+      }
+      .icon {
+        position: relative;
+        width: 512px;
+        height: 512px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 22% 18%, rgba(229, 138, 60, 0.28), transparent 55%),
+          #111113;
+      }
+      .mark {
+        display: flex;
+        align-items: baseline;
+        font-family: "Poppins", sans-serif;
+        font-weight: 800;
+        font-size: 330px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: #faf6f0;
+        transform: translateY(14px);
+      }
+      .dot {
+        width: 70px;
+        height: 70px;
+        margin-left: 18px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f5a866 0%, #e58a3c 45%, #c86927 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="icon">
+      <div class="mark">S<span class="dot"></span></div>
+    </div>
+  </body>
+</html>

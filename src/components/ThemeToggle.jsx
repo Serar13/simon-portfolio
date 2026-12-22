@@ -20,7 +20,7 @@ export default function ThemeToggle() {
     }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", theme === "light" ? "#f7f6f2" : "#080d14");
+      meta.setAttribute("content", theme === "light" ? "#f7f6f2" : "#111113");
     }
   }, [theme]);
 

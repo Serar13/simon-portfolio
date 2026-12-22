@@ -1,0 +1,22 @@
+/* SIMON. wordmark — scales with font-size; set font-size on the parent/class. */
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.wordmark-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.07em;
+  border-radius: 50%;
+  background: var(--accent-grad);
+  box-shadow: 0 0 0.5em rgba(229, 138, 60, 0.45);
+}

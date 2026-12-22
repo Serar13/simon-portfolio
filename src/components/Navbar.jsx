@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import { site, navLinks } from "../data/site";
 import ThemeToggle from "./ThemeToggle";
+import Wordmark from "./Wordmark";
 import "./Navbar.css";
 
 function Navbar() {
@@ -25,12 +26,9 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner container">
-        <NavLink to="/" className="navbar-brand" aria-label={`${site.name} — home`}>
-          <span className="navbar-dot" />
-          <span className="navbar-title">
-            <span className="navbar-name">{site.name}</span>
-            <span className="navbar-role">{site.role}</span>
-          </span>
+        <NavLink to="/" className="navbar-brand" aria-label={`SIMON — ${site.name}, home`}>
+          <Wordmark className="navbar-wordmark" />
+          <span className="navbar-role">{site.name}</span>
         </NavLink>
 
         <div className="navbar-right">

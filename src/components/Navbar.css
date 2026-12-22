@@ -29,37 +29,20 @@ body.intro-active .navbar {
 .navbar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   text-decoration: none;
 }
 
-.navbar-dot {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--accent-grad);
-  box-shadow: 0 0 16px rgba(229, 138, 60, 0.45);
-  flex-shrink: 0;
+.navbar-wordmark {
+  font-size: 1.45rem;
 }
 
-.navbar-title {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  white-space: nowrap;
-}
-
-.navbar-name {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--text);
-  white-space: nowrap;
-}
-
+/* The person behind the brand — shown next to the mark on wider screens */
 .navbar-role {
+  padding-left: 14px;
+  border-left: 1px solid var(--border-strong);
   font-size: 0.72rem;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-dim);

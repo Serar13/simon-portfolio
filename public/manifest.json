@@ -1,11 +1,11 @@
 {
-  "short_name": "Rareș Simon",
-  "name": "Rareș Simon — Mobile & Web Developer",
+  "short_name": "SIMON.",
+  "name": "SIMON. — Rareș Simon, Software Engineer & Product Builder",
   "icons": [
     {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "favicon-48.png",
+      "type": "image/png",
+      "sizes": "48x48"
     },
     {
       "src": "logo192.png",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#080d14",
-  "background_color": "#080d14"
+  "theme_color": "#111113",
+  "background_color": "#111113"
 }
