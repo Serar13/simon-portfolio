@@ -3,20 +3,29 @@
 // Single source of truth for projects, apps, and platforms.
 // =====================================================================
 
-import teatrulScenaMobile from "../assets/projects/teatrul-scena-mobile.webp";
 import smartStudentMobile from "../assets/projects/smartstudent-mobile.webp";
 import gentsClubMobile from "../assets/projects/gentsclub-mobile.webp";
-import supradioMobile from "../assets/projects/supradio-mobile.webp";
 import cultureNodeMobile from "../assets/projects/culture-node-mobile.webp";
 import vaskmedmegPoster from "../assets/projects/vaskmedmeg/today.webp";
 import vaskmedmegCalendar from "../assets/projects/vaskmedmeg/calendar.webp";
 import vaskmedmegDaily from "../assets/projects/vaskmedmeg/daily.webp";
-import teatrulScenaWeb from "../assets/projects/web/teatrul-scena-desktop.webp";
-import smartStudentsWeb from "../assets/projects/web/smartstudents-desktop.webp";
-import gentsClubWeb from "../assets/projects/web/gents-club-desktop.webp";
-import gentsKidsWeb from "../assets/projects/web/gents-kids-desktop.webp";
-import supradioWeb from "../assets/projects/web/supradio-desktop.webp";
 import cultureNodeWeb from "../assets/projects/web/culture-node-desktop.webp";
+
+// ---- Gallery screenshots (real captures; see tools/capture.mjs) ----
+import teatruWebRepertoriu from "../assets/projects/gallery/teatrul-scena/web-repertoriu.webp";
+import teatruWebDespre from "../assets/projects/gallery/teatrul-scena/web-despre.webp";
+import smartWebHome from "../assets/projects/gallery/smartstudents/web-home.webp";
+import smartWebReduceri from "../assets/projects/gallery/smartstudents/web-reduceri.webp";
+import gentsWebClub from "../assets/projects/gallery/gents-club/web-gentsclub.webp";
+import gentsWebKids from "../assets/projects/gallery/gents-club/web-gentskids.webp";
+import supradioWebHome from "../assets/projects/gallery/supradio/web-home.webp";
+import supradioWebProgram from "../assets/projects/gallery/supradio/web-program.webp";
+import supradioAppLive from "../assets/projects/gallery/supradio/app-live.webp";
+import supradioAppEmisiuni from "../assets/projects/gallery/supradio/app-emisiuni.webp";
+import teatruAppEvents from "../assets/projects/gallery/teatrul-scena/app-events.webp";
+import teatruAppSpectacol from "../assets/projects/gallery/teatrul-scena/app-spectacol.webp";
+import teatruAppRepertoriu from "../assets/projects/gallery/teatrul-scena/app-repertoriu.webp";
+import teatruAppEchipa from "../assets/projects/gallery/teatrul-scena/app-echipa.webp";
 
 export const projects = [
   {
@@ -28,8 +37,8 @@ export const projects = [
     accent: "coral",
     featured: true,
     previewUrl: "teatrulscena.com",
-    desktopImage: teatrulScenaWeb,
-    mobileImage: teatrulScenaMobile,
+    desktopImage: teatruWebRepertoriu,
+    mobileImage: teatruAppEvents,
     description:
       "Ecosistem digital complet pentru Teatrul Scena Târgu Mureș: site web de prezentare și evenimente, aplicație mobilă dedicată pentru public și panou de Web Admin pentru gestiunea spectacolelor și a biletelor.",
     summary:
@@ -62,6 +71,44 @@ export const projects = [
     ],
     tech: ["Site Web", "Mobile App", "Web Admin", "Flutter", "React", "Firebase"],
     links: { live: "https://teatrulscena.com", github: "https://github.com/Serar13" },
+    gallery: [
+      {
+        src: teatruAppEvents,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Events: spectacolul recomandat, filtre pe categorii și lista reprezentațiilor următoare.",
+      },
+      {
+        src: teatruAppSpectacol,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Pagina unui spectacol: dată, sală, distribuție, regie și scenografie, cu notificări și favorite.",
+      },
+      {
+        src: teatruAppRepertoriu,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Repertoriul complet, cu locația și statusul fiecărui spectacol.",
+      },
+      {
+        src: teatruAppEchipa,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Echipa teatrului: actori, staff și autori, fiecare cu profil propriu.",
+      },
+      {
+        src: teatruWebRepertoriu,
+        kind: "desktop",
+        group: "Site web · teatrulscena.com",
+        caption: "Repertoriul: spectacolele din stagiune, cu filtru Repertoire / Archive și versiuni RO, EN, HU.",
+      },
+      {
+        src: teatruWebDespre,
+        kind: "desktop",
+        group: "Site web · teatrulscena.com",
+        caption: "Pagina „Despre”: povestea teatrului, construită în jurul imaginilor de pe scenă.",
+      },
+    ],
   },
   {
     id: "smartstudents",
@@ -72,7 +119,7 @@ export const projects = [
     accent: "cyan",
     featured: true,
     previewUrl: "smartstudent.ro",
-    desktopImage: smartStudentsWeb,
+    desktopImage: smartWebHome,
     mobileImage: smartStudentMobile,
     description:
       "Platformă complexă pentru studenți: site web, aplicație mobilă pentru reduceri și comunitate, panou de Web Admin și software dedicat pentru desktop.",
@@ -83,7 +130,7 @@ export const projects = [
     challenge:
       "Gestiunea a mii de conturi studențești, validarea cupoanelor fără fraudă la comercianți și comunicarea securizată între desktop, web și mobile.",
     solution:
-      "Arhitectură bazată pe backend securizat în .NET și Supabase, cu cod de validare rapid (QR/token) în aplicația Flutter și un utilitar desktop fiabil chiar și în condiții de rețea instabilă.",
+      "Un singur backend Firebase (Auth + Firestore) partajat de toate componentele: aplicația Flutter cu validare rapidă prin QR/token, panoul de Web Admin în React și o aplicație desktop în Electron, fiabilă chiar și când rețeaua e instabilă.",
     deliverables: [
       {
         title: "Aplicație Mobilă Studențească",
@@ -104,12 +151,26 @@ export const projects = [
     ],
     highlights: [
       { label: "Arhitectură", val: "4 Module" },
-      { label: "Bază Date", val: "Supabase & SQL" },
-      { label: "Backend", val: ".NET / C#" },
+      { label: "Backend", val: "Firebase" },
+      { label: "Platforme", val: "iOS, Android, Web, Desktop" },
       { label: "Utilizatori", val: "Comunitate Activă" },
     ],
-    tech: ["Site Web", "Mobile App", "Web Admin", "Soft Desktop", "Flutter", "Supabase", ".NET"],
+    tech: ["Site Web", "Mobile App", "Web Admin", "Soft Desktop", "Flutter", "Firebase", "React", "Electron"],
     links: { live: "https://smartstudent.ro", github: "https://github.com/Serar13" },
+    gallery: [
+      {
+        src: smartWebHome,
+        kind: "desktop",
+        group: "Site web · smartstudent.ro",
+        caption: "Prima pagină: cardul digital de student (și EYCA), descărcarea aplicației și versiuni RO, HU, EN.",
+      },
+      {
+        src: smartWebReduceri,
+        kind: "desktop",
+        group: "Site web · smartstudent.ro",
+        caption: "Reducerile partenerilor, pe categorii, cu punctele XP câștigate la fiecare ofertă.",
+      },
+    ],
   },
   {
     id: "gents-club",
@@ -120,8 +181,8 @@ export const projects = [
     accent: "amber",
     featured: true,
     previewUrl: "gentsclub.ro",
-    desktopImage: gentsClubWeb,
-    desktopImageAlt: gentsKidsWeb,
+    desktopImage: gentsWebClub,
+    desktopImageAlt: gentsWebKids,
     desktopImageAltLabel: "Gent's Kids",
     mobileImage: gentsClubMobile,
     description:
@@ -152,10 +213,24 @@ export const projects = [
       { label: "Locații", val: "2 Concepte" },
       { label: "Rezervări", val: "Instant Booking" },
       { label: "Fidelizare", val: "Digital Points" },
-      { label: "Tehnologie", val: "Flutter & Supabase" },
+      { label: "Tehnologie", val: "Flutter & Firebase" },
     ],
-    tech: ["Site Gent's Club", "Site Gent's Kids", "Aplicație Mobilă Integrată", "Flutter", "Supabase"],
+    tech: ["Site Gent's Club", "Site Gent's Kids", "Aplicație Mobilă Integrată", "Flutter", "Firebase"],
     links: { live: "https://gentsclub.ro", github: "https://github.com/Serar13" },
+    gallery: [
+      {
+        src: gentsWebClub,
+        kind: "desktop",
+        group: "Site web · gentsclub.ro",
+        caption: "Gent's Club: barbershop clasic, cu programare online direct din prima pagină.",
+      },
+      {
+        src: gentsWebKids,
+        kind: "desktop",
+        group: "Site web · gentskids.ro",
+        caption: "Gent's Kids: același sistem de programări, cu o identitate caldă, gândită pentru părinți și copii.",
+      },
+    ],
   },
   {
     id: "supradio",
@@ -165,9 +240,9 @@ export const projects = [
     year: "2024 — Prezent",
     accent: "coral",
     featured: true,
-    previewUrl: "supradio.ro",
-    desktopImage: supradioWeb,
-    mobileImage: supradioMobile,
+    previewUrl: "supradio-77fea.web.app",
+    desktopImage: supradioWebHome,
+    mobileImage: supradioAppEmisiuni,
     description:
       "Radio online și platformă media pentru tineret: streaming audio live 24/7, emisiuni culturale și muzică urbană, website dedicat și aplicație mobilă dedicată pentru ascultători.",
     summary:
@@ -177,7 +252,7 @@ export const projects = [
     challenge:
       "Garantarea unui streaming stabil 24/7, gestionarea întreruperilor de rețea mobilă (reconnect automat) și funcționarea impecabilă a audio-ului în fundal pe iOS și Android cu ecranul blocat.",
     solution:
-      "Player audio custom dezvoltat în Flutter cu handlere native de background audio pentru iOS și Android, completat de un website React cu player persistent și cache inteligent de metadate.",
+      "Player audio custom dezvoltat în Flutter cu handlere native de background audio pentru iOS și Android, completat de un website Flutter Web cu player persistent și cache inteligent de metadate.",
     deliverables: [
       {
         title: "Website cu Player Persistent",
@@ -199,7 +274,33 @@ export const projects = [
       { label: "Comunitate", val: "Urban Youth" },
     ],
     tech: ["Site Web", "Audio Streaming 24/7", "Mobile App", "Flutter", "REST API"],
-    links: { live: "https://supradio.ro", github: "https://github.com/Serar13" },
+    links: { live: "https://supradio-77fea.web.app", github: "https://github.com/Serar13" },
+    gallery: [
+      {
+        src: supradioAppLive,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Player-ul live: stream-ul pornește dintr-un tap, cu chat live pentru ascultători și mini-player persistent.",
+      },
+      {
+        src: supradioAppEmisiuni,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Emisiunile săptămânale, fiecare cu identitate vizuală proprie și orar.",
+      },
+      {
+        src: supradioWebHome,
+        kind: "desktop",
+        group: "Site web · noul site 'SUP Radio",
+        caption: "Noul site: player live, emisiunea în desfășurare și următorul show, cu versiuni RO, HU, EN.",
+      },
+      {
+        src: supradioWebProgram,
+        kind: "desktop",
+        group: "Site web · noul site 'SUP Radio",
+        caption: "Programul săptămânal, filtrat pe zile, și partenerii radioului.",
+      },
+    ],
   },
   {
     id: "the-culture-node",

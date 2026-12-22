@@ -13,6 +13,7 @@ import { projects } from "../../data/projects";
 import usePageMeta from "../../hooks/usePageMeta";
 import ProjectDualMockup from "../../components/ProjectDualMockup";
 import LiveAppDemo from "../../components/LiveAppDemo";
+import ProjectGallery from "../../components/ProjectGallery";
 import "./ProjectDetail.css";
 
 export default function ProjectDetail() {
@@ -115,6 +116,10 @@ export default function ProjectDetail() {
           </div>
         </div>
       </section>
+
+      {project.gallery && project.gallery.length > 0 && (
+        <ProjectGallery items={project.gallery} title={project.title} />
+      )}
 
       {project.demoUrl && (
         <section className="container">
