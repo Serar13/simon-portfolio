@@ -126,34 +126,57 @@
   padding: clamp(48px, 7vw, 80px) var(--page-x);
 }
 
+/* Full-bleed: spans the whole viewport width, not just the 1180px content
+   column, so the glows never get clipped into hard vertical edges. */
 .hero-bg {
   position: absolute;
-  inset: 0;
+  /* reach up under the (translucent) navbar so there's no seam at the top */
+  top: calc(-1 * var(--nav-h));
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  /* fade out towards the bottom so the glow never ends in a straight line */
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
 }
 
+/* Soft glows drawn as radial gradients that fade to fully transparent —
+   no filter: blur(), which clips at box edges and bands on some GPUs. */
 .hero-glow {
   position: absolute;
-  border-radius: 999px;
-  filter: blur(100px);
+  border-radius: 50%;
 }
 
 .hero-glow-one {
-  width: 440px;
-  height: 440px;
-  top: -6%;
-  left: -6%;
-  background: rgba(229, 138, 60, 0.12);
+  width: min(1100px, 90vw);
+  aspect-ratio: 1;
+  top: -35%;
+  left: -18%;
+  background: radial-gradient(
+    closest-side,
+    rgba(229, 138, 60, 0.14),
+    rgba(229, 138, 60, 0.07) 40%,
+    rgba(229, 138, 60, 0.02) 70%,
+    transparent
+  );
 }
 
 .hero-glow-two {
-  width: 480px;
-  height: 480px;
-  right: -6%;
-  bottom: -6%;
-  background: rgba(217, 107, 67, 0.08);
+  width: min(1200px, 95vw);
+  aspect-ratio: 1;
+  right: -22%;
+  bottom: -55%;
+  background: radial-gradient(
+    closest-side,
+    rgba(217, 107, 67, 0.1),
+    rgba(217, 107, 67, 0.05) 40%,
+    rgba(217, 107, 67, 0.015) 70%,
+    transparent
+  );
 }
 
 .hero-grid {
