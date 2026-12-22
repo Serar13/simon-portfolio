@@ -9,8 +9,12 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("theme");
-          var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          // Phones & tablets follow the device; only desktop (wide + mouse)
+          // honours a theme chosen with the toggle. Keep in sync with ThemeToggle.jsx.
+          var isDesktop = window.matchMedia("(min-width: 1025px) and (hover: hover) and (pointer: fine)").matches;
+          var system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          var saved = isDesktop ? localStorage.getItem("theme") : null;
+          var theme = saved === "light" || saved === "dark" ? saved : system;
           document.documentElement.setAttribute("data-theme", theme);
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", theme === "light" ? "#f7f6f2" : "#111113");
