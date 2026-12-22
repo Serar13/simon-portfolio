@@ -1,70 +1,139 @@
-# Getting Started with Create React App
+# Rareș Simon — Personal Site
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A cinematic personal brand & portfolio built with **React 19** and **GSAP**,
+deployed on **Firebase Hosting** with a contact form that can email
+you directly and optionally archive messages in **Firestore**.
 
-## Available Scripts
+## ✨ Features
 
-In the project directory, you can run:
+- Cinematic intro animation (with skip + auto-enter, plays once per session)
+- **Light / dark theme toggle** — remembers your choice, follows system preference, no flash on load
+- Responsive on mobile, tablet and desktop, with a mobile menu
+- Projects showcase, dark-themed résumé, and a working contact form
+- Contact emails delivered directly to Gmail through EmailJS (free tier), with
+  an optional Firestore archive and an email-client fallback
+- Design system in `src/theme.css`, content in `src/data/`
 
-### `npm start`
+## 🧑‍💻 Local development
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build in /dist
+npm test           # unit tests
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## ✏️ Editing content
 
-### `npm test`
+Everything you'll want to change lives in two files — no component edits needed:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- `src/data/site.js` — name, role, email, phone, location, social links
+- `src/data/projects.js` — your projects (set `featured: true` to also show one on the home page)
 
-### `npm run build`
+Your résumé content is in `src/features/resume/Resume.jsx`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## ✉️ Receive contact messages in Gmail — free
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The contact form is ready to send messages directly to
+`raresimon@gmail.com` through [EmailJS](https://www.emailjs.com/). Its free
+plan is enough for a portfolio and does not require running a server or Firebase
+Functions.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Create a free EmailJS account, then add **Gmail** as the email service and
+   sign in with `raresimon@gmail.com`.
+2. Create an email template with these variables in the recipient, reply-to,
+   subject and message fields:
 
-### `npm run eject`
+   ```text
+   To: {{to_email}}
+   Reply-To: {{reply_to}}
+   Subject: {{subject}}
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+   Mesaj de la {{from_name}} ({{reply_to}}):
+   {{message}}
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. Copy the service ID, template ID and public key into `.env`:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+   ```env
+   VITE_EMAILJS_SERVICE_ID=service_...
+   VITE_EMAILJS_TEMPLATE_ID=template_...
+   VITE_EMAILJS_PUBLIC_KEY=...
+   ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. Restart `npm run dev` and send a test message. The free plan has a limit of
+   200 requests per month, which is more than enough for this portfolio.
 
-## Learn More
+Only EmailJS's **public key** is used in the browser. Do not add the EmailJS
+private key to `.env` or the site. If the EmailJS settings are absent, the form
+continues to use the existing Firestore or email-app fallback.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔥 Firebase setup (archive + hosting)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 1. Create the project & database
 
-### Code Splitting
+1. Go to the [Firebase Console](https://console.firebase.google.com/) → **Add project**.
+2. **Build → Firestore Database → Create database** (start in *production* mode).
+3. **Project settings → Your apps → Web app (`</>`)** → register the app and copy the config values.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 2. Add your keys
 
-### Analyzing the Bundle Size
+Copy `.env.example` to `.env` and paste the values from the Firebase config:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+cp .env.example .env
+```
 
-### Making a Progressive Web App
+```env
+VITE_FIREBASE_API_KEY=...
+VITE_FIREBASE_AUTH_DOMAIN=...
+VITE_FIREBASE_PROJECT_ID=...
+VITE_FIREBASE_STORAGE_BUCKET=...
+VITE_FIREBASE_MESSAGING_SENDER_ID=...
+VITE_FIREBASE_APP_ID=...
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+> Until `.env` is filled in, the contact form gracefully falls back to opening
+> the visitor's email client. These keys are safe to expose in a web app —
+> security is enforced by `firestore.rules`.
 
-### Advanced Configuration
+### 3. Deploy
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+npm install -g firebase-tools     # once
+firebase login                    # once
 
-### Deployment
+# associate this checkout with your Firebase project (once per checkout), then:
+firebase use --add
+npm run build
+firebase deploy                   # deploys hosting + Firestore rules
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Your site goes live at `https://<project-id>.web.app`.
 
-### `npm run build` fails to minify
+### 4. Read the messages
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Contact submissions land in the **`messages`** collection in Firestore
+(Console → Firestore Database). They are write-only from the site — nobody can
+read them from the browser, only you in the console.
+
+### 5. Protect the public form before launch
+
+The Firestore rules validate every field and the form includes a basic
+honeypot, but neither is a replacement for abuse protection. Before publishing
+the configured form, enable **Firebase App Check** for the web app and enforce
+it for Cloud Firestore in Firebase Console. This prevents unauthorised scripts
+from using the public Firebase configuration to submit spam directly.
+
+## 🗂 Project structure
+
+```
+src/
+  components/   Navbar, Footer, SocialLinks
+  data/         site.js, projects.js  ← edit these
+  features/     home, projects, resume, contact
+  hooks/        usePageMeta, useScrollReveal
+  layouts/      Layout (nav + footer + scroll-to-top)
+  lib/          firebase.js
+  theme.css     design system (colours, spacing, buttons)
+```

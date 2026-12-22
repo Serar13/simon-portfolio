@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d14" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "light" ? "#f7f6f2" : "#080d14");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <title>Rareș Simon — Software Engineer &amp; Product Builder</title>
+    <meta name="description" content="Rareș Simon — Software Engineer &amp; Product Builder. Construiesc produse mobile și web, platforme .NET și experiențe digitale complete." />
+    <meta name="author" content="Rareș Simon" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rareș Simon — Software Engineer &amp; Product Builder" />
+    <meta property="og:description" content="Produse mobile și web scalabile, construite cu strategie de produs și livrare Agile." />
+    <meta property="og:image" content="/logo512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rareș Simon — Software Engineer &amp; Product Builder" />
+    <meta name="twitter:description" content="Produse mobile și web scalabile, construite cu strategie de produs și livrare Agile." />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <noscript>Ai nevoie de JavaScript activat pentru a folosi acest site.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

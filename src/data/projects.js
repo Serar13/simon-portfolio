@@ -1,0 +1,377 @@
+// =====================================================================
+// PROJECTS — your portfolio pieces.
+// Single source of truth for projects, apps, and platforms.
+// =====================================================================
+
+import teatrulScenaMobile from "../assets/projects/teatrul-scena-mobile.webp";
+import smartStudentMobile from "../assets/projects/smartstudent-mobile.webp";
+import gentsClubMobile from "../assets/projects/gentsclub-mobile.webp";
+import supradioMobile from "../assets/projects/supradio-mobile.webp";
+import cultureNodeMobile from "../assets/projects/culture-node-mobile.webp";
+import vaskmedmegPoster from "../assets/projects/vaskmedmeg/today.webp";
+import vaskmedmegCalendar from "../assets/projects/vaskmedmeg/calendar.webp";
+import vaskmedmegDaily from "../assets/projects/vaskmedmeg/daily.webp";
+import teatrulScenaWeb from "../assets/projects/web/teatrul-scena-desktop.webp";
+import smartStudentsWeb from "../assets/projects/web/smartstudents-desktop.webp";
+import gentsClubWeb from "../assets/projects/web/gents-club-desktop.webp";
+import gentsKidsWeb from "../assets/projects/web/gents-kids-desktop.webp";
+import supradioWeb from "../assets/projects/web/supradio-desktop.webp";
+import cultureNodeWeb from "../assets/projects/web/culture-node-desktop.webp";
+
+export const projects = [
+  {
+    id: "teatrul-scena",
+    title: "Teatrul Scena",
+    category: "Teatru & Cultură / Ecosistem Digital",
+    role: "Lead Developer · Site, App & WebAdmin",
+    year: "2024 — Prezent",
+    accent: "coral",
+    featured: true,
+    previewUrl: "teatrulscena.com",
+    desktopImage: teatrulScenaWeb,
+    mobileImage: teatrulScenaMobile,
+    description:
+      "Ecosistem digital complet pentru Teatrul Scena Târgu Mureș: site web de prezentare și evenimente, aplicație mobilă dedicată pentru public și panou de Web Admin pentru gestiunea spectacolelor și a biletelor.",
+    summary:
+      "Digitalizarea completă a unei instituții culturale emblematice: de la experiența spectatorilor pe mobil și web, până la gestionarea autonomă a spectacolelor printr-un panou administrativ modern.",
+    story:
+      "Teatrul Scena din Târgu Mureș avea nevoie de o punte modernă între scenă și publicul său. Am conceput și construit un ecosistem digital unificat compus din trei piloni: site-ul oficial pentru promovarea repertoriului, aplicația mobilă prin care spectatorii primesc notificări și își rezervă locurile, și panoul de administrare prin care echipa teatrului actualizează programul în timp real fără cunoștințe tehnice.",
+    challenge:
+      "Nevoia de a sincroniza instant spectacolele, locurile și modificările de program între web, aplicația mobilă și sistemul intern de gestiune, oferind în același timp o interfață demnă de o instituție artistică.",
+    solution:
+      "Am ales Flutter pentru aplicația mobilă pentru a asigura o experiență fluidă și identică pe iOS și Android dintr-un singur codebase. Web-ul și panoul administrativ comunică în timp real prin Firebase, asigurând latență zero la actualizările de repertoriu.",
+    deliverables: [
+      {
+        title: "Site Web Oficial & Repertoar",
+        desc: "Design responsive, prezentarea stagiunii, programul lunar și pagini dedicate fiecărui spectacol.",
+      },
+      {
+        title: "Aplicație Mobilă (iOS & Android)",
+        desc: "Repertoar interactiv, notificări push pentru premiere, detalii distribuție și acces rapid la bilete.",
+      },
+      {
+        title: "Panou Web Admin",
+        desc: "Control complet asupra spectacolelor, biletelor, galeriei foto și notificărilor trimise publicului.",
+      },
+    ],
+    highlights: [
+      { label: "Componente", val: "3 Sisteme" },
+      { label: "Sincronizare", val: "Timp Real" },
+      { label: "Platforme", val: "iOS, Android, Web" },
+      { label: "Status", val: "În Producție" },
+    ],
+    tech: ["Site Web", "Mobile App", "Web Admin", "Flutter", "React", "Firebase"],
+    links: { live: "https://teatrulscena.com", github: "https://github.com/Serar13" },
+  },
+  {
+    id: "smartstudents",
+    title: "SmartStudents",
+    category: "EduTech & Comunitate Studențească",
+    role: "Full-Stack & Mobile Developer",
+    year: "2024 — Prezent",
+    accent: "cyan",
+    featured: true,
+    previewUrl: "smartstudent.ro",
+    desktopImage: smartStudentsWeb,
+    mobileImage: smartStudentMobile,
+    description:
+      "Platformă complexă pentru studenți: site web, aplicație mobilă pentru reduceri și comunitate, panou de Web Admin și software dedicat pentru desktop.",
+    summary:
+      "O platformă all-in-one construită pentru mediul universitar: conectează studenții cu beneficii, evenimente și reduceri locale prin aplicație mobilă, web și aplicație desktop pentru operatori.",
+    story:
+      "SmartStudents a fost gândit pentru a rezolva fragmentarea beneficiilor și informațiilor destinate studenților. Proiectul include aplicația mobilă pe care studenții o folosesc zilnic pentru reduceri și evenimente, portalul web de informare, panoul de control pentru parteneri comerciali și un software desktop creat special pentru validarea rapidă a beneficiilor la punctele de acces.",
+    challenge:
+      "Gestiunea a mii de conturi studențești, validarea cupoanelor fără fraudă la comercianți și comunicarea securizată între desktop, web și mobile.",
+    solution:
+      "Arhitectură bazată pe backend securizat în .NET și Supabase, cu cod de validare rapid (QR/token) în aplicația Flutter și un utilitar desktop fiabil chiar și în condiții de rețea instabilă.",
+    deliverables: [
+      {
+        title: "Aplicație Mobilă Studențească",
+        desc: "Portofel de reduceri, card digital de student, feed de evenimente academice și noutăți din campus.",
+      },
+      {
+        title: "Portal Web de Comunitate",
+        desc: "Prezentarea rețelei de parteneri, ghidul bobocilor și înscrierea comercianților parteneri.",
+      },
+      {
+        title: "Web Admin & Analiză Date",
+        desc: "Dashboard centralizat pentru monitorizarea campaniilor, metrici de utilizare și aprobarea ofertelor.",
+      },
+      {
+        title: "Software Desktop dedicat",
+        desc: "Aplicație desktop de mare viteză pentru operatori și puncte partenere de scanare.",
+      },
+    ],
+    highlights: [
+      { label: "Arhitectură", val: "4 Module" },
+      { label: "Bază Date", val: "Supabase & SQL" },
+      { label: "Backend", val: ".NET / C#" },
+      { label: "Utilizatori", val: "Comunitate Activă" },
+    ],
+    tech: ["Site Web", "Mobile App", "Web Admin", "Soft Desktop", "Flutter", "Supabase", ".NET"],
+    links: { live: "https://smartstudent.ro", github: "https://github.com/Serar13" },
+  },
+  {
+    id: "gents-club",
+    title: "Gent's Club & Gent's Kids",
+    category: "Grooming & Booking Ecosystem",
+    role: "Mobile & Web Developer",
+    year: "2024 — Prezent",
+    accent: "amber",
+    featured: true,
+    previewUrl: "gentsclub.ro",
+    desktopImage: gentsClubWeb,
+    desktopImageAlt: gentsKidsWeb,
+    desktopImageAltLabel: "Gent's Kids",
+    mobileImage: gentsClubMobile,
+    description:
+      "Soluție completă pentru salonul de barbering: site web Gent's Club, site web Gent's Kids și aplicație mobilă unificată pentru ambele concepte, cu sistem de programări online și fidelizare.",
+    summary:
+      "Ecosistem digital premium pentru un brand de grooming în expansiune: două website-uri personalizate de prezentare și o aplicație mobilă integrată cu sistem inteligent de rezervări.",
+    story:
+      "Odată cu lansarea conceptului Gent's Kids dedicat copiilor, salonul Gent's Club a avut nevoie de o identitate digitală unificată, dar care să permită experiențe distincte. Am dezvoltat două platforme web cu stiluri adaptate fiecărui public și o aplicație mobilă centralizată unde clienții își pot alege frizerul favorit, serviciile și intervalul orar în câteva secunde.",
+    challenge:
+      "Crearea unui flux de rezervare fără fricțiune, eliminarea programărilor duble și păstrarea stilului masculin sofisticat pentru salonul clasic alături de cel prietenos pentru Gent's Kids.",
+    solution:
+      "Integrare a unui sistem de calendar în timp real, autentificare rapidă prin număr de telefon sau social login, și push notifications automate pentru reamintirea programărilor.",
+    deliverables: [
+      {
+        title: "Website Gent's Club",
+        desc: "Prezentare servicii, galerie de tunsori, echipa de stiliști și atmosferă de barber shop clasic.",
+      },
+      {
+        title: "Website Gent's Kids",
+        desc: "Design cald și jucăuș dedicat părinților și celor mici, cu detalii despre serviciile adaptate copiilor.",
+      },
+      {
+        title: "Aplicație Mobilă Unificată",
+        desc: "Rezervări în timp real, istoric programări, alegerea stiliștilor și program fidelitate.",
+      },
+    ],
+    highlights: [
+      { label: "Locații", val: "2 Concepte" },
+      { label: "Rezervări", val: "Instant Booking" },
+      { label: "Fidelizare", val: "Digital Points" },
+      { label: "Tehnologie", val: "Flutter & Supabase" },
+    ],
+    tech: ["Site Gent's Club", "Site Gent's Kids", "Aplicație Mobilă Integrată", "Flutter", "Supabase"],
+    links: { live: "https://gentsclub.ro", github: "https://github.com/Serar13" },
+  },
+  {
+    id: "supradio",
+    title: "'SUP Radio (Supradio)",
+    category: "Media Streaming & Urban Radio",
+    role: "Mobile & Web Developer",
+    year: "2024 — Prezent",
+    accent: "coral",
+    featured: true,
+    previewUrl: "supradio.ro",
+    desktopImage: supradioWeb,
+    mobileImage: supradioMobile,
+    description:
+      "Radio online și platformă media pentru tineret: streaming audio live 24/7, emisiuni culturale și muzică urbană, website dedicat și aplicație mobilă dedicată pentru ascultători.",
+    summary:
+      "Platformă modernă de difuzare audio live 24/7: website interactiv și aplicație mobilă optimizată pentru consum redus de baterie și streaming audio neîntrerupt în background.",
+    story:
+      "'SUP Radio este vocea comunității tinere și a muzicii urbane independente. Am construit platforma tehnică astfel încât ascultătorii să aibă acces instant la transmisiunea live de oriunde s-ar afla: în browser sau din aplicația mobilă pe telefon, în mașină sau pe căști, cu afișarea în direct a piesei curente și a moderatorilor.",
+    challenge:
+      "Garantarea unui streaming stabil 24/7, gestionarea întreruperilor de rețea mobilă (reconnect automat) și funcționarea impecabilă a audio-ului în fundal pe iOS și Android cu ecranul blocat.",
+    solution:
+      "Player audio custom dezvoltat în Flutter cu handlere native de background audio pentru iOS și Android, completat de un website React cu player persistent și cache inteligent de metadate.",
+    deliverables: [
+      {
+        title: "Website cu Player Persistent",
+        desc: "Interfață curată, stream audio live, orarul emisiunilor săptămânale și arhivă podcast.",
+      },
+      {
+        title: "Aplicație Mobilă de Streaming",
+        desc: "Background audio playback, notificări live pentru show-uri speciale și control din lockscreen.",
+      },
+      {
+        title: "API de Metadate în Timp Real",
+        desc: "Sincronizare a piesei curente, coperții de album și programului emisiunilor din studio.",
+      },
+    ],
+    highlights: [
+      { label: "Streaming", val: "24/7 Live Audio" },
+      { label: "Playback", val: "Background Mode" },
+      { label: "Latență", val: "Optimizată" },
+      { label: "Comunitate", val: "Urban Youth" },
+    ],
+    tech: ["Site Web", "Audio Streaming 24/7", "Mobile App", "Flutter", "REST API"],
+    links: { live: "https://supradio.ro", github: "https://github.com/Serar13" },
+  },
+  {
+    id: "the-culture-node",
+    title: "The Culture Node",
+    category: "Creative Digital Hub & AI",
+    role: "Fondator & Coordonator Tehnic",
+    year: "2025 — Prezent",
+    accent: "cyan",
+    featured: true,
+    previewUrl: "theculturenode.org",
+    desktopImage: cultureNodeWeb,
+    mobileImage: cultureNodeMobile,
+    description:
+      "Hub digital interdisciplinar fondat în colaborare cu Teatrul Scena și UMFST: conferințe despre Inteligență Artificială, artă digitală, securitate cibernetică și întâlniri Node Talks.",
+    summary:
+      "Punct de convergență între tehnologie, mediul academic și artă: inițiativă interdisciplinară centrată pe dezbateri despre Inteligență Artificială, creativitate computațională și educație digitală.",
+    story:
+      "The Culture Node a luat naștere din dorința de a aduce împreună inginerii de software, cercetătorii din AI și artiștii din Târgu Mureș. În colaborare cu Teatrul Scena și Universitatea UMFST George Emil Palade, hub-ul organizează conferințe, workshop-uri practice și întâlniri tematice Node Talks.",
+    challenge:
+      "Crearea unui spațiu digital și fizic primitor atât pentru ingineri tehnici avansați, cât și pentru oameni de cultură sau studenți dornici să înțeleagă impactul AI-ului.",
+    solution:
+      "Dezvoltarea platformei de informare și comunicare a comunității, completată de materiale vizuale moderne și organizarea întâlnirilor Node Talks cu vorbitori invitați din industrie.",
+    deliverables: [
+      {
+        title: "Platformă & Prezentare Hub",
+        desc: "Manifestul inițiativei, temele de cercetare și calendarul evenimentelor deschise publicului.",
+      },
+      {
+        title: "Conferințe Node Talks",
+        desc: "Format de dezbateri despre Inteligență Artificială, etică în tehnologie, artă generativă și securitate.",
+      },
+      {
+        title: "Comunitate & Colaborări UMFST",
+        desc: "Parteneriate cu cadre universitare și studenți de la masteratul de Inteligență Artificială.",
+      },
+    ],
+    highlights: [
+      { label: "Parteneri", val: "UMFST & Teatru" },
+      { label: "Focus", val: "AI & Artă Digitală" },
+      { label: "Format", val: "Node Talks" },
+      { label: "Public", val: "Interdisciplinar" },
+    ],
+    tech: ["Digital Hub", "Conferințe AI", "Digital Art", "Node Talks", "Community"],
+    links: { live: "https://www.umfst.ro", github: "https://github.com/Serar13" },
+  },
+  {
+    id: "vaskmedmeg",
+    title: "Vaskmedmeg",
+    category: "Lifestyle & Home Routines",
+    role: "Product, Mobile & Web Developer",
+    year: "2025 — Prezent",
+    accent: "cyan",
+    featured: true,
+    previewUrl: "vaskmedmeg · aplicație mobilă",
+    mobileImage: vaskmedmegPoster,
+    demoUrl: "/demos/vaskmedmeg/",
+    demoPoster: vaskmedmegPoster,
+    screenshots: [vaskmedmegPoster, vaskmedmegCalendar, vaskmedmegDaily],
+    description:
+      "Aplicație de rutine pentru casă: transformă organizarea zilnică în pași mici, clari și ușor de urmărit.",
+    summary:
+      "Un companion calm pentru gospodărie, construit în jurul unor planuri zilnice, progres vizibil și obiceiuri sustenabile.",
+    story:
+      "Vaskmedmeg transformă lista copleșitoare de treburi într-un ritm simplu: câteva acțiuni concrete în fiecare zi, organizate pe camere și urmărite prin progresul personal.",
+    challenge:
+      "Crearea unei experiențe suficient de ușoare încât utilizatorul să revină zilnic, fără senzația unui dashboard încărcat sau a unei liste infinite de sarcini.",
+    solution:
+      "Am construit un flux mobile-first cu planul zilei, rutine săptămânale și feedback pozitiv la completare. Demo-ul de mai sus funcționează exclusiv cu date locale de test.",
+    deliverables: [
+      { title: "Planul zilei", desc: "Task-uri scurte, organizate pe camere și marcate direct din aplicație." },
+      { title: "Rutină săptămânală", desc: "O vedere simplă asupra ritmului casei, fără aglomerare vizuală." },
+      { title: "Demo web sigur", desc: "Fără cont, Firebase, notificări, plăți sau date de producție." },
+    ],
+    highlights: [
+      { label: "Platforme", val: "iOS, Android, Web Demo" },
+      { label: "Date", val: "Locale de test" },
+      { label: "Experiență", val: "Mobile-first" },
+      { label: "Status", val: "Demo interactiv" },
+    ],
+    tech: ["Flutter", "Firebase", "GoRouter", "Mobile Product Design"],
+    links: { live: "https://apps.apple.com/ro/app/vaskmedmeg/id6754977872" },
+  },
+  {
+    id: "dotnet-api",
+    title: "Backend Services & APIs",
+    category: "Backend / .NET",
+    role: "Backend Developer",
+    year: "2024 — Prezent",
+    accent: "amber",
+    featured: false,
+    previewUrl: "api.solidd.ro",
+    desktopImage: null,
+    mobileImage: null,
+    description:
+      "Servicii REST și arhitectură de procesare a datelor în .NET / C# care alimentează aplicațiile mobile — API design curat, integrare de sisteme și fluxuri sigure de date.",
+    summary:
+      "Coloana vertebrală de servicii backend pentru aplicațiile mobile: endpoint-uri securizate, optimizare a timpilor de răspuns și arhitectură scalabilă în .NET și SQL.",
+    story:
+      "Fiecare aplicație mobilă rapidă are în spate un sistem de backend robust. Acest proiect centralizează serviciile RESTful și logica de afaceri dezvoltate în .NET/C#, conectate cu baze de date relaționale, mecanisme de caching și protecție a datelor utilizatorilor.",
+    challenge:
+      "Asigurarea timpilor de răspuns sub 100ms pentru cererile mobile chiar și în perioadele de trafic maxim, menținând în același timp integritatea și consistența tranzacțiilor.",
+    solution:
+      "Design bazat pe Clean Architecture în .NET, autentificare securizată bazată pe token-uri JWT și separare clară a responsabilităților pentru întreținere ușoară.",
+    deliverables: [
+      {
+        title: "REST APIs de Înaltă Performanță",
+        desc: "Endpoint-uri optimizate pentru consum pe dispozitive mobile cu payload compact.",
+      },
+      {
+        title: "Baze de Date & Migrări",
+        desc: "Structuri relaționale PostgreSQL / SQL optimizate cu indecși și integritate referențială.",
+      },
+      {
+        title: "Autentificare & Securitate",
+        desc: "Sistem de roluri, autorizare granulară și protecție împotriva abuzului prin rate limiting.",
+      },
+    ],
+    highlights: [
+      { label: "Tehnologie", val: ".NET 8 / C#" },
+      { label: "Timp Răspuns", val: "< 100ms" },
+      { label: "Securitate", val: "JWT & Roles" },
+      { label: "Bază Date", val: "PostgreSQL / SQL" },
+    ],
+    tech: [".NET", "C#", "REST APIs", "SQL", "Supabase"],
+    links: { live: "", github: "https://github.com/Serar13" },
+  },
+  {
+    id: "portfolio",
+    title: "Personal Brand Site",
+    category: "Web / React",
+    role: "Design & Development",
+    year: "2025",
+    accent: "cyan",
+    featured: false,
+    previewUrl: "raressimon.dev",
+    desktopImage: null,
+    mobileImage: null,
+    description:
+      "Acest site personal — branding construit în jurul căldurii vizuale, animațiilor fluide și al interactivității. React, GSAP, carusel infinit și design editorial.",
+    summary:
+      "Portofoliu digital de autor conceput pentru a reflecta personalitatea, calitatea codului și experiența completă în dezvoltarea de produs.",
+    story:
+      "Creat pentru a transmite autenticitate, căldură și profesionalism fără limbaj artificial de AI. Conține carusel infinit personalizat de la zero, prezentare detaliată pe cazuri de studiu și arhitectură responsive fluidă.",
+    challenge:
+      "Găsirea echilibrului perfect între estetică caldă, eleganță minimalistă și performanță tehnică fără framework-uri de UI prefabricate.",
+    solution:
+      "CSS nativ cu variabile de design system, animații cinematice GSAP și randare modulară pe componente React.",
+    deliverables: [
+      {
+        title: "Carusel Infinit Personalizat",
+        desc: "Slider fluid dezvoltat cu gesturi de drag/swipe și sincronizare automată de 5 secunde.",
+      },
+      {
+        title: "Pagini dedicate de Studiu de Caz",
+        desc: "Fiecare proiect beneficiază de o poveste structurată și cadre din sistem.",
+      },
+      {
+        title: "Sistem de Design Cald",
+        desc: "Paletă inspirată din tonuri de cafea de specialitate, ambră și tipografie din fildeș.",
+      },
+    ],
+    highlights: [
+      { label: "Stack", val: "React 19" },
+      { label: "Animații", val: "GSAP & CSS" },
+      { label: "Design", val: "100% Personalizat" },
+      { label: "Deploy", val: "Firebase / Cloud" },
+    ],
+    tech: ["React 19", "GSAP", "CSS Variables", "Firebase"],
+    links: { live: "", github: "https://github.com/Serar13" },
+  },
+];
+
+export const featuredProjects = projects.filter((p) => p.featured);
+
+export default projects;
