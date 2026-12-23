@@ -60,7 +60,9 @@
   --card-solid: #17171a;
   --media-bg: #121215;
 
-  --nav-bg: rgba(17, 17, 19, 0.85);
+  /* Near-opaque so content scrolling underneath never shows through the
+     navbar, even where backdrop-filter blur isn't rendered. */
+  --nav-bg: rgba(17, 17, 19, 0.95);
   --input-bg: rgba(0, 0, 0, 0.25);
   --input-bg-focus: rgba(0, 0, 0, 0.4);
 
@@ -102,7 +104,7 @@
   --card-solid: #ffffff;
   --media-bg: #f4f2ec;
 
-  --nav-bg: rgba(247, 246, 242, 0.82);
+  --nav-bg: rgba(247, 246, 242, 0.95);
   --input-bg: rgba(22, 24, 29, 0.03);
   --input-bg-focus: rgba(22, 24, 29, 0.05);
 

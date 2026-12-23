@@ -219,9 +219,12 @@ export const projects = [
     featured: true,
     previewUrl: "gentsclub.ro",
     desktopImage: gentsWebClub,
-    desktopImageAlt: gentsWebKids,
-    desktopImageAltLabel: "Gent's Kids",
-    mobileImage: gentsAppAcasa,
+    // One browser, two sites: the mockup switches between these tabs.
+    desktopTabs: [
+      { label: "gentsclub.ro", short: "Club", image: gentsWebClub },
+      { label: "gentskids.ro", short: "Kids", image: gentsWebKids },
+    ],
+    mobileImage: gentsAppLocatii,
     description:
       "Soluție completă pentru salonul de barbering: site web Gent's Club, site web Gent's Kids și aplicație mobilă unificată pentru ambele concepte, cu sistem de programări online și fidelizare.",
     summary:

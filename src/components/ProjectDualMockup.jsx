@@ -1,20 +1,52 @@
+import { useEffect, useState } from "react";
 import { FiLock, FiMonitor, FiSmartphone } from "react-icons/fi";
 import "./ProjectDualMockup.css";
+
+const TAB_INTERVAL_MS = 4200;
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function ProjectDualMockup({ project, priority = false }) {
   const {
     title,
     accent = "cyan",
     desktopImage,
-    desktopImageAlt,
-    desktopImageAltLabel,
+    desktopTabs, // [{ label, image }] — one browser, several sites as tabs
     mobileImage,
     previewUrl,
     category,
   } = project;
 
+  const hasTabs = Array.isArray(desktopTabs) && desktopTabs.length > 1;
+  const [activeTab, setActiveTab] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  // Cycle through the sites like someone switching browser tabs.
+  useEffect(() => {
+    if (!hasTabs || paused || prefersReducedMotion()) return undefined;
+    const id = setInterval(
+      () => setActiveTab((i) => (i + 1) % desktopTabs.length),
+      TAB_INTERVAL_MS
+    );
+    return () => clearInterval(id);
+  }, [hasTabs, paused, desktopTabs]);
+
+  // Tabs sit inside the card's link: switch tab without opening the project.
+  const selectTab = (index) => (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setActiveTab(index);
+  };
+
   return (
-    <div className={`dual-mockup dual-mockup--${accent}`}>
+    <div
+      className={`dual-mockup dual-mockup--${accent}`}
+      onMouseEnter={hasTabs ? () => setPaused(true) : undefined}
+      onMouseLeave={hasTabs ? () => setPaused(false) : undefined}
+    >
       {/* Platform Badge */}
       <div className="dual-mockup-badge">
         <span className="badge-icon">
@@ -32,19 +64,54 @@ export default function ProjectDualMockup({ project, priority = false }) {
             <span className="dot dot--yellow" />
             <span className="dot dot--green" />
           </div>
-          <div className="mockup-desktop-url">
-            <FiLock className="url-lock-icon" />
-            <span className="url-text">
-              {previewUrl || `https://${project.id}.dev`}
-            </span>
-          </div>
+          {hasTabs ? (
+            <div className="mockup-tabs">
+              {desktopTabs.map((tab, i) => (
+                <span
+                  key={tab.label}
+                  className={`mockup-tab ${i === activeTab ? "is-active" : ""}`}
+                  onClick={selectTab(i)}
+                  onMouseDown={(e) => e.stopPropagation()}
+                  title={tab.label}
+                >
+                  <FiLock className="url-lock-icon" />
+                  <span className="mockup-tab-label">{tab.label}</span>
+                  {tab.short && (
+                    <span className="mockup-tab-label mockup-tab-label--short">
+                      {tab.short}
+                    </span>
+                  )}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <div className="mockup-desktop-url">
+              <FiLock className="url-lock-icon" />
+              <span className="url-text">
+                {previewUrl || `https://${project.id}.dev`}
+              </span>
+            </div>
+          )}
           <div className="mockup-desktop-actions" aria-hidden="true">
             <span className="action-pill" />
           </div>
         </div>
 
         <div className="mockup-desktop-body">
-          {desktopImage ? (
+          {hasTabs ? (
+            desktopTabs.map((tab, i) => (
+              <img
+                key={tab.label}
+                src={tab.image}
+                alt={i === activeTab ? `${tab.label} — desktop` : ""}
+                aria-hidden={i !== activeTab}
+                className={`mockup-screen-img mockup-desktop-screen-img mockup-tab-img ${
+                  i === activeTab ? "is-active" : ""
+                }`}
+                loading={priority ? "eager" : "lazy"}
+              />
+            ))
+          ) : desktopImage ? (
             <img
               src={desktopImage}
               alt={`${title} Desktop view`}
@@ -84,18 +151,6 @@ export default function ProjectDualMockup({ project, priority = false }) {
                 </div>
               </div>
             </div>
-          )}
-          {desktopImageAlt && (
-            <figure className="mockup-site-inset">
-              <img
-                src={desktopImageAlt}
-                alt={`${desktopImageAltLabel || title} Desktop view`}
-                loading="lazy"
-              />
-              {desktopImageAltLabel && (
-                <figcaption>{desktopImageAltLabel}</figcaption>
-              )}
-            </figure>
           )}
         </div>
       </div>

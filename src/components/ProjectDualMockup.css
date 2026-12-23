@@ -141,44 +141,108 @@
   object-fit: fill;
 }
 
-/* A second web experience can sit over the main desktop capture without
-   competing with the phone mockup (used for the Gent's Club ecosystem). */
-.mockup-site-inset {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 38%;
-  margin: 0;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  border-radius: 8px;
-  background: #101010;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
-  z-index: 2;
+/* ---- Browser tabs: one window, several sites (e.g. Gent's Club + Kids) ---- */
+.mockup-tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+  align-self: stretch;
+  align-items: flex-end;
+  margin-bottom: -10px; /* tabs sit on the bottom edge of the bar */
 }
 
-.mockup-site-inset img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.mockup-site-inset figcaption {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  margin: 0;
-  padding: 3px 6px;
-  border-radius: 999px;
-  background: rgba(7, 9, 13, 0.78);
-  color: #fff;
+.mockup-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 48%;
+  padding: 6px 12px 8px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 9px 9px 0 0;
   font-family: var(--font-sans);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.mockup-tab:hover {
+  color: var(--text-muted);
+}
+
+.mockup-tab.is-active {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.mockup-tab .url-lock-icon {
+  opacity: 0.5;
+  transition: opacity 0.3s var(--ease);
+}
+
+.mockup-tab.is-active .url-lock-icon {
+  opacity: 1;
+}
+
+.mockup-tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mockup-tab-label--short {
+  display: none;
+}
+
+/* Narrow browser frame (phones): short labels, no lock icon */
+.mockup-desktop-bar {
+  container-type: inline-size;
+}
+
+@container (max-width: 280px) {
+  /* The phone overlaps the right of the bar here: drop the window dots and
+     actions so both tabs fit in the visible part. */
+  .mockup-desktop-dots:has(~ .mockup-tabs),
+  .mockup-tabs ~ .mockup-desktop-actions {
+    display: none;
+  }
+
+  .mockup-tabs {
+    gap: 3px;
+  }
+
+  .mockup-tab {
+    max-width: none;
+    padding: 4px 8px 6px;
+    font-size: 0.62rem;
+  }
+
+  .mockup-tab .url-lock-icon,
+  .mockup-tab:has(.mockup-tab-label--short) .mockup-tab-label:not(.mockup-tab-label--short) {
+    display: none;
+  }
+
+  .mockup-tab-label--short {
+    display: inline;
+  }
+}
+
+/* Stacked site captures that cross-fade when the active tab changes */
+.mockup-tab-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+.mockup-tab-img.is-active {
+  opacity: 1;
 }
 
 /* ---- Desktop Fallback UI (when no screenshot image is provided yet) ---- */
