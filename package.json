@@ -19,7 +19,9 @@
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:prerender": "vite build && node tools/prerender.mjs",
+    "deploy": "npm run build:prerender && firebase deploy --only hosting"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.2",

@@ -11,6 +11,7 @@ import {
 } from "react-icons/fi";
 import { projects } from "../../data/projects";
 import usePageMeta from "../../hooks/usePageMeta";
+import { graph, personJsonLd, projectJsonLd } from "../../data/seo";
 import ProjectDualMockup from "../../components/ProjectDualMockup";
 import LiveAppDemo from "../../components/LiveAppDemo";
 import ProjectGallery from "../../components/ProjectGallery";
@@ -25,7 +26,12 @@ export default function ProjectDetail() {
   const nextProject =
     currentIndex !== -1 ? projects[(currentIndex + 1) % projects.length] : null;
 
-  usePageMeta(project ? project.title : "Project");
+  usePageMeta(project ? project.title : "Project", {
+    description: project ? project.summary || project.description : undefined,
+    jsonLd: project
+      ? graph(projectJsonLd(project, `/projects/${project.id}`), personJsonLd)
+      : undefined,
+  });
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });

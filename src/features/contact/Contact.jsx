@@ -6,6 +6,7 @@ import { isEmailJsConfigured, sendContactEmail } from "../../lib/emailjs";
 import { site } from "../../data/site";
 import SocialLinks from "../../components/SocialLinks";
 import usePageMeta from "../../hooks/usePageMeta";
+import { descriptions } from "../../data/seo";
 import "./Contact.css";
 
 const initialForm = {
@@ -18,7 +19,7 @@ const initialForm = {
 const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 function Contact() {
-  usePageMeta("Contact");
+  usePageMeta("Contact", { description: descriptions.contact });
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [error, setError] = useState("");

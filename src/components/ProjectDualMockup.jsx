@@ -88,7 +88,7 @@ export default function ProjectDualMockup({ project, priority = false }) {
             <div className="mockup-desktop-url">
               <FiLock className="url-lock-icon" />
               <span className="url-text">
-                {previewUrl || `https://${project.id}.dev`}
+                {previewUrl || title}
               </span>
             </div>
           )}

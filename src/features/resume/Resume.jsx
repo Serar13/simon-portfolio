@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
 import { site } from "../../data/site";
 import usePageMeta from "../../hooks/usePageMeta";
+import { absoluteUrl, descriptions, graph, personJsonLd } from "../../data/seo";
 import useScrollReveal from "../../hooks/useScrollReveal";
 import "./Resume.css";
 
@@ -162,7 +163,13 @@ function Section({ eyebrow, title, children }) {
 }
 
 function Resume() {
-  usePageMeta("Resume");
+  usePageMeta("Resume", {
+    description: descriptions.resume,
+    jsonLd: graph(
+      { "@type": "ProfilePage", "@id": `${absoluteUrl("/resume")}#page`, mainEntity: { "@id": personJsonLd["@id"] } },
+      personJsonLd
+    ),
+  });
   useScrollReveal([]);
 
   return (

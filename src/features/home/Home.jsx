@@ -6,6 +6,7 @@ import { FiArrowRight } from "react-icons/fi";
 import { site } from "../../data/site";
 import { projects } from "../../data/projects";
 import usePageMeta from "../../hooks/usePageMeta";
+import { descriptions, graph, personJsonLd, websiteJsonLd } from "../../data/seo";
 import ProjectCarousel from "../../components/ProjectCarousel";
 import profilePic from "../../assets/profile.webp";
 import "./Home.css";
@@ -18,7 +19,10 @@ const prefersReducedMotion =
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function Home() {
-  usePageMeta("");
+  usePageMeta("", {
+    description: descriptions.home,
+    jsonLd: graph(personJsonLd, websiteJsonLd),
+  });
 
   // Skip the intro if reduced-motion is on or it already played this session.
   const [introDone, setIntroDone] = useState(() => {

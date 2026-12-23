@@ -23,6 +23,9 @@
         }
       })();
     </script>
+    <!-- Prerendered HTML (for crawlers / AI bots) stays hidden until React mounts,
+         so visitors never see it flash and get replaced. -->
+    <style>#root[data-prerendered]{visibility:hidden}</style>
     <title>SIMON. — Rareș Simon, Software Engineer &amp; Product Builder</title>
     <meta name="description" content="SIMON. — portofoliul lui Rareș Simon, Software Engineer &amp; Product Builder. Construiesc produse mobile și web, platforme .NET și experiențe digitale complete." />
     <meta name="author" content="Rareș Simon" />

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiArrowRight, FiLayers } from "react-icons/fi";
 import { projects } from "../../data/projects";
 import usePageMeta from "../../hooks/usePageMeta";
+import { descriptions } from "../../data/seo";
 import useScrollReveal from "../../hooks/useScrollReveal";
 import ProjectDualMockup from "../../components/ProjectDualMockup";
 import "./Projects.css";
@@ -14,7 +15,7 @@ const FILTERS = [
 ];
 
 function Projects() {
-  usePageMeta("Projects");
+  usePageMeta("Projects", { description: descriptions.projects });
   const [activeFilter, setActiveFilter] = useState("all");
 
   const filteredProjects = useMemo(() => {

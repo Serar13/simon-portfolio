@@ -34,6 +34,8 @@ import teatruAppSpectacol from "../assets/projects/gallery/teatrul-scena/app-spe
 import teatruAppRepertoriu from "../assets/projects/gallery/teatrul-scena/app-repertoriu.webp";
 import teatruAppEchipa from "../assets/projects/gallery/teatrul-scena/app-echipa.webp";
 
+import { site } from "./site";
+
 export const projects = [
   {
     id: "teatrul-scena",
@@ -374,7 +376,7 @@ export const projects = [
     year: "2025 — Prezent",
     accent: "cyan",
     featured: true,
-    previewUrl: "theculturenode.org",
+    previewUrl: "theculturenode-2018a.web.app",
     desktopImage: cultureNodeWeb,
     mobileImage: cultureNodeMobile,
     description:
@@ -408,7 +410,7 @@ export const projects = [
       { label: "Public", val: "Interdisciplinar" },
     ],
     tech: ["Digital Hub", "Conferințe AI", "Digital Art", "Node Talks", "Community"],
-    links: { live: "https://www.umfst.ro", github: "https://github.com/Serar13" },
+    links: { live: "https://theculturenode-2018a.web.app", github: "https://github.com/Serar13" },
   },
   {
     id: "vaskmedmeg",
@@ -455,7 +457,7 @@ export const projects = [
     year: "2024 — Prezent",
     accent: "amber",
     featured: false,
-    previewUrl: "api.solidd.ro",
+    previewUrl: null, // private API — no public domain to show
     desktopImage: null,
     mobileImage: null,
     description:
@@ -499,7 +501,7 @@ export const projects = [
     year: "2025",
     accent: "cyan",
     featured: false,
-    previewUrl: "raressimon.dev",
+    previewUrl: new URL(site.url).host,
     desktopImage: null,
     mobileImage: null,
     description:

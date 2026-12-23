@@ -4,6 +4,9 @@
 // =====================================================================
 
 export const site = {
+  // Canonical origin of the site — change it here when moving to a custom
+  // domain; canonical URLs, sitemap, JSON-LD and llms.txt all derive from it.
+  url: "https://rares-simon-portfolio-2026.web.app",
   name: "Rareș Simon",
   shortName: "Simon",
   role: "Software Engineer & Product Builder",
