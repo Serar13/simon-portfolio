@@ -3,8 +3,6 @@
 // Single source of truth for projects, apps, and platforms.
 // =====================================================================
 
-import smartStudentMobile from "../assets/projects/smartstudent-mobile.webp";
-import gentsClubMobile from "../assets/projects/gentsclub-mobile.webp";
 import cultureNodeMobile from "../assets/projects/culture-node-mobile.webp";
 import vaskmedmegPoster from "../assets/projects/vaskmedmeg/today.webp";
 import vaskmedmegCalendar from "../assets/projects/vaskmedmeg/calendar.webp";
@@ -19,6 +17,15 @@ import smartWebReduceri from "../assets/projects/gallery/smartstudents/web-reduc
 import gentsWebClub from "../assets/projects/gallery/gents-club/web-gentsclub.webp";
 import gentsWebKids from "../assets/projects/gallery/gents-club/web-gentskids.webp";
 import supradioWebHome from "../assets/projects/gallery/supradio/web-home.webp";
+import smartAppAcasa from "../assets/projects/gallery/smartstudents/app-acasa.webp";
+import smartAppReduceri from "../assets/projects/gallery/smartstudents/app-reduceri.webp";
+import smartAppReducere from "../assets/projects/gallery/smartstudents/app-reducere.webp";
+import smartAppCard from "../assets/projects/gallery/smartstudents/app-card.webp";
+import smartAppJoburi from "../assets/projects/gallery/smartstudents/app-joburi.webp";
+import gentsAppLocatii from "../assets/projects/gallery/gents-club/app-locatii.webp";
+import gentsAppAcasa from "../assets/projects/gallery/gents-club/app-acasa.webp";
+import gentsAppProgramare from "../assets/projects/gallery/gents-club/app-programare.webp";
+import gentsAppEchipa from "../assets/projects/gallery/gents-club/app-echipa.webp";
 import supradioWebProgram from "../assets/projects/gallery/supradio/web-program.webp";
 import supradioAppLive from "../assets/projects/gallery/supradio/app-live.webp";
 import supradioAppEmisiuni from "../assets/projects/gallery/supradio/app-emisiuni.webp";
@@ -120,7 +127,7 @@ export const projects = [
     featured: true,
     previewUrl: "smartstudent.ro",
     desktopImage: smartWebHome,
-    mobileImage: smartStudentMobile,
+    mobileImage: smartAppReduceri,
     description:
       "Platformă complexă pentru studenți: site web, aplicație mobilă pentru reduceri și comunitate, panou de Web Admin și software dedicat pentru desktop.",
     summary:
@@ -159,6 +166,36 @@ export const projects = [
     links: { live: "https://smartstudent.ro", github: "https://github.com/Serar13" },
     gallery: [
       {
+        src: smartAppReduceri,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Reducerile partenerilor, pe categorii, cu filtre rapide în bara laterală.",
+      },
+      {
+        src: smartAppReducere,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Detaliul unei oferte: partenerul, adresa, cupoanele rămase și codul QR generat la casă.",
+      },
+      {
+        src: smartAppCard,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Cardul digital de student (cu EYCA), validat live. Numărul cardului e estompat în captură.",
+      },
+      {
+        src: smartAppAcasa,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Acasă: evenimente SmartStudent și din oraș, cu calendar personal.",
+      },
+      {
+        src: smartAppJoburi,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Joburi part-time pentru studenți, cu cerințe, salariu și aplicare din aplicație.",
+      },
+      {
         src: smartWebHome,
         kind: "desktop",
         group: "Site web · smartstudent.ro",
@@ -184,7 +221,7 @@ export const projects = [
     desktopImage: gentsWebClub,
     desktopImageAlt: gentsWebKids,
     desktopImageAltLabel: "Gent's Kids",
-    mobileImage: gentsClubMobile,
+    mobileImage: gentsAppAcasa,
     description:
       "Soluție completă pentru salonul de barbering: site web Gent's Club, site web Gent's Kids și aplicație mobilă unificată pentru ambele concepte, cu sistem de programări online și fidelizare.",
     summary:
@@ -218,6 +255,30 @@ export const projects = [
     tech: ["Site Gent's Club", "Site Gent's Kids", "Aplicație Mobilă Integrată", "Flutter", "Firebase"],
     links: { live: "https://gentsclub.ro", github: "https://github.com/Serar13" },
     gallery: [
+      {
+        src: gentsAppLocatii,
+        kind: "phone",
+        group: "Aplicația mobilă unificată · Luxor & Kids",
+        caption: "O singură aplicație pentru ambele saloane: clientul alege Gents Club Luxor sau Gents Club Kids.",
+      },
+      {
+        src: gentsAppAcasa,
+        kind: "phone",
+        group: "Aplicația mobilă unificată · Luxor & Kids",
+        caption: "Acasă, ca client: programare rapidă, echipa și ghidul aglomerării pe zile și intervale.",
+      },
+      {
+        src: gentsAppProgramare,
+        kind: "phone",
+        group: "Aplicația mobilă unificată · Luxor & Kids",
+        caption: "Programarea: frizerul, serviciul cu preț și durată, ziua și orele libere în timp real.",
+      },
+      {
+        src: gentsAppEchipa,
+        kind: "phone",
+        group: "Aplicația mobilă unificată · Luxor & Kids",
+        caption: "Echipa de frizeri, cu specializări, experiență și program.",
+      },
       {
         src: gentsWebClub,
         kind: "desktop",
