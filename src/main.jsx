@@ -3,14 +3,7 @@ import ReactDOM from "react-dom/client";
 import "./theme.css";
 import App from "./App.jsx";
 import { loadLocale } from "./i18n";
-import {
-  DEFAULT_LOCALE,
-  LANG_STORAGE_KEY,
-  LOCALE_CODES,
-  localizePath,
-  matchBrowserLocale,
-  splitLocale,
-} from "./i18n/config";
+import { LANG_STORAGE_KEY, languageRedirect, splitLocale } from "./i18n/config";
 
 const container = document.getElementById("root");
 
@@ -25,34 +18,29 @@ function Root() {
   return <App />;
 }
 
-// First visit on an English (unprefixed) URL: a language picked earlier wins;
-// otherwise follow the browser's language. Prefixed URLs are never touched,
-// so links shared in a given language always open in that language.
-function preferredLocale() {
-  let saved = null;
+function savedLocale() {
   try {
-    saved = localStorage.getItem(LANG_STORAGE_KEY);
+    return localStorage.getItem(LANG_STORAGE_KEY);
   } catch {
-    /* storage blocked */
+    return null; /* storage blocked */
   }
-  if (LOCALE_CODES.includes(saved)) return saved;
-  return matchBrowserLocale(navigator.languages || [navigator.language]);
 }
 
 async function start() {
-  const { locale, path } = splitLocale(window.location.pathname);
-
-  if (locale === DEFAULT_LOCALE) {
-    const wanted = preferredLocale();
-    if (wanted && wanted !== DEFAULT_LOCALE) {
-      const target = localizePath(path, wanted);
-      if (target !== window.location.pathname) {
-        window.location.replace(target + window.location.search + window.location.hash);
-        return;
-      }
-    }
+  // First visit on an English (unprefixed) URL: a language picked earlier
+  // wins, otherwise the browser's language. Prefixed URLs are never touched,
+  // so links shared in a given language always open in that language.
+  const target = languageRedirect({
+    pathname: window.location.pathname,
+    saved: savedLocale(),
+    languages: navigator.languages || [navigator.language],
+  });
+  if (target) {
+    window.location.replace(target + window.location.search + window.location.hash);
+    return;
   }
 
+  const { locale } = splitLocale(window.location.pathname);
   await loadLocale(locale);
 
   ReactDOM.createRoot(container).render(

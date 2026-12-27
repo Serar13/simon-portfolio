@@ -5,7 +5,7 @@ import de from "./locales/de.js";
 import fr from "./locales/fr.js";
 import es from "./locales/es.js";
 import no from "./locales/no.js";
-import { LOCALE_CODES, localizePath, splitLocale, matchBrowserLocale } from "./config";
+import { LOCALE_CODES, localizePath, splitLocale, matchBrowserLocale, languageRedirect } from "./config";
 import { projects } from "../data/projects";
 
 const others = { ro, hu, de, fr, es, no };
@@ -52,4 +52,20 @@ test("locale paths round-trip", () => {
   expect(splitLocale("/robots")).toEqual({ locale: "en", path: "/robots" });
   expect(matchBrowserLocale(["nb-NO", "en"])).toBe("no");
   expect(matchBrowserLocale(["it-IT"])).toBe("en");
+});
+
+test("first-visit language redirect", () => {
+  const go = (pathname, saved, languages) => languageRedirect({ pathname, saved, languages });
+  expect(go("/projects/x", null, ["ro-RO", "en"])).toBe("/ro/projects/x"); // Romanian browser
+  expect(go("/", null, ["de-DE"])).toBe("/de");
+  expect(go("/", null, ["nb-NO"])).toBe("/no");
+  expect(go("/", null, ["en-US"])).toBeNull(); // English browser stays
+  expect(go("/", null, ["it-IT"])).toBeNull(); // unsupported → English
+  expect(go("/", "en", ["ro-RO"])).toBeNull(); // saved English wins over browser
+  expect(go("/resume", "fr", ["ro-RO"])).toBe("/fr/resume"); // saved choice wins
+  expect(go("/ro/projects", null, ["de-DE"])).toBeNull(); // prefixed URL never touched
+  expect(go("/de", "ro", [])).toBeNull();
+  expect(go("/", "xx", ["en"])).toBeNull(); // garbage in storage is ignored
+  expect(go("/foo", null, ["ro"])).toBe("/ro/foo"); // unknown path: one hop, then 404 (no loop)
+  expect(go("/ro/foo", null, ["ro"])).toBeNull();
 });

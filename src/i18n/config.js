@@ -49,3 +49,14 @@ export function matchBrowserLocale(languages = []) {
 }
 
 export const LANG_STORAGE_KEY = "lang";
+
+// Where a first visit should go, or null to stay. Only English (unprefixed)
+// URLs are redirected: a valid saved choice wins, else the browser language.
+export function languageRedirect({ pathname = "/", saved = null, languages = [] }) {
+  const { locale, path } = splitLocale(pathname);
+  if (locale !== DEFAULT_LOCALE) return null;
+  const wanted = LOCALE_CODES.includes(saved) ? saved : matchBrowserLocale(languages);
+  if (wanted === DEFAULT_LOCALE) return null;
+  const target = localizePath(path, wanted);
+  return target === pathname ? null : target;
+}
