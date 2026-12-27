@@ -131,7 +131,7 @@ async function render(route) {
   // Wait until React has rendered the route (lazy chunks included).
   for (let i = 0; i < 60; i++) {
     const ready = await evaluate(
-      `(() => { const m = document.querySelector('main'); return !!m && m.innerText.trim().length > 200 && !document.querySelector('.page-fallback'); })()`
+      `(() => { const m = document.querySelector('main'); return !!m && (m.innerText.trim().length > 200 || !!document.querySelector('.nf-page')) && !document.querySelector('.page-fallback'); })()`
     );
     if (ready) break;
     await sleep(250);
@@ -187,6 +187,11 @@ try {
     writeFileSync(file, page.html);
   }
 
+  // ---- 404.html (Firebase serves it, with a 404 status, for any unknown URL)
+  const missing = await render("/__not-found__");
+  writeFileSync(join(DIST, "404.html"), missing.html);
+  console.log(`rendered 404.html                    ${missing.title}`);
+
   // ---- sitemap.xml
   const today = new Date().toISOString().slice(0, 10);
   const urlFor = (route) => (route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`);
@@ -227,7 +232,7 @@ try {
       try {
         const g = JSON.parse(block)["@graph"] || [];
         const n = g.find((x) => x["@type"] === "CreativeWork");
-        if (n && n.sameAs) return n.sameAs;
+        if (n && n.sameAs) return [].concat(n.sameAs).join(" · ");
       } catch {}
     }
     return "";

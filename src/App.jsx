@@ -9,6 +9,7 @@ const Projects = lazy(() => import("./features/projects/Projects"));
 const ProjectDetail = lazy(() => import("./features/projects/ProjectDetail"));
 const Resume = lazy(() => import("./features/resume/Resume"));
 const Contact = lazy(() => import("./features/contact/Contact"));
+const NotFound = lazy(() => import("./features/notfound/NotFound"));
 
 function PageFallback() {
   return <div className="page-fallback" aria-busy="true" />;
@@ -25,7 +26,7 @@ function App() {
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/resume" element={<Resume />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </Layout>

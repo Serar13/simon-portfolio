@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -16,13 +16,18 @@ import { graph, personJsonLd, projectJsonLd } from "../../data/seo";
 import ProjectDualMockup from "../../components/ProjectDualMockup";
 import LiveAppDemo from "../../components/LiveAppDemo";
 import ProjectGallery from "../../components/ProjectGallery";
+import NotFound from "../notfound/NotFound";
 import "./ProjectDetail.css";
 
+// Unknown or removed project ids get the real 404 page.
 export default function ProjectDetail() {
   const { id } = useParams();
-  const navigate = useNavigate();
-
   const project = projects.find((p) => p.id === id);
+  if (!project) return <NotFound />;
+  return <ProjectDetailView id={id} project={project} />;
+}
+
+function ProjectDetailView({ id, project }) {
   const currentIndex = projects.findIndex((p) => p.id === id);
   const nextProject =
     currentIndex !== -1 ? projects[(currentIndex + 1) % projects.length] : null;
@@ -37,22 +42,6 @@ export default function ProjectDetail() {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [id]);
-
-  if (!project) {
-    return (
-      <div className="pd-not-found container">
-        <h2>Proiectul nu a fost găsit</h2>
-        <p>Proiectul pe care îl cauți nu există sau a fost mutat.</p>
-        <button
-          type="button"
-          onClick={() => navigate("/projects")}
-          className="btn btn--primary"
-        >
-          <FiArrowLeft /> Înapoi la proiecte
-        </button>
-      </div>
-    );
-  }
 
   return (
     <div className={`pd-page project-accent-${project.accent}`}>

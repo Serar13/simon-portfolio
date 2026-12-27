@@ -10,21 +10,6 @@
   color: var(--text);
 }
 
-.pd-not-found {
-  padding-top: clamp(80px, 12vw, 140px);
-  text-align: center;
-}
-
-.pd-not-found h2 {
-  font-size: 2.2rem;
-  margin-bottom: 12px;
-}
-
-.pd-not-found p {
-  color: var(--text-muted);
-  margin-bottom: 28px;
-}
-
 /* =====================================================================
    TOP HEADER & BREADCRUMBS
    ===================================================================== */
