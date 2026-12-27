@@ -2,7 +2,7 @@ import { useState } from "react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore/lite";
 import { FiMail, FiPhone, FiMapPin, FiSend, FiCheckCircle } from "react-icons/fi";
 import { db, isFirebaseConfigured } from "../../lib/firebase";
-import { isEmailJsConfigured, sendContactEmail } from "../../lib/emailjs";
+import { isContactMailConfigured, sendContactEmail } from "../../lib/contactMail";
 import { site } from "../../data/site";
 import SocialLinks from "../../components/SocialLinks";
 import usePageMeta from "../../hooks/usePageMeta";
@@ -63,9 +63,9 @@ function Contact() {
       message: form.message.trim(),
     };
 
-    // EmailJS sends a notification directly to Rareș's Gmail inbox. Firestore
-    // remains an optional archive, so a database failure never blocks email.
-    if (isEmailJsConfigured) {
+    // Email goes to Rareș's Gmail via his Google Apps Script. Firestore remains
+    // an optional archive, so a database failure never blocks the email.
+    if (isContactMailConfigured) {
       try {
         await sendContactEmail({ ...message, locale });
 
