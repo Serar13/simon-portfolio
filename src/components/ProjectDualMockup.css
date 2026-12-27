@@ -615,6 +615,71 @@
   background: var(--coral);
 }
 
+/* "Ești aici" pin for the portfolio card (the page you're already on). */
+.mockup-you-are-here {
+  position: absolute;
+  top: 6%;
+  left: 4%;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: var(--r-pill);
+  background: var(--accent, #e07a3a);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  transform: rotate(-4deg);
+  animation: you-are-here-bob 2.6s var(--ease) infinite;
+}
+
+.mockup-you-are-here::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: -6px;
+  border: 6px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--accent, #e07a3a);
+}
+
+.mockup-you-are-here-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.mockup-you-are-here-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  animation: you-are-here-ping 1.6s ease-out infinite;
+}
+
+@keyframes you-are-here-bob {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(-4deg) translateY(-4px); }
+}
+
+@keyframes you-are-here-ping {
+  from { transform: scale(0.6); opacity: 1; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mockup-you-are-here,
+  .mockup-you-are-here-dot::after {
+    animation: none;
+  }
+}
+
 /* Website-only projects: no phone, the browser takes the whole stage. */
 .dual-mockup--web-only {
   justify-content: center;

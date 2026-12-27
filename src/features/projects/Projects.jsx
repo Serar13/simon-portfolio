@@ -153,7 +153,7 @@ function Projects() {
                     rel="noreferrer"
                     className="btn btn--ghost"
                   >
-                    Live <FiArrowUpRight />
+                    {project.links.liveLabel || "Live"} <FiArrowUpRight />
                   </a>
                 )}
               </div>

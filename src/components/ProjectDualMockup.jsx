@@ -17,6 +17,7 @@ export default function ProjectDualMockup({ project, priority = false }) {
     desktopTabs, // [{ label, image }] — one browser, several sites as tabs
     mobileImage,
     webOnly = false,
+    youAreHere = false,
     previewUrl,
     category,
   } = project;
@@ -56,6 +57,14 @@ export default function ProjectDualMockup({ project, priority = false }) {
         </span>
         <span>{webOnly ? "Web" : <>Web &amp; Mobile</>}</span>
       </div>
+
+      {/* "You are here" pin, like on a mall map — for the portfolio itself */}
+      {youAreHere && (
+        <span className="mockup-you-are-here" aria-hidden="true">
+          <span className="mockup-you-are-here-dot" />
+          Ești aici
+        </span>
+      )}
 
       {/* Desktop Browser Frame */}
       <div className="mockup-desktop">

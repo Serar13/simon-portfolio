@@ -82,7 +82,7 @@ export default function ProjectDetail() {
                 rel="noreferrer"
                 className="btn btn--primary"
               >
-                {project.links.appStore ? "Vezi website-ul" : "Accesează Live"} <FiArrowUpRight />
+                {project.links.liveLabel || (project.links.appStore ? "Vezi website-ul" : "Accesează Live")} <FiArrowUpRight />
               </a>
             )}
             {project.links.appStore && (

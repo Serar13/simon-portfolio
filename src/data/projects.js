@@ -6,6 +6,8 @@
 import vaskmedmegPoster from "../assets/projects/vaskmedmeg/today.webp";
 import vaskmedmegCalendar from "../assets/projects/vaskmedmeg/calendar.webp";
 import vaskmedmegDaily from "../assets/projects/vaskmedmeg/daily.webp";
+import portfolioDroste from "../assets/projects/gallery/portfolio/web-droste.webp";
+import portfolioDrosteMobile from "../assets/projects/gallery/portfolio/mobile-droste.webp";
 import vaskmedmegWeb from "../assets/projects/gallery/vaskmedmeg/web-home.webp";
 import vaskmedmegWebRutiner from "../assets/projects/gallery/vaskmedmeg/web-rutiner.webp";
 import vaskmedmegWebFav from "../assets/projects/gallery/vaskmedmeg/web-fav.webp";
@@ -523,92 +525,49 @@ export const projects = [
     ],
   },
   {
-    id: "dotnet-api",
-    title: "Backend Services & APIs",
-    category: "Backend / .NET",
-    role: "Backend Developer",
-    year: "2024 — Prezent",
-    accent: "amber",
-    featured: false,
-    previewUrl: null, // private API — no public domain to show
-    desktopImage: null,
-    mobileImage: null,
-    description:
-      "Servicii REST și arhitectură de procesare a datelor în .NET / C# care alimentează aplicațiile mobile — API design curat, integrare de sisteme și fluxuri sigure de date.",
-    summary:
-      "Coloana vertebrală de servicii backend pentru aplicațiile mobile: endpoint-uri securizate, optimizare a timpilor de răspuns și arhitectură scalabilă în .NET și SQL.",
-    story:
-      "Fiecare aplicație mobilă rapidă are în spate un sistem de backend robust. Acest proiect centralizează serviciile RESTful și logica de afaceri dezvoltate în .NET/C#, conectate cu baze de date relaționale, mecanisme de caching și protecție a datelor utilizatorilor.",
-    challenge:
-      "Asigurarea timpilor de răspuns sub 100ms pentru cererile mobile chiar și în perioadele de trafic maxim, menținând în același timp integritatea și consistența tranzacțiilor.",
-    solution:
-      "Design bazat pe Clean Architecture în .NET, autentificare securizată bazată pe token-uri JWT și separare clară a responsabilităților pentru întreținere ușoară.",
-    deliverables: [
-      {
-        title: "REST APIs de Înaltă Performanță",
-        desc: "Endpoint-uri optimizate pentru consum pe dispozitive mobile cu payload compact.",
-      },
-      {
-        title: "Baze de Date & Migrări",
-        desc: "Structuri relaționale PostgreSQL / SQL optimizate cu indecși și integritate referențială.",
-      },
-      {
-        title: "Autentificare & Securitate",
-        desc: "Sistem de roluri, autorizare granulară și protecție împotriva abuzului prin rate limiting.",
-      },
-    ],
-    highlights: [
-      { label: "Tehnologie", val: ".NET 8 / C#" },
-      { label: "Timp Răspuns", val: "< 100ms" },
-      { label: "Securitate", val: "JWT & Roles" },
-      { label: "Bază Date", val: "PostgreSQL / SQL" },
-    ],
-    tech: [".NET", "C#", "REST APIs", "SQL", "Supabase"],
-    links: { live: "", github: "https://github.com/Serar13" },
-  },
-  {
     id: "portfolio",
     title: "Personal Brand Site",
     category: "Web / React",
     role: "Design & Development",
-    year: "2025",
+    year: "2026",
     accent: "cyan",
     featured: false,
+    youAreHere: true, // the joke: this project is the page you are on
     previewUrl: new URL(site.url).host,
-    desktopImage: null,
-    mobileImage: null,
+    desktopImage: portfolioDroste,
+    mobileImage: portfolioDrosteMobile,
     description:
-      "Acest site personal — branding construit în jurul căldurii vizuale, animațiilor fluide și al interactivității. React, GSAP, carusel infinit și design editorial.",
+      "Da, chiar site-ul ăsta. Ești pe el acum, deci demo-ul live rulează deja în tab-ul tău. Brand personal SIMON., construit de la zero în React, cu animații GSAP și light/dark.",
     summary:
-      "Portofoliu digital de autor conceput pentru a reflecta personalitatea, calitatea codului și experiența completă în dezvoltarea de produs.",
+      "Proiectul pe care îl testezi chiar în timp ce citești: un portofoliu construit de la zero, rapid, citibil de Google și de AI-uri, și (sper) suficient de convingător cât să-mi scrii.",
     story:
-      "Creat pentru a transmite autenticitate, căldură și profesionalism fără limbaj artificial de AI. Conține carusel infinit personalizat de la zero, prezentare detaliată pe cazuri de studiu și arhitectură responsive fluidă.",
+      "Aveam nevoie de un loc care să arate ce construiesc fără să sune a CV generic. Așa că l-am construit ca pe un produs: identitate SIMON. cu punctul portocaliu, intro animat, carusel cu swipe, galerii cu capturi reale din aplicații și pagini de studiu de caz pentru fiecare proiect.",
     challenge:
-      "Găsirea echilibrului perfect între estetică caldă, eleganță minimalistă și performanță tehnică fără framework-uri de UI prefabricate.",
+      "Un site plin de animații care să rămână rapid, să meargă la fel de bine pe telefon și pe desktop, și să poată fi citit complet de Google și de asistenții AI, deși e o aplicație React.",
     solution:
-      "CSS nativ cu variabile de design system, animații cinematice GSAP și randare modulară pe componente React.",
+      "React 19 + Vite, CSS nativ cu design tokens pentru light/dark, GSAP pentru animații, pagini pre-randate cu date structurate JSON-LD, sitemap și llms.txt, totul găzduit pe Firebase. Imaginea din browser de mai sus e o captură a acestui card, care conține o captură a acestui card, care conține…",
     deliverables: [
       {
-        title: "Carusel Infinit Personalizat",
-        desc: "Slider fluid dezvoltat cu gesturi de drag/swipe și sincronizare automată de 5 secunde.",
+        title: "Identitate SIMON.",
+        desc: "Wordmark, iconițe, imagine de share și un intro animat care se termină în hero.",
       },
       {
-        title: "Pagini dedicate de Studiu de Caz",
-        desc: "Fiecare proiect beneficiază de o poveste structurată și cadre din sistem.",
+        title: "Studii de caz cu capturi reale",
+        desc: "Fiecare proiect are poveste, provocare, soluție și galerie cu ecrane reale din aplicații și site-uri.",
       },
       {
-        title: "Sistem de Design Cald",
-        desc: "Paletă inspirată din tonuri de cafea de specialitate, ambră și tipografie din fildeș.",
+        title: "SEO & AEO",
+        desc: "Pagini pre-randate, meta per pagină, JSON-LD, sitemap, robots.txt și llms.txt pentru Google și ChatGPT.",
       },
     ],
     highlights: [
-      { label: "Stack", val: "React 19" },
-      { label: "Animații", val: "GSAP & CSS" },
-      { label: "Design", val: "100% Personalizat" },
-      { label: "Deploy", val: "Firebase / Cloud" },
+      { label: "Stack", val: "React 19 & Vite" },
+      { label: "Animații", val: "GSAP" },
+      { label: "Teme", val: "Light & Dark" },
+      { label: "Status", val: "Ești pe el 👋" },
     ],
-    tech: ["React 19", "GSAP", "CSS Variables", "Firebase"],
-    links: { live: "", github: "https://github.com/Serar13" },
+    tech: ["React 19", "Vite", "GSAP", "CSS Variables", "Firebase", "SEO"],
+    links: { live: site.url, liveLabel: "Ești deja aici", github: "https://github.com/Serar13/simon-portfolio" },
   },
 ];
 
