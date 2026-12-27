@@ -421,7 +421,7 @@ export default {
         org: "Solid Development RO, Târgu Mureș, Rumänien",
         points: [
           "Entwicklung und Wartung plattformübergreifender Mobile- und Web-Apps mit Flutter, React Native und React auf Firebase (Auth, Datenbank, Messaging) sowie .NET-Backend-Services (API-Design, Datenverarbeitung, Systemintegration).",
-          "Veröffentlichung und Wartung produktiver Apps im App Store, darunter Aeros Mobile, Spot Mobile Manager und HALE / HALE-INNOVA.",
+          "Veröffentlichung und Wartung produktiver Kunden-Apps des Unternehmens im App Store.",
           "Umsetzung neuer Funktionen und Fehlerbehebungen nach Kundenanforderungen, inklusive Schätzung, Ticketing und Priorisierung.",
           "Als Projektmanager: Anforderungen erheben und Umfang mit Kunden abstimmen, Sprints und Liefertermine planen, mit UI/UX-Designern zusammenarbeiten und Spezifikationen und Dokumentation pflegen.",
         ],

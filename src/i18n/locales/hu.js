@@ -430,7 +430,7 @@ export default {
         org: "Solid Development RO, Marosvásárhely, Románia",
         points: [
           "Többplatformos mobil- és webalkalmazásokat fejlesztek és tartok karban Flutterrel, React Native-vel és Reacttel, Firebase-en (hitelesítés, adatbázis, üzenetküldés), valamint .NET háttérszolgáltatásokat (API-tervezés, adatfeldolgozás, rendszerintegráció).",
-          "Éles alkalmazásokat teszek közzé és tartok karban az App Store-ban, többek között az Aeros Mobile-t, a Spot Mobile Managert és a HALE / HALE-INNOVA alkalmazást.",
+          "A cég ügyfeleinek éles alkalmazásait teszem közzé és tartom karban az App Store-ban.",
           "Új funkciókat és javításokat szállítok az ügyfél igényei alapján, becsléssel, jegykezeléssel és priorizálással.",
           "Projektmenedzserként: összegyűjtöm az igényeket és egyeztetem a terjedelmet az ügyfelekkel, megtervezem a sprinteket és a határidőket, együttműködöm a UI/UX tervezőkkel, és naprakészen tartom a specifikációt és a dokumentációt.",
         ],
