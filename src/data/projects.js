@@ -6,6 +6,7 @@
 import vaskmedmegPoster from "../assets/projects/vaskmedmeg/today.webp";
 import vaskmedmegCalendar from "../assets/projects/vaskmedmeg/calendar.webp";
 import vaskmedmegDaily from "../assets/projects/vaskmedmeg/daily.webp";
+import vaskmedmegWeb from "../assets/projects/web/vaskmedmeg-desktop.webp";
 import cultureNodeWeb from "../assets/projects/web/culture-node-desktop.webp";
 
 // ---- Gallery screenshots (real captures; see tools/capture.mjs) ----
@@ -419,7 +420,8 @@ export const projects = [
     year: "2025 — Prezent",
     accent: "cyan",
     featured: true,
-    previewUrl: "vaskmedmeg · aplicație mobilă",
+    previewUrl: "ralunorvegia.web.app",
+    desktopImage: vaskmedmegWeb,
     mobileImage: vaskmedmegPoster,
     demoUrl: "/demos/vaskmedmeg/",
     demoPoster: vaskmedmegPoster,
