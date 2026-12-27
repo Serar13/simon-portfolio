@@ -82,7 +82,17 @@ export default function ProjectDetail() {
                 rel="noreferrer"
                 className="btn btn--primary"
               >
-                Accesează Live <FiArrowUpRight />
+                {project.links.appStore ? "Vezi website-ul" : "Accesează Live"} <FiArrowUpRight />
+              </a>
+            )}
+            {project.links.appStore && (
+              <a
+                href={project.links.appStore}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn--ghost"
+              >
+                App Store <FiArrowUpRight />
               </a>
             )}
             <Link to="/contact" className="btn btn--ghost">

@@ -88,6 +88,7 @@ export function projectJsonLd(project, path) {
     keywords: project.tech.join(", "),
     inLanguage: "ro",
   };
-  if (project.links && project.links.live) node.sameAs = project.links.live;
+  const same = [project.links?.live, project.links?.appStore].filter(Boolean);
+  if (same.length) node.sameAs = same.length === 1 ? same[0] : same;
   return node;
 }

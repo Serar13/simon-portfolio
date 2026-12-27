@@ -6,7 +6,13 @@
 import vaskmedmegPoster from "../assets/projects/vaskmedmeg/today.webp";
 import vaskmedmegCalendar from "../assets/projects/vaskmedmeg/calendar.webp";
 import vaskmedmegDaily from "../assets/projects/vaskmedmeg/daily.webp";
-import vaskmedmegWeb from "../assets/projects/web/vaskmedmeg-desktop.webp";
+import vaskmedmegWeb from "../assets/projects/gallery/vaskmedmeg/web-home.webp";
+import vaskmedmegWebRutiner from "../assets/projects/gallery/vaskmedmeg/web-rutiner.webp";
+import vaskmedmegWebFav from "../assets/projects/gallery/vaskmedmeg/web-fav.webp";
+import vaskmedmegWebApp from "../assets/projects/gallery/vaskmedmeg/web-app.webp";
+import vaskmedmegWebBlogg from "../assets/projects/gallery/vaskmedmeg/web-blogg.webp";
+import vaskmedmegMwebHome from "../assets/projects/gallery/vaskmedmeg/mweb-home.webp";
+import vaskmedmegMwebButikk from "../assets/projects/gallery/vaskmedmeg/mweb-butikk.webp";
 import cultureNodeWeb from "../assets/projects/web/culture-node-desktop.webp";
 
 // ---- Gallery screenshots (real captures; see tools/capture.mjs) ----
@@ -427,28 +433,94 @@ export const projects = [
     demoPoster: vaskmedmegPoster,
     screenshots: [vaskmedmegPoster, vaskmedmegCalendar, vaskmedmegDaily],
     description:
-      "Aplicație de rutine pentru casă: transformă organizarea zilnică în pași mici, clari și ușor de urmărit.",
+      "Brand norvegian de curățenie: website cu magazin online, blog și resurse gratuite, plus aplicația mobilă care transformă rutinele casei în pași zilnici.",
     summary:
-      "Un companion calm pentru gospodărie, construit în jurul unor planuri zilnice, progres vizibil și obiceiuri sustenabile.",
+      "Un ecosistem complet pentru @vaskmedmeg: website-ul aduce publicul și vinde produsele, iar aplicația mobilă îi ține pe utilizatori în ritm, zi de zi.",
     story:
-      "Vaskmedmeg transformă lista copleșitoare de treburi într-un ritm simplu: câteva acțiuni concrete în fiecare zi, organizate pe camere și urmărite prin progresul personal.",
+      "Vaskmedmeg este brandul Ralucăi Moldovan, curățătoare calificată cu 15 ani de experiență în Norvegia. Am construit ambele fețe ale brandului: website-ul, unde oamenii descoperă rutinele, cumpără produsele și citesc blogul, și aplicația mobilă, care transformă lista copleșitoare de treburi într-un ritm simplu, organizat pe camere și urmărit prin puncte și streak-uri.",
     challenge:
-      "Crearea unei experiențe suficient de ușoare încât utilizatorul să revină zilnic, fără senzația unui dashboard încărcat sau a unei liste infinite de sarcini.",
+      "Website-ul trebuia să vândă și să inspire în același timp, iar aplicația să fie suficient de ușoară încât utilizatorul să revină zilnic, fără senzația unui dashboard încărcat sau a unei liste infinite de sarcini.",
     solution:
-      "Am construit un flux mobile-first cu planul zilei, rutine săptămânale și feedback pozitiv la completare. Demo-ul de mai sus funcționează exclusiv cu date locale de test.",
+      "Pe web: un site editorial, cald, în norvegiană, cu rutinele zilnice și săptămânale, magazin cu pachete și produse, resurse PDF gratuite, blog și o secțiune care duce direct spre aplicație. Pe mobil: un flux mobile-first cu planul zilei, rutine săptămânale și feedback pozitiv la completare. Demo-ul de mai jos funcționează exclusiv cu date locale de test.",
     deliverables: [
-      { title: "Planul zilei", desc: "Task-uri scurte, organizate pe camere și marcate direct din aplicație." },
-      { title: "Rutină săptămânală", desc: "O vedere simplă asupra ritmului casei, fără aglomerare vizuală." },
-      { title: "Demo web sigur", desc: "Fără cont, Firebase, notificări, plăți sau date de producție." },
+      { title: "Website & magazin online", desc: "Prezentarea brandului, pachete și produse cu preț, coș de cumpărături și pagina de contact." },
+      { title: "Blog & resurse gratuite", desc: "Articole, sfaturi și checklist-uri lunare descărcabile, care aduc trafic organic." },
+      { title: "Aplicația mobilă", desc: "Planul zilei pe camere, rutina săptămânală, calendar, puncte și streak-uri pentru toată familia." },
+      { title: "Demo web sigur", desc: "Aplicația poate fi încercată direct aici, fără cont și fără date de producție." },
     ],
     highlights: [
-      { label: "Platforme", val: "iOS, Android, Web Demo" },
-      { label: "Date", val: "Locale de test" },
+      { label: "Platforme", val: "Website, iOS, Android" },
+      { label: "Website", val: "Magazin & Blog" },
+      { label: "Piață", val: "Norvegia" },
       { label: "Experiență", val: "Mobile-first" },
-      { label: "Status", val: "Demo interactiv" },
     ],
-    tech: ["Flutter", "Firebase", "GoRouter", "Mobile Product Design"],
-    links: { live: "https://apps.apple.com/ro/app/vaskmedmeg/id6754977872" },
+    tech: ["Site Web", "React", "Vite", "Flutter", "Firebase", "Mobile App", "E-commerce"],
+    links: {
+      live: "https://ralunorvegia.web.app",
+      appStore: "https://apps.apple.com/ro/app/vaskmedmeg/id6754977872",
+    },
+    gallery: [
+      {
+        src: vaskmedmegWeb,
+        kind: "desktop",
+        group: "Website · ralunorvegia.web.app",
+        caption: "Prima pagină: identitate editorială caldă, cu povestea Ralucăi și un singur pas clar, „Start med gode vaner”.",
+      },
+      {
+        src: vaskmedmegWebRutiner,
+        kind: "desktop",
+        group: "Website · ralunorvegia.web.app",
+        caption: "Sistemul de curățenie: rutina zilnică și planul săptămânal, explicate pas cu pas.",
+      },
+      {
+        src: vaskmedmegWebFav,
+        kind: "desktop",
+        group: "Website · ralunorvegia.web.app",
+        caption: "Magazinul: pachete și produse favorite, cu reduceri și adăugare directă în coș.",
+      },
+      {
+        src: vaskmedmegWebApp,
+        kind: "desktop",
+        group: "Website · ralunorvegia.web.app",
+        caption: "Secțiunea care leagă site-ul de aplicație, cu linkuri spre App Store și Google Play.",
+      },
+      {
+        src: vaskmedmegWebBlogg,
+        kind: "desktop",
+        group: "Website · ralunorvegia.web.app",
+        caption: "Vaskebloggen: articole și sfaturi reale, care aduc trafic organic spre brand.",
+      },
+      {
+        src: vaskmedmegMwebHome,
+        kind: "phone",
+        group: "Website pe telefon",
+        caption: "Același site, adaptat complet pentru telefon.",
+      },
+      {
+        src: vaskmedmegMwebButikk,
+        kind: "phone",
+        group: "Website pe telefon",
+        caption: "Pagina de produs pe mobil: preț, reducere și conținutul pachetului.",
+      },
+      {
+        src: vaskmedmegPoster,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Săptămâna curentă, organizată pe camere, cu streak-ul vizibil sus.",
+      },
+      {
+        src: vaskmedmegDaily,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Sarcinile zilei: câteva acțiuni concrete, bifate direct din aplicație.",
+      },
+      {
+        src: vaskmedmegCalendar,
+        kind: "phone",
+        group: "Aplicația mobilă · iOS & Android",
+        caption: "Calendarul arată progresul lunii dintr-o privire.",
+      },
+    ],
   },
   {
     id: "dotnet-api",
