@@ -37,7 +37,7 @@ export const personJsonLd = {
   alternateName: ["Rares Simon", "SIMON."],
   jobTitle: site.title,
   url: `${site.url}/`,
-  image: shareImage,
+  image: `${site.url}/rares-simon.jpg`, // real photo, for Google's knowledge panel
   email: `mailto:${site.email.toLowerCase()}`,
   address: {
     "@type": "PostalAddress",
