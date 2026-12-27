@@ -6,7 +6,7 @@ import { isEmailJsConfigured, sendContactEmail } from "../../lib/emailjs";
 import { site } from "../../data/site";
 import SocialLinks from "../../components/SocialLinks";
 import usePageMeta from "../../hooks/usePageMeta";
-import { descriptions } from "../../data/seo";
+import { useI18n } from "../../i18n";
 import "./Contact.css";
 
 const initialForm = {
@@ -19,7 +19,8 @@ const initialForm = {
 const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 function Contact() {
-  usePageMeta("Contact", { description: descriptions.contact });
+  const { t, seo, locale } = useI18n();
+  usePageMeta(t("nav.contact"), { description: seo.contact });
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [error, setError] = useState("");
@@ -28,12 +29,12 @@ function Contact() {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const validate = () => {
-    if (!form.name.trim()) return "Please enter your name.";
-    if (!emailRe.test(form.email.trim())) return "Please enter a valid email address.";
+    if (!form.name.trim()) return t("contact.errName");
+    if (!emailRe.test(form.email.trim())) return t("contact.errEmail");
     if (form.subject.trim().length > 200)
-      return "The subject must be 200 characters or fewer.";
+      return t("contact.errSubject");
     if (form.message.trim().length < 10)
-      return "Your message should be at least 10 characters.";
+      return t("contact.errMessage");
     return "";
   };
 
@@ -66,7 +67,7 @@ function Contact() {
     // remains an optional archive, so a database failure never blocks email.
     if (isEmailJsConfigured) {
       try {
-        await sendContactEmail(message);
+        await sendContactEmail({ ...message, locale });
 
         if (isFirebaseConfigured && db) {
           try {
@@ -88,7 +89,7 @@ function Contact() {
       } catch (err) {
         // eslint-disable-next-line no-console
         console.error("[contact] email delivery failed:", err);
-        setError("Nu am putut trimite mesajul. Te rog scrie-mi direct pe email.");
+        setError(t("contact.errSend"));
         setStatus("error");
         return;
       }
@@ -96,7 +97,7 @@ function Contact() {
 
     // Fallback until a mail service is configured: open the visitor's client.
     if (!isFirebaseConfigured || !db) {
-      const subject = encodeURIComponent(form.subject || "Project inquiry");
+      const subject = encodeURIComponent(form.subject || t("contact.defaultSubject"));
       const body = encodeURIComponent(
         `${form.message}\n\n— ${form.name} (${form.email})`
       );
@@ -117,7 +118,7 @@ function Contact() {
     } catch (err) {
       // eslint-disable-next-line no-console
       console.error("[contact] send failed:", err);
-      setError("Something went wrong. Please email me directly.");
+      setError(t("contact.errSend"));
       setStatus("error");
     }
   };
@@ -127,11 +128,10 @@ function Contact() {
       <div className="container contact-grid">
         {/* ---- Left: info ---- */}
         <div className="contact-info-col">
-          <p className="eyebrow eyebrow--accent">Get in touch</p>
-          <h1>Let's build something together.</h1>
+          <p className="eyebrow eyebrow--accent">{t("contact.eyebrow")}</p>
+          <h1>{t("contact.title")}</h1>
           <p className="contact-lead">
-            Have a project, an idea, or just want to say hi? Drop me a message —
-            I usually reply within a day.
+            {t("contact.lead")}
           </p>
 
           <ul className="contact-details">
@@ -165,37 +165,36 @@ function Contact() {
           {status === "success" ? (
             <div className="contact-success">
               <FiCheckCircle className="contact-success-icon" />
-              <h2>Message sent!</h2>
+              <h2>{t("contact.sent")}</h2>
               <p>
-                Thanks for reaching out — I'll get back to you soon. In the
-                meantime, feel free to connect on LinkedIn.
+                {t("contact.sentText")}
               </p>
               <button
                 type="button"
                 className="btn btn--ghost"
                 onClick={() => setStatus("idle")}
               >
-                Send another
+                {t("contact.another")}
               </button>
             </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
               <div className="form-row">
                 <label className="form-field">
-                  <span>Name</span>
+                  <span>{t("contact.name")}</span>
                   <input
                     type="text"
                     name="name"
                     value={form.name}
                     onChange={update}
-                    placeholder="Your name"
+                    placeholder={t("contact.namePh")}
                     autoComplete="name"
                     maxLength={119}
                     required
                   />
                 </label>
                 <label className="form-field">
-                  <span>Email</span>
+                  <span>{t("contact.email")}</span>
                   <input
                     type="email"
                     name="email"
@@ -210,25 +209,25 @@ function Contact() {
               </div>
 
               <label className="form-field">
-                <span>Subject</span>
+                <span>{t("contact.subject")}</span>
                 <input
                   type="text"
                   name="subject"
                   value={form.subject}
                   onChange={update}
-                  placeholder="What's it about?"
+                  placeholder={t("contact.subjectPh")}
                   maxLength={200}
                 />
               </label>
 
               <label className="form-field">
-                <span>Message</span>
+                <span>{t("contact.message")}</span>
                 <textarea
                   name="message"
                   rows={5}
                   value={form.message}
                   onChange={update}
-                  placeholder="Tell me about your project or idea…"
+                  placeholder={t("contact.messagePh")}
                   maxLength={4999}
                   required
                 />
@@ -257,17 +256,10 @@ function Contact() {
                 className="btn btn--primary contact-submit"
                 disabled={status === "sending"}
               >
-                {status === "sending" ? "Sending…" : "Send message"}
+                {status === "sending" ? t("contact.sending") : t("contact.send")}
                 {status !== "sending" && <FiSend />}
               </button>
 
-              {!isEmailJsConfigured && !isFirebaseConfigured && (
-                <p className="contact-hint">
-                  Mesajele se pot trimite direct după ce adaugi configurarea
-                  EmailJS în <code>.env</code>. Până atunci, se deschide
-                  aplicația de email a vizitatorului.
-                </p>
-              )}
             </form>
           )}
         </div>

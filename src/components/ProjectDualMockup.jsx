@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { FiLock, FiMonitor, FiSmartphone } from "react-icons/fi";
+import { useI18n } from "../i18n";
 import "./ProjectDualMockup.css";
 
 const TAB_INTERVAL_MS = 4200;
@@ -10,6 +11,7 @@ const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function ProjectDualMockup({ project, priority = false }) {
+  const { t } = useI18n();
   const {
     title,
     accent = "cyan",
@@ -55,14 +57,14 @@ export default function ProjectDualMockup({ project, priority = false }) {
           <FiMonitor />
           {!webOnly && <FiSmartphone />}
         </span>
-        <span>{webOnly ? "Web" : <>Web &amp; Mobile</>}</span>
+        <span>{webOnly ? t("mockup.web") : t("mockup.webMobile")}</span>
       </div>
 
       {/* "You are here" pin, like on a mall map — for the portfolio itself */}
       {youAreHere && (
         <span className="mockup-you-are-here" aria-hidden="true">
           <span className="mockup-you-are-here-dot" />
-          Ești aici
+          {t("mockup.youAreHere")}
         </span>
       )}
 
@@ -124,7 +126,7 @@ export default function ProjectDualMockup({ project, priority = false }) {
           ) : desktopImage ? (
             <img
               src={desktopImage}
-              alt={`${title} Desktop view`}
+              alt={t("mockup.desktopAlt", { title })}
               className="mockup-screen-img mockup-desktop-screen-img"
               loading={priority ? "eager" : "lazy"}
             />
@@ -176,7 +178,7 @@ export default function ProjectDualMockup({ project, priority = false }) {
           {mobileImage ? (
             <img
               src={mobileImage}
-              alt={`${title} Mobile view`}
+              alt={t("mockup.mobileAlt", { title })}
               className="mockup-screen-img"
               loading={priority ? "eager" : "lazy"}
             />

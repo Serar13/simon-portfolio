@@ -10,33 +10,33 @@ import {
   FiMonitor,
   FiSmartphone,
 } from "react-icons/fi";
-import { projects } from "../../data/projects";
 import usePageMeta from "../../hooks/usePageMeta";
 import { graph, personJsonLd, projectJsonLd } from "../../data/seo";
 import ProjectDualMockup from "../../components/ProjectDualMockup";
 import LiveAppDemo from "../../components/LiveAppDemo";
 import ProjectGallery from "../../components/ProjectGallery";
 import NotFound from "../notfound/NotFound";
+import { useI18n } from "../../i18n";
 import "./ProjectDetail.css";
 
 // Unknown or removed project ids get the real 404 page.
 export default function ProjectDetail() {
   const { id } = useParams();
+  const { projects } = useI18n();
   const project = projects.find((p) => p.id === id);
   if (!project) return <NotFound />;
-  return <ProjectDetailView id={id} project={project} />;
+  return <ProjectDetailView id={id} project={project} projects={projects} />;
 }
 
-function ProjectDetailView({ id, project }) {
+function ProjectDetailView({ id, project, projects }) {
+  const { t, lp, locale } = useI18n();
   const currentIndex = projects.findIndex((p) => p.id === id);
   const nextProject =
     currentIndex !== -1 ? projects[(currentIndex + 1) % projects.length] : null;
 
-  usePageMeta(project ? project.title : "Project", {
-    description: project ? project.summary || project.description : undefined,
-    jsonLd: project
-      ? graph(projectJsonLd(project, `/projects/${project.id}`), personJsonLd)
-      : undefined,
+  usePageMeta(project.title, {
+    description: project.summary || project.description,
+    jsonLd: graph(projectJsonLd(project, lp(`/projects/${project.id}`), locale), personJsonLd),
   });
 
   useEffect(() => {
@@ -48,8 +48,8 @@ function ProjectDetailView({ id, project }) {
       {/* Top Header & Breadcrumbs */}
       <section className="pd-header container">
         <div className="pd-nav-bar">
-          <Link to="/projects" className="pd-back-link">
-            <FiArrowLeft /> Toate proiectele
+          <Link to={lp("/projects")} className="pd-back-link">
+            <FiArrowLeft /> {t("pd.back")}
           </Link>
           <div className="pd-meta-badges">
             <span className="pd-cat-badge">{project.category}</span>
@@ -71,7 +71,7 @@ function ProjectDetailView({ id, project }) {
                 rel="noreferrer"
                 className="btn btn--primary"
               >
-                {project.links.liveLabel || (project.links.appStore ? "Vezi website-ul" : "Accesează Live")} <FiArrowUpRight />
+                {project.links.liveLabel || t("pd.openLive")} <FiArrowUpRight />
               </a>
             )}
             {project.links.appStore && (
@@ -84,8 +84,8 @@ function ProjectDetailView({ id, project }) {
                 App Store <FiArrowUpRight />
               </a>
             )}
-            <Link to="/contact" className="btn btn--ghost">
-              Discută un proiect similar
+            <Link to={lp("/contact")} className="btn btn--ghost">
+              {t("pd.similar")}
             </Link>
           </div>
         </div>
@@ -113,12 +113,12 @@ function ProjectDetailView({ id, project }) {
             <div className="pd-showcase-badge">
               {project.webOnly ? <FiMonitor /> : <FiSmartphone />}
               <span>
-                {project.webOnly ? "Vizualuri din platforma web" : "Vizualuri din aplicație & platformă"}
+                {project.webOnly ? t("pd.visualsWeb") : t("pd.visualsApp")}
               </span>
             </div>
             {project.previewUrl && (
               <span className="pd-domain-badge">
-                Domeniu activ: <strong>{project.previewUrl}</strong>
+                {t("pd.domain")} <strong>{project.previewUrl}</strong>
               </span>
             )}
           </div>
@@ -142,24 +142,24 @@ function ProjectDetailView({ id, project }) {
           <div className="pd-story-col">
             {project.story && (
               <div className="pd-story-block">
-                <span className="pd-block-eyebrow">Povestea Proiectului</span>
-                <h2>Despre Ecosistem</h2>
+                <span className="pd-block-eyebrow">{t("pd.storyEyebrow")}</span>
+                <h2>{t("pd.storyTitle")}</h2>
                 <p>{project.story}</p>
               </div>
             )}
 
             {project.challenge && (
               <div className="pd-story-block">
-                <span className="pd-block-eyebrow">Provocarea</span>
-                <h3>Nevoia Clientului</h3>
+                <span className="pd-block-eyebrow">{t("pd.challengeEyebrow")}</span>
+                <h3>{t("pd.challengeTitle")}</h3>
                 <p>{project.challenge}</p>
               </div>
             )}
 
             {project.solution && (
               <div className="pd-story-block">
-                <span className="pd-block-eyebrow">Soluția Dezvoltată</span>
-                <h3>Abordarea Tehnică &amp; Implementarea</h3>
+                <span className="pd-block-eyebrow">{t("pd.solutionEyebrow")}</span>
+                <h3>{t("pd.solutionTitle")}</h3>
                 <p>{project.solution}</p>
               </div>
             )}
@@ -171,7 +171,7 @@ function ProjectDetailView({ id, project }) {
               <div className="pd-sidebar-card">
                 <div className="pd-card-heading">
                   <FiLayers className="pd-heading-icon" />
-                  <h4>Ce conține ecosistemul</h4>
+                  <h4>{t("pd.deliverables")}</h4>
                 </div>
                 <div className="pd-deliverables-list">
                   {project.deliverables.map((item) => (
@@ -192,7 +192,7 @@ function ProjectDetailView({ id, project }) {
             <div className="pd-sidebar-card">
               <div className="pd-card-heading">
                 <FiCpu className="pd-heading-icon" />
-                <h4>Stack Tehnic &amp; Tehnologii</h4>
+                <h4>{t("pd.stack")}</h4>
               </div>
               <ul className="pd-tech-tags">
                 {project.tech.map((t) => (
@@ -208,16 +208,16 @@ function ProjectDetailView({ id, project }) {
       {nextProject && (
         <section className="pd-next-section container">
           <Link
-            to={`/projects/${nextProject.id}`}
+            to={lp(`/projects/${nextProject.id}`)}
             className="pd-next-card"
           >
             <div className="pd-next-copy">
-              <span className="pd-next-eyebrow">Următorul Proiect</span>
+              <span className="pd-next-eyebrow">{t("pd.next")}</span>
               <h3>{nextProject.title}</h3>
               <p>{nextProject.role}</p>
             </div>
             <div className="pd-next-cta">
-              <span>Vezi Studiul de Caz</span>
+              <span>{t("pd.nextCta")}</span>
               <FiArrowRight />
             </div>
           </Link>

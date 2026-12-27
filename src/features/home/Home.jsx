@@ -4,9 +4,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FiArrowRight } from "react-icons/fi";
 import { site } from "../../data/site";
-import { projects } from "../../data/projects";
 import usePageMeta from "../../hooks/usePageMeta";
-import { descriptions, graph, personJsonLd, websiteJsonLd } from "../../data/seo";
+import { graph, personJsonLd, websiteJsonLd } from "../../data/seo";
+import { useI18n } from "../../i18n";
 import ProjectCarousel from "../../components/ProjectCarousel";
 import profilePic from "../../assets/profile.webp";
 import "./Home.css";
@@ -19,9 +19,10 @@ const prefersReducedMotion =
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function Home() {
+  const { t, lp, locale, seo, site: siteText, projects } = useI18n();
   usePageMeta("", {
-    description: descriptions.home,
-    jsonLd: graph(personJsonLd, websiteJsonLd),
+    description: seo.home,
+    jsonLd: graph(personJsonLd, websiteJsonLd(locale)),
   });
 
   // Skip the intro if reduced-motion is on or it already played this session.
@@ -183,7 +184,7 @@ function Home() {
             </div>
             <div className="hero-intro-prompt" ref={introPromptRef}>
               <span className="hero-prompt-line" />
-              <span className="hero-prompt-text">Scroll or tap to enter</span>
+              <span className="hero-prompt-text">{t("home.enter")}</span>
             </div>
           </div>
         )}
@@ -198,7 +199,7 @@ function Home() {
           <div className="hero-copy" ref={heroCopyRef}>
             {site.available && (
               <span className="hero-kicker hero-badge">
-                <span className="hero-badge-dot" /> Available for work
+                <span className="hero-badge-dot" /> {t("home.available")}
               </span>
             )}
             <h1 className="hero-title">
@@ -207,14 +208,14 @@ function Home() {
               </span>
               <span className="hero-title-subline">{site.tagline}</span>
             </h1>
-            <p className="hero-description">{site.intro}</p>
+            <p className="hero-description">{siteText.intro}</p>
 
             <div className="hero-actions">
-              <Link to="/projects" className="btn btn--primary">
-                View Projects <FiArrowRight />
+              <Link to={lp("/projects")} className="btn btn--primary">
+                {t("home.viewProjects")} <FiArrowRight />
               </Link>
-              <Link to="/contact" className="btn btn--ghost">
-                Let's talk
+              <Link to={lp("/contact")} className="btn btn--ghost">
+                {t("home.talk")}
               </Link>
             </div>
           </div>

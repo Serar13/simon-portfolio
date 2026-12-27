@@ -1,43 +1,30 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiArrowRight, FiLayers } from "react-icons/fi";
-import { projects } from "../../data/projects";
 import usePageMeta from "../../hooks/usePageMeta";
-import { descriptions } from "../../data/seo";
+import { useI18n } from "../../i18n";
 import useScrollReveal from "../../hooks/useScrollReveal";
 import ProjectDualMockup from "../../components/ProjectDualMockup";
 import "./Projects.css";
 
 const FILTERS = [
-  { id: "all", label: "All Work" },
-  { id: "mobile", label: "Mobile Apps" },
-  { id: "ecosystems", label: "Complete Ecosystems" },
+  { id: "all", key: "projects.filterAll" },
+  { id: "mobile", key: "projects.filterMobile" },
+  { id: "ecosystem", key: "projects.filterEco" },
 ];
 
+const matchesFilter = (project, filter) =>
+  filter === "all" || (project.kinds || []).includes(filter);
+
 function Projects() {
-  usePageMeta("Projects", { description: descriptions.projects });
+  const { t, lp, seo, projects } = useI18n();
+  usePageMeta(t("nav.projects"), { description: seo.projects });
   const [activeFilter, setActiveFilter] = useState("all");
 
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === "all") return projects;
-    if (activeFilter === "mobile") {
-      return projects.filter(
-        (p) =>
-          p.tech.some((t) => t.toLowerCase().includes("mobile") || t.toLowerCase().includes("app")) ||
-          p.role.toLowerCase().includes("mobile")
-      );
-    }
-    if (activeFilter === "ecosystems") {
-      return projects.filter(
-        (p) =>
-          p.tech.includes("Web Admin") ||
-          p.tech.includes("Soft Desktop") ||
-          p.category.toLowerCase().includes("ecosistem") ||
-          p.category.toLowerCase().includes("ecosystem")
-      );
-    }
-    return projects;
-  }, [activeFilter]);
+  const filteredProjects = useMemo(
+    () => projects.filter((p) => matchesFilter(p, activeFilter)),
+    [projects, activeFilter]
+  );
 
   useScrollReveal([filteredProjects.length, activeFilter]);
 
@@ -54,12 +41,11 @@ function Projects() {
       <header className="projects-hero container">
         <div className="projects-hero-badge">
           <span className="badge-dot" />
-          <span>Things I've built</span>
+          <span>{t("projects.badge")}</span>
         </div>
-        <h1 className="projects-title">Featured Projects &amp; Ecosystems</h1>
+        <h1 className="projects-title">{t("projects.title")}</h1>
         <p className="projects-lead">
-          Real products built from concept to launch: mobile apps, high-performance web platforms,
-          admin panels, and desktop software for real clients and active communities.
+          {t("projects.lead")}
         </p>
 
         {/* Interactive Filter Pills */}
@@ -73,26 +59,9 @@ function Projects() {
                 onClick={() => setActiveFilter(f.id)}
               >
                 {f.id === "all" && <FiLayers className="filter-icon" />}
-                {f.label}
+                {t(f.key)}
                 <span className="filter-count">
-                  {f.id === "all"
-                    ? projects.length
-                    : f.id === "mobile"
-                    ? projects.filter(
-                        (p) =>
-                          p.tech.some(
-                            (t) =>
-                              t.toLowerCase().includes("mobile") ||
-                              t.toLowerCase().includes("app")
-                          ) || p.role.toLowerCase().includes("mobile")
-                      ).length
-                    : projects.filter(
-                        (p) =>
-                          p.tech.includes("Web Admin") ||
-                          p.tech.includes("Soft Desktop") ||
-                          p.category.toLowerCase().includes("ecosistem") ||
-                          p.category.toLowerCase().includes("ecosystem")
-                      ).length}
+                  {projects.filter((p) => matchesFilter(p, f.id)).length}
                 </span>
               </button>
             ))}
@@ -112,9 +81,9 @@ function Projects() {
             {/* Visual Media Column (Browser + iPhone Dual Mockup) */}
             <div className="project-showcase-media">
               <Link
-                to={`/projects/${project.id}`}
+                to={lp(`/projects/${project.id}`)}
                 className="project-showcase-media-link"
-                title={`Vezi studiul de caz pentru ${project.title}`}
+                title={t("card.caseStudy", { title: project.title })}
               >
                 <ProjectDualMockup project={project} priority={index < 2} />
               </Link>
@@ -128,7 +97,7 @@ function Projects() {
               </div>
 
               <h2 className="project-showcase-title">
-                <Link to={`/projects/${project.id}`}>{project.title}</Link>
+                <Link to={lp(`/projects/${project.id}`)}>{project.title}</Link>
               </h2>
               <p className="project-showcase-role">{project.role}</p>
               <p className="project-showcase-desc">{project.description}</p>
@@ -141,10 +110,10 @@ function Projects() {
 
               <div className="project-showcase-actions">
                 <Link
-                  to={`/projects/${project.id}`}
+                  to={lp(`/projects/${project.id}`)}
                   className="btn btn--primary"
                 >
-                  Vezi Proiectul <FiArrowRight />
+                  {t("card.view")} <FiArrowRight />
                 </Link>
                 {project.links.live && (
                   <a
@@ -153,7 +122,7 @@ function Projects() {
                     rel="noreferrer"
                     className="btn btn--ghost"
                   >
-                    {project.links.liveLabel || "Live"} <FiArrowUpRight />
+                    {project.links.liveLabel || t("card.live")} <FiArrowUpRight />
                   </a>
                 )}
               </div>
@@ -166,14 +135,14 @@ function Projects() {
       <section className="projects-cta">
         <div className="container projects-cta-inner">
           <div className="projects-cta-copy">
-            <p className="eyebrow eyebrow--accent">Open for collaboration</p>
-            <h2>Have an ambitious project in mind?</h2>
+            <p className="eyebrow eyebrow--accent">{t("projects.ctaEyebrow")}</p>
+            <h2>{t("projects.ctaTitle")}</h2>
             <p className="projects-cta-sub">
-              From mobile apps and web platforms to full ecosystems — let's build software people actually use.
+              {t("projects.ctaSub")}
             </p>
           </div>
-          <Link to="/contact" className="btn btn--primary btn--lg">
-            Let's talk <FiArrowRight />
+          <Link to={lp("/contact")} className="btn btn--primary btn--lg">
+            {t("projects.ctaBtn")} <FiArrowRight />
           </Link>
         </div>
       </section>

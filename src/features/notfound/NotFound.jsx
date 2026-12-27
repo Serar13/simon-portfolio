@@ -2,14 +2,14 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import usePageMeta from "../../hooks/usePageMeta";
+import { useI18n } from "../../i18n";
 import "./NotFound.css";
 
 // Shown for unknown URLs and removed projects. On Firebase this page is
 // served as 404.html with a real 404 status, so search engines drop old links.
 export default function NotFound() {
-  usePageMeta("Pagina nu există", {
-    description: "Pagina pe care o cauți nu există sau a fost ștearsă.",
-  });
+  const { t, lp } = useI18n();
+  usePageMeta(t("nf.metaTitle"), { description: t("nf.metaDesc"), alternates: false });
 
   // A missing page must not be indexed or claim a canonical URL.
   useEffect(() => {
@@ -26,17 +26,16 @@ export default function NotFound() {
       <p className="nf-code" aria-hidden="true">
         404<span className="nf-dot" />
       </p>
-      <h1 className="nf-title">Pagina asta nu există.</h1>
+      <h1 className="nf-title">{t("nf.title")}</h1>
       <p className="nf-text">
-        Ori a fost ștearsă, ori linkul are o greșeală. Proiectele care chiar
-        există sunt la un click distanță.
+        {t("nf.text")}
       </p>
       <div className="nf-actions">
-        <Link to="/projects" className="btn btn--primary">
-          Vezi proiectele <FiArrowRight />
+        <Link to={lp("/projects")} className="btn btn--primary">
+          {t("nf.projects")} <FiArrowRight />
         </Link>
-        <Link to="/" className="btn btn--ghost">
-          <FiArrowLeft /> Înapoi acasă
+        <Link to={lp("/")} className="btn btn--ghost">
+          <FiArrowLeft /> {t("nf.home")}
         </Link>
       </div>
     </section>

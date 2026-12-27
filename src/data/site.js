@@ -12,9 +12,7 @@ export const site = {
   role: "Software Engineer & Product Builder",
   title: "Software Engineer & Product Builder",
   tagline: "Software Engineer & Product Builder",
-  intro: "From concept to launch: clean code, polished products.",
-  aboutMe:
-    "IT professional with hands-on experience in software development, product coordination, and Agile project delivery. Experienced in collaborating with cross-functional teams, managing feature prioritization, client communication, sprint planning, and technical delivery for mobile and web applications. Passionate about digital transformation, product strategy, and building scalable technology solutions aligned with business goals.",
+  // intro & aboutMe are translated: see src/i18n/locales/<lang>.js → site.
   location: "Târgu Mureș, Romania",
   email: "Raresimon@gmail.com",
   phone: "(+40) 0753 279 998",
@@ -32,15 +30,15 @@ export const site = {
       href: "https://github.com/Serar13?tab=repositories",
       icon: "github",
     },
-    { label: "X", href: "https://x.com/", icon: "x" },
   ],
 };
 
+// Labels are translation keys (src/i18n/locales/<lang>.js → ui).
 export const navLinks = [
-  { label: "Home", to: "/" },
-  { label: "Projects", to: "/projects" },
-  { label: "Resume", to: "/resume" },
-  { label: "Contact", to: "/contact" },
+  { key: "nav.home", to: "/" },
+  { key: "nav.projects", to: "/projects" },
+  { key: "nav.resume", to: "/resume" },
+  { key: "nav.contact", to: "/contact" },
 ];
 
 export default site;

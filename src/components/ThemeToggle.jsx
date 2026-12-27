@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { FiSun, FiMoon } from "react-icons/fi";
+import { useI18n } from "../i18n";
 
 // "Desktop" = a wide screen driven by a mouse/trackpad. Phones and tablets
 // (including an iPad in landscape, which is wide but touch-driven) don't match.
@@ -32,6 +33,7 @@ function resolveTheme() {
 }
 
 export default function ThemeToggle() {
+  const { t } = useI18n();
   const [theme, setTheme] = useState(resolveTheme);
   const [isDesktop, setIsDesktop] = useState(() => matches(DESKTOP_QUERY));
 
@@ -75,8 +77,8 @@ export default function ThemeToggle() {
       type="button"
       className="theme-toggle"
       onClick={toggle}
-      aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
-      title={theme === "light" ? "Dark mode" : "Light mode"}
+      aria-label={theme === "light" ? t("theme.toDark") : t("theme.toLight")}
+      title={theme === "light" ? t("theme.dark") : t("theme.light")}
     >
       {theme === "light" ? <FiMoon /> : <FiSun />}
     </button>

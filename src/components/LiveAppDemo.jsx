@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { FiMaximize2, FiPlay, FiRefreshCw, FiSmartphone, FiX } from "react-icons/fi";
+import { useI18n } from "../i18n";
 import "./LiveAppDemo.css";
 
 export default function LiveAppDemo({ project }) {
+  const { t } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -28,30 +30,30 @@ export default function LiveAppDemo({ project }) {
   const iframeUrl = `${project.demoUrl}${project.demoUrl.includes("?") ? "&" : "?"}v=${buildKey}`;
 
   return (
-    <section className="live-demo" aria-label={`Demo interactiv ${project.title}`}>
+    <section className="live-demo" aria-label={t("demo.aria", { title: project.title })}>
       <div className="live-demo__heading">
         <div>
-          <span className="live-demo__eyebrow">Experiență interactivă</span>
-          <h2>Încearcă aplicația</h2>
-          <p>O versiune sigură, cu date locale de test.</p>
+          <span className="live-demo__eyebrow">{t("demo.eyebrow")}</span>
+          <h2>{t("demo.title")}</h2>
+          <p>{t("demo.lead")}</p>
         </div>
-        <span className="live-demo__status"><span /> Demo · date de test</span>
+        <span className="live-demo__status"><span /> {t("demo.status")}</span>
       </div>
 
       <div className={`live-demo__device ${isFullscreen ? "live-demo__device--fullscreen" : ""}`}>
         <div className="live-demo__device-bar">
           <span className="live-demo__speaker" aria-hidden="true" />
           <span>vaskmedmeg</span>
-          <button type="button" aria-label="Deschide demo-ul pe tot ecranul" onClick={() => setIsFullscreen(true)}>
+          <button type="button" aria-label={t("demo.fullscreen")} onClick={() => setIsFullscreen(true)}>
             <FiMaximize2 />
           </button>
         </div>
 
         {!isOpen ? (
           <button type="button" className="live-demo__poster" onClick={openDemo}>
-            <img src={project.demoPoster || project.mobileImage} alt={`Previzualizare ${project.title}`} />
+            <img src={project.demoPoster || project.mobileImage} alt={t("demo.preview", { title: project.title })} />
             <span className="live-demo__poster-shade" />
-            <span className="live-demo__play"><FiPlay /> Încearcă aplicația</span>
+            <span className="live-demo__play"><FiPlay /> {t("demo.try")}</span>
           </button>
         ) : (
           <div className="live-demo__runtime">
@@ -59,7 +61,7 @@ export default function LiveAppDemo({ project }) {
               <div className="live-demo__loader" aria-live="polite">
                 <div className="live-demo__loader-mark"><FiSmartphone /></div>
                 <strong>vaskmedmeg</strong>
-                <span>Se pregătește demo-ul…</span>
+                <span>{t("demo.loading")}</span>
               </div>
             )}
             <iframe
@@ -71,8 +73,8 @@ export default function LiveAppDemo({ project }) {
               allow="fullscreen"
             />
             <div className="live-demo__controls">
-              <button type="button" onClick={restartDemo}><FiRefreshCw /> Repornește</button>
-              <button type="button" className="live-demo__close" onClick={() => setIsOpen(false)}><FiX /> Închide</button>
+              <button type="button" onClick={restartDemo}><FiRefreshCw /> {t("demo.restart")}</button>
+              <button type="button" className="live-demo__close" onClick={() => setIsOpen(false)}><FiX /> {t("demo.close")}</button>
             </div>
           </div>
         )}
@@ -82,9 +84,9 @@ export default function LiveAppDemo({ project }) {
         <div className="live-demo__mobile-overlay" role="dialog" aria-modal="true" aria-label={`Demo ${project.title}`}>
           <div className="live-demo__mobile-topbar">
             <span>vaskmedmeg · demo</span>
-            <button type="button" onClick={() => setIsFullscreen(false)}><FiX /> Închide</button>
+            <button type="button" onClick={() => setIsFullscreen(false)}><FiX /> {t("demo.close")}</button>
           </div>
-          <iframe title={`Demo extins ${project.title}`} src={iframeUrl} allow="fullscreen" className="live-demo__mobile-iframe" />
+          <iframe title={t("demo.expanded", { title: project.title })} src={iframeUrl} allow="fullscreen" className="live-demo__mobile-iframe" />
         </div>
       )}
     </section>

@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { site } from "../data/site";
-import { absoluteUrl, descriptions, shareImage } from "../data/seo";
+import { absoluteUrl, shareImage } from "../data/seo";
+import { useI18n } from "../i18n";
+import { DEFAULT_LOCALE, LOCALES, localizePath, splitLocale } from "../i18n/config";
 
 // Update (or create once) a <meta>/<link> in <head> — never duplicates.
 function setHead(selector, create, attrs) {
@@ -24,14 +26,34 @@ const meta = (attr, key, content) =>
     { content }
   );
 
+// One <link rel="alternate" hreflang> per language (+ x-default → English),
+// so Google shows each visitor the page in their own language.
+function setAlternates(path) {
+  document.head.querySelectorAll("link[data-hreflang]").forEach((l) => l.remove());
+  if (!path) return;
+  const entries = [
+    ...LOCALES.map((l) => [l.code, localizePath(path, l.code)]),
+    ["x-default", localizePath(path, DEFAULT_LOCALE)],
+  ];
+  entries.forEach(([lang, href]) => {
+    const link = document.createElement("link");
+    link.rel = "alternate";
+    link.hreflang = lang;
+    link.href = absoluteUrl(href);
+    link.setAttribute("data-hreflang", "");
+    document.head.appendChild(link);
+  });
+}
+
 /**
- * Per-page <head>: title, description, canonical, Open Graph, Twitter and
- * optional JSON-LD. Brand first (SIMON.), the person right after.
+ * Per-page <head>: title, description, canonical, hreflang, Open Graph,
+ * Twitter and optional JSON-LD. Brand first (SIMON.), the person right after.
  *   usePageMeta("Projects", { description, jsonLd })
  */
 export default function usePageMeta(pageTitle, options = {}) {
   const { pathname } = useLocation();
-  const { description = descriptions.home, image = shareImage, jsonLd } = options;
+  const { locale, seo } = useI18n();
+  const { description = seo.home, image = shareImage, jsonLd, alternates = true } = options;
   const jsonLdText = jsonLd ? JSON.stringify(jsonLd) : "";
 
   useEffect(() => {
@@ -39,6 +61,7 @@ export default function usePageMeta(pageTitle, options = {}) {
       ? `${pageTitle} · SIMON. — ${site.name}`
       : `SIMON. — ${site.name}, ${site.title}`;
     const url = absoluteUrl(pathname);
+    const ogLocale = LOCALES.find((l) => l.code === locale)?.og || "en_US";
 
     document.title = title;
     meta("name", "description", description);
@@ -51,10 +74,12 @@ export default function usePageMeta(pageTitle, options = {}) {
       },
       { href: url }
     );
+    setAlternates(alternates ? splitLocale(pathname).path : null);
     meta("property", "og:title", title);
     meta("property", "og:description", description);
     meta("property", "og:url", url);
     meta("property", "og:image", image);
+    meta("property", "og:locale", ogLocale);
     meta("name", "twitter:title", title);
     meta("name", "twitter:description", description);
     meta("name", "twitter:image", image);
@@ -72,5 +97,5 @@ export default function usePageMeta(pageTitle, options = {}) {
     } else if (ld) {
       ld.remove();
     }
-  }, [pageTitle, pathname, description, image, jsonLdText]);
+  }, [pageTitle, pathname, description, image, jsonLdText, locale, alternates]);
 }

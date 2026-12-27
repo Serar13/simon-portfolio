@@ -6,9 +6,11 @@ import {
   FiArrowUpRight,
 } from "react-icons/fi";
 import ProjectDualMockup from "./ProjectDualMockup";
+import { useI18n } from "../i18n";
 import "./ProjectCarousel.css";
 
 export default function ProjectCarousel({ projects }) {
+  const { t, lp } = useI18n();
   const total = projects.length;
 
   // Cloned list for seamless infinite looping in either direction:
@@ -276,8 +278,8 @@ export default function ProjectCarousel({ projects }) {
       {/* Header with Top Navigation Controls */}
       <div className="carousel-header">
         <div className="carousel-header-copy">
-          <p className="eyebrow eyebrow--accent">Recent work</p>
-          <h2>Things I've built.</h2>
+          <p className="eyebrow eyebrow--accent">{t("carousel.eyebrow")}</p>
+          <h2>{t("carousel.title")}</h2>
         </div>
 
         <div className="carousel-controls">
@@ -286,8 +288,8 @@ export default function ProjectCarousel({ projects }) {
               type="button"
               className="carousel-btn"
               onClick={prev}
-              aria-label="Previous project"
-              title="Previous project (←)"
+              aria-label={t("carousel.prev")}
+              title={`${t("carousel.prev")} (←)`}
             >
               <FiArrowLeft />
             </button>
@@ -295,8 +297,8 @@ export default function ProjectCarousel({ projects }) {
               type="button"
               className="carousel-btn"
               onClick={next}
-              aria-label="Next project"
-              title="Next project (→)"
+              aria-label={t("carousel.next")}
+              title={`${t("carousel.next")} (→)`}
             >
               <FiArrowRight />
             </button>
@@ -338,9 +340,9 @@ export default function ProjectCarousel({ projects }) {
                 {/* Media Column (Desktop + Mobile Dual Mockup) */}
                 <div className="carousel-media-col">
                   <Link
-                    to={`/projects/${project.id}`}
+                    to={lp(`/projects/${project.id}`)}
                     className="carousel-media-link"
-                    title={`Vezi studiul de caz pentru ${project.title}`}
+                    title={t("card.caseStudy", { title: project.title })}
                     onClick={handleMediaClick}
                     onDragStart={(e) => e.preventDefault()}
                     draggable={false}
@@ -353,7 +355,7 @@ export default function ProjectCarousel({ projects }) {
                 <div className="carousel-copy-col">
                   <h3 className="carousel-title">
                     <Link
-                      to={`/projects/${project.id}`}
+                      to={lp(`/projects/${project.id}`)}
                       onMouseDown={(e) => e.stopPropagation()}
                       onTouchStart={(e) => e.stopPropagation()}
                     >
@@ -368,10 +370,10 @@ export default function ProjectCarousel({ projects }) {
                     onTouchStart={(e) => e.stopPropagation()}
                   >
                     <Link
-                      to={`/projects/${project.id}`}
+                      to={lp(`/projects/${project.id}`)}
                       className="btn btn--primary"
                     >
-                      Vezi Proiectul <FiArrowRight />
+                      {t("card.view")} <FiArrowRight />
                     </Link>
                     {project.links.live && (
                       <a
@@ -380,7 +382,7 @@ export default function ProjectCarousel({ projects }) {
                         rel="noreferrer"
                         className="btn btn--ghost"
                       >
-                        {project.links.liveLabel || "Live"} <FiArrowUpRight />
+                        {project.links.liveLabel || t("card.live")} <FiArrowUpRight />
                       </a>
                     )}
                   </div>

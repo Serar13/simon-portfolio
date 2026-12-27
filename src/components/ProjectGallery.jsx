@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FiX, FiChevronLeft, FiChevronRight, FiMaximize2 } from "react-icons/fi";
+import { useI18n } from "../i18n";
 import "./ProjectGallery.css";
 
 // Intrinsic sizes so the browser reserves space before images load (no layout
@@ -15,12 +16,13 @@ const SIZES = {
  * Items are grouped by `group` (in order of first appearance).
  */
 export default function ProjectGallery({ items = [], title }) {
+  const { t } = useI18n();
   const [openIndex, setOpenIndex] = useState(null);
 
   const groups = useMemo(() => {
     const map = new Map();
     items.forEach((item, index) => {
-      const key = item.group || "Galerie";
+      const key = item.group || "";
       if (!map.has(key)) map.set(key, []);
       map.get(key).push({ ...item, index });
     });
@@ -30,11 +32,11 @@ export default function ProjectGallery({ items = [], title }) {
   if (!items.length) return null;
 
   return (
-    <section className="pg-section container" aria-label={`Galerie ${title}`}>
+    <section className="pg-section container" aria-label={t("gallery.aria", { title })}>
       <div className="pg-heading">
-        <span className="pd-block-eyebrow">Galerie</span>
-        <h2>Capturi din produs</h2>
-        <p>Ecrane reale din aplicații și site-uri. Apasă pe o imagine ca s-o vezi mare.</p>
+        <span className="pd-block-eyebrow">{t("gallery.eyebrow")}</span>
+        <h2>{t("gallery.title")}</h2>
+        <p>{t("gallery.lead")}</p>
       </div>
 
       {groups.map(([group, groupItems]) => {
@@ -49,7 +51,7 @@ export default function ProjectGallery({ items = [], title }) {
                     type="button"
                     className="pg-frame"
                     onClick={() => setOpenIndex(item.index)}
-                    aria-label={`Mărește: ${item.caption}`}
+                    aria-label={t("gallery.zoom", { caption: item.caption })}
                   >
                     {item.kind === "desktop" && (
                       <span className="pg-browser-bar" aria-hidden="true">
@@ -90,6 +92,7 @@ export default function ProjectGallery({ items = [], title }) {
 }
 
 function Lightbox({ items, index, onIndex, onClose }) {
+  const { t } = useI18n();
   const item = items[index];
   const closeRef = useRef(null);
   const touchX = useRef(null);
@@ -135,7 +138,7 @@ function Lightbox({ items, index, onIndex, onClose }) {
         type="button"
         className="pg-lb-btn pg-lb-close"
         onClick={onClose}
-        aria-label="Închide"
+        aria-label={t("gallery.close")}
       >
         <FiX />
       </button>
@@ -146,7 +149,7 @@ function Lightbox({ items, index, onIndex, onClose }) {
             type="button"
             className="pg-lb-btn pg-lb-prev"
             onClick={() => go(-1)}
-            aria-label="Imaginea anterioară"
+            aria-label={t("gallery.prev")}
           >
             <FiChevronLeft />
           </button>
@@ -154,7 +157,7 @@ function Lightbox({ items, index, onIndex, onClose }) {
             type="button"
             className="pg-lb-btn pg-lb-next"
             onClick={() => go(1)}
-            aria-label="Imaginea următoare"
+            aria-label={t("gallery.next")}
           >
             <FiChevronRight />
           </button>

@@ -12,16 +12,7 @@ export const absoluteUrl = (path = "/") =>
 // The default share image (PNG: works in every link preview).
 export const shareImage = `${site.url}/og-image.png`;
 
-export const descriptions = {
-  home:
-    "Rareș Simon (SIMON.) — Software Engineer & Product Builder din Târgu Mureș. Construiesc aplicații mobile în Flutter și iOS, site-uri și platforme complete, de la idee până în producție.",
-  projects:
-    "Proiecte realizate de Rareș Simon: aplicații mobile Flutter și iOS, site-uri și ecosisteme complete pentru Teatrul Scena, SmartStudents, Gent's Club, 'SUP Radio și alții.",
-  resume:
-    "CV Rareș Simon: experiență în dezvoltare software, aplicații mobile Flutter și iOS, web și coordonare de produs, cu studii în informatică și inteligență artificială la UMFST Târgu Mureș.",
-  contact:
-    "Contactează-l pe Rareș Simon pentru aplicații mobile, site-uri, platforme web sau colaborări. Târgu Mureș, România — disponibil pentru proiecte și roluri full-time.",
-};
+// Page descriptions live in the language files (src/i18n/locales/<lang>.js → seo).
 
 const sameAs = [
   "https://www.linkedin.com/in/rares-simon-49732b236/",
@@ -53,20 +44,24 @@ export const personJsonLd = {
     "SwiftUI",
     "React",
     "Firebase",
+    "React Native",
+    "Next.js",
+    "AI agents",
+    "LLM integration",
     "Mobile app development",
     "Web development",
   ],
 };
 
-export const websiteJsonLd = {
+export const websiteJsonLd = (locale = "en") => ({
   "@type": "WebSite",
   "@id": `${site.url}/#website`,
   name: "SIMON.",
   alternateName: `${site.name} — Portfolio`,
   url: `${site.url}/`,
-  inLanguage: "ro",
+  inLanguage: locale,
   publisher: { "@id": personId },
-};
+});
 
 export const graph = (...nodes) => ({
   "@context": "https://schema.org",
@@ -75,7 +70,7 @@ export const graph = (...nodes) => ({
 
 // Case-study page for one project. Uses the live link only when the project
 // has one — never the decorative preview URL.
-export function projectJsonLd(project, path) {
+export function projectJsonLd(project, path, locale = "en") {
   const node = {
     "@type": "CreativeWork",
     "@id": `${absoluteUrl(path)}#project`,
@@ -86,7 +81,7 @@ export function projectJsonLd(project, path) {
     image: shareImage,
     creator: { "@id": personId },
     keywords: project.tech.join(", "),
-    inLanguage: "ro",
+    inLanguage: locale,
   };
   const same = [project.links?.live, project.links?.appStore].filter(Boolean);
   if (same.length) node.sameAs = same.length === 1 ? same[0] : same;

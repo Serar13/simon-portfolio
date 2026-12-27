@@ -9,7 +9,7 @@ const emailJsConfig = {
 
 export const isEmailJsConfigured = Object.values(emailJsConfig).every(Boolean);
 
-export async function sendContactEmail({ name, email, subject, message }) {
+export async function sendContactEmail({ name, email, subject, message, locale = "en" }) {
   if (!isEmailJsConfigured) {
     throw new Error("EmailJS is not configured.");
   }
@@ -24,8 +24,9 @@ export async function sendContactEmail({ name, email, subject, message }) {
       template_params: {
         from_name: name,
         reply_to: email,
-        subject: subject || "Mesaj nou de pe portofoliu",
+        subject: subject || `Mesaj nou de pe portofoliu (${locale.toUpperCase()})`,
         message,
+        language: locale.toUpperCase(),
         to_email: "raresimon@gmail.com",
       },
     }),

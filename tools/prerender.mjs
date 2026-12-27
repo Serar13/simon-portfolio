@@ -23,7 +23,12 @@ const SITE_URL = readFileSync(join(ROOT, "src/data/site.js"), "utf8").match(
   /url:\s*"([^"]+)"/
 )[1].replace(/\/+$/, "");
 
-const STATIC_ROUTES = ["/", "/projects", "/resume", "/contact"];
+// Every page in every language (English unprefixed, others under /<code>).
+const { LOCALES, PAGE_PATHS, PREFIXED_CODES, localizePath, splitLocale } = await import(
+  join(ROOT, "src/i18n/config.js")
+);
+const STATIC_ROUTES = LOCALES.flatMap((l) => PAGE_PATHS.map((p) => localizePath(p, l.code)));
+const PROJECT_ROUTE = new RegExp(`^(/(${PREFIXED_CODES.join("|")}))?/projects/[a-z0-9-]+$`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 if (!existsSync(join(DIST, "index.html"))) {
@@ -121,7 +126,8 @@ await send("Emulation.setEmulatedMedia", {
   ],
 });
 await send("Page.addScriptToEvaluateOnNewDocument", {
-  source: "try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}",
+  // No intro, and no browser-language redirect while rendering.
+  source: "try { sessionStorage.setItem('introSeen', '1'); localStorage.setItem('lang', 'en'); } catch (e) {}",
 });
 
 async function render(route) {
@@ -154,7 +160,7 @@ async function render(route) {
       title: document.title,
       description: pick('meta[name="description"]', 'content'),
       canonical: pick('link[rel="canonical"]', 'href'),
-      projectLinks: [...new Set([...document.querySelectorAll('a[href^="/projects/"]')].map(a => a.getAttribute('href')))],
+      projectLinks: [...new Set([...document.querySelectorAll('a[href*="/projects/"]')].map(a => a.getAttribute('href')))],
       jsonld: ld,
     };
   })()`);
@@ -176,7 +182,7 @@ try {
     pages.push(page);
     // Discover case-study pages from the rendered project links.
     page.projectLinks
-      .filter((href) => /^\/projects\/[a-z0-9-]+$/.test(href))
+      .filter((href) => PROJECT_ROUTE.test(href))
       .forEach((href) => !seen.has(href) && queue.push(href));
     console.log(`rendered ${route.padEnd(28)} ${page.title}`);
   }
@@ -195,12 +201,28 @@ try {
   // ---- sitemap.xml
   const today = new Date().toISOString().slice(0, 10);
   const urlFor = (route) => (route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`);
-  const priority = (r) => (r === "/" ? "1.0" : r.startsWith("/projects/") ? "0.8" : "0.9");
+  const priority = (r) => {
+    const { path } = splitLocale(r);
+    return path === "/" ? "1.0" : path.startsWith("/projects/") ? "0.8" : "0.9";
+  };
+  const rendered = new Set(pages.map((p) => p.route));
+  // Each URL lists all its language versions (hreflang), as Google recommends.
+  const alternates = (route) => {
+    const { path } = splitLocale(route);
+    const links = LOCALES.map((l) => [l.code, localizePath(path, l.code)])
+      .filter(([, r]) => rendered.has(r))
+      .map(([code, r]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${urlFor(r)}"/>`);
+    links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor(path)}"/>`);
+    return links.join("\n");
+  };
   writeFileSync(
     join(DIST, "sitemap.xml"),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
       pages
-        .map((p) => `  <url><loc>${urlFor(p.route)}</loc><lastmod>${today}</lastmod><priority>${priority(p.route)}</priority></url>`)
+        .map(
+          (p) =>
+            `  <url>\n    <loc>${urlFor(p.route)}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority(p.route)}</priority>\n${alternates(p.route)}\n  </url>`
+        )
         .join("\n") +
       `\n</urlset>\n`
   );
@@ -243,12 +265,14 @@ try {
     `# ${person.name || "Rareș Simon"} (SIMON.)\n\n` +
       `> ${home.description}\n\n` +
       `${person.name} is a ${person.jobTitle} based in Târgu Mureș, Romania. ` +
-      `He builds mobile apps (Flutter, iOS/Swift), websites and complete digital products, ` +
+      `He builds mobile apps (Flutter, iOS/Swift, React Native), websites, admin panels and AI agents (LLM assistants on WhatsApp and the web), ` +
       `and is open to freelance projects and full-time roles.\n\n` +
       `## Profiles\n\n` +
       `- Portfolio: ${SITE_URL}/\n` +
       (person.sameAs || []).map((u) => `- ${u.includes("linkedin") ? "LinkedIn" : u.includes("github") ? "GitHub" : u}: ${u}`).join("\n") +
       `\n- Contact: ${SITE_URL}/contact\n- Resume: ${SITE_URL}/resume\n\n` +
+      `The site is available in ${LOCALES.map((l) => l.name).join(", ")} ` +
+      `(${LOCALES.filter((l) => l.code !== "en").map((l) => `${SITE_URL}/${l.code}`).join(", ")}).\n\n` +
       `## Projects\n\n` +
       projectPages
         .map((p) => {
