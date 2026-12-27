@@ -35,7 +35,6 @@ function Home() {
   const introKickerRef = useRef(null);
   const introSimonRef = useRef(null);
   const introPromptRef = useRef(null);
-  const introSkipRef = useRef(null);
   const heroCopyRef = useRef(null);
   const heroMediaRef = useRef(null);
   const introStartedRef = useRef(false);
@@ -43,7 +42,6 @@ function Home() {
 
   // Handlers live in refs so the JSX onClick always calls the latest version.
   const runIntroRef = useRef(() => {});
-  const skipIntroRef = useRef(() => {});
 
 
 
@@ -93,7 +91,7 @@ function Home() {
       });
 
       tl.to(
-        [introKickerRef.current, introPromptRef.current, introSkipRef.current],
+        [introKickerRef.current, introPromptRef.current],
         {
           autoAlpha: 0,
           y: (i, target) => (target === introPromptRef.current ? 16 : -16),
@@ -116,15 +114,7 @@ function Home() {
         .to(heroItems, { autoAlpha: 1, y: 0, duration: 0.44, stagger: 0.07 }, 0.72);
     };
 
-    // Instant skip — jump straight to the hero, no animation.
-    const skipIntro = () => {
-      if (introStartedRef.current || introDone) return;
-      introStartedRef.current = true;
-      setIntroDone(true);
-    };
-
     runIntroRef.current = runIntro;
-    skipIntroRef.current = skipIntro;
 
     const onWheel = (event) => {
       if (event.deltaY > 0) {
@@ -181,17 +171,6 @@ function Home() {
             ref={introOverlayRef}
             onClick={() => runIntroRef.current()}
           >
-            <button
-              type="button"
-              className="hero-intro-skip"
-              ref={introSkipRef}
-              onClick={(e) => {
-                e.stopPropagation();
-                skipIntroRef.current();
-              }}
-            >
-              Skip intro
-            </button>
             <p className="hero-intro-kicker" ref={introKickerRef}>
               {site.role}
             </p>

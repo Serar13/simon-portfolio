@@ -615,6 +615,17 @@
   background: var(--coral);
 }
 
+/* Website-only projects: no phone, the browser takes the whole stage. */
+.dual-mockup--web-only {
+  justify-content: center;
+  padding: 8px 4px 20px;
+}
+
+.dual-mockup--web-only .mockup-desktop {
+  width: 100%;
+  transform-origin: 50% 50%;
+}
+
 /* =====================================================================
    RESPONSIVE ADJUSTMENTS
    ===================================================================== */

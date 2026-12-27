@@ -16,6 +16,7 @@ export default function ProjectDualMockup({ project, priority = false }) {
     desktopImage,
     desktopTabs, // [{ label, image }] — one browser, several sites as tabs
     mobileImage,
+    webOnly = false,
     previewUrl,
     category,
   } = project;
@@ -43,7 +44,7 @@ export default function ProjectDualMockup({ project, priority = false }) {
 
   return (
     <div
-      className={`dual-mockup dual-mockup--${accent}`}
+      className={`dual-mockup dual-mockup--${accent}${webOnly ? " dual-mockup--web-only" : ""}`}
       onMouseEnter={hasTabs ? () => setPaused(true) : undefined}
       onMouseLeave={hasTabs ? () => setPaused(false) : undefined}
     >
@@ -51,9 +52,9 @@ export default function ProjectDualMockup({ project, priority = false }) {
       <div className="dual-mockup-badge">
         <span className="badge-icon">
           <FiMonitor />
-          <FiSmartphone />
+          {!webOnly && <FiSmartphone />}
         </span>
-        <span>Web &amp; Mobile</span>
+        <span>{webOnly ? "Web" : <>Web &amp; Mobile</>}</span>
       </div>
 
       {/* Desktop Browser Frame */}
@@ -156,6 +157,7 @@ export default function ProjectDualMockup({ project, priority = false }) {
       </div>
 
       {/* Floating Phone Frame */}
+      {!webOnly && (
       <div className="mockup-phone">
         <div className="mockup-phone-island" aria-hidden="true">
           <span className="island-camera" />
@@ -211,6 +213,7 @@ export default function ProjectDualMockup({ project, priority = false }) {
 
         <div className="mockup-phone-home-indicator" aria-hidden="true" />
       </div>
+      )}
     </div>
   );
 }

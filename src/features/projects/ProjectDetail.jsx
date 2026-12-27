@@ -7,6 +7,7 @@ import {
   FiCheckCircle,
   FiLayers,
   FiCpu,
+  FiMonitor,
   FiSmartphone,
 } from "react-icons/fi";
 import { projects } from "../../data/projects";
@@ -111,8 +112,10 @@ export default function ProjectDetail() {
           </div>
           <div className="pd-showcase-footer">
             <div className="pd-showcase-badge">
-              <FiSmartphone />
-              <span>Vizualuri din aplicație &amp; platformă</span>
+              {project.webOnly ? <FiMonitor /> : <FiSmartphone />}
+              <span>
+                {project.webOnly ? "Vizualuri din platforma web" : "Vizualuri din aplicație & platformă"}
+              </span>
             </div>
             {project.previewUrl && (
               <span className="pd-domain-badge">

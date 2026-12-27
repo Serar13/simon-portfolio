@@ -3,7 +3,6 @@
 // Single source of truth for projects, apps, and platforms.
 // =====================================================================
 
-import cultureNodeMobile from "../assets/projects/culture-node-mobile.webp";
 import vaskmedmegPoster from "../assets/projects/vaskmedmeg/today.webp";
 import vaskmedmegCalendar from "../assets/projects/vaskmedmeg/calendar.webp";
 import vaskmedmegDaily from "../assets/projects/vaskmedmeg/daily.webp";
@@ -378,7 +377,7 @@ export const projects = [
     featured: true,
     previewUrl: "theculturenode-2018a.web.app",
     desktopImage: cultureNodeWeb,
-    mobileImage: cultureNodeMobile,
+    webOnly: true, // website only — no mobile app, so no phone in the mockup
     description:
       "Hub digital interdisciplinar fondat în colaborare cu Teatrul Scena și UMFST: conferințe despre Inteligență Artificială, artă digitală, securitate cibernetică și întâlniri Node Talks.",
     summary:
