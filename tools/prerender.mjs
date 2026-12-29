@@ -187,15 +187,19 @@ try {
     console.log(`rendered ${route.padEnd(28)} ${page.title}`);
   }
 
+  // Vite injects lazy-chunk <link>s with absolute URLs, which would point the
+  // deployed pages at this temporary local server. Make them root-relative.
+  const portable = (html) => html.split(`${ORIGIN}/`).join("/");
+
   for (const page of pages) {
     const file = outFile(page.route);
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, page.html);
+    writeFileSync(file, portable(page.html));
   }
 
   // ---- 404.html (Firebase serves it, with a 404 status, for any unknown URL)
   const missing = await render("/__not-found__");
-  writeFileSync(join(DIST, "404.html"), missing.html);
+  writeFileSync(join(DIST, "404.html"), portable(missing.html));
   console.log(`rendered 404.html                    ${missing.title}`);
 
   // ---- sitemap.xml
