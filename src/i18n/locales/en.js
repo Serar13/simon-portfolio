@@ -51,6 +51,7 @@ export default {
     "projects.filterAll": "All work",
     "projects.filterMobile": "Mobile apps",
     "projects.filterEco": "Complete ecosystems",
+    "projects.filterAi": "AI agents",
     "projects.ctaEyebrow": "Open for collaboration",
     "projects.ctaTitle": "Have an ambitious project in mind?",
     "projects.ctaSub":
@@ -427,6 +428,91 @@ export default {
       ],
     },
 
+    muza: {
+      category: "AI Cultural Curator",
+      role: "Founder, Product & Full-stack Developer",
+      year: "2026",
+      description: "A conversational AI curator: tell it how you feel or what you just finished, and it recommends a film, a book, music or a play that fits the moment.",
+      summary: "Not a search engine with a personality: the right art depends on the moment you're in, so Muza starts from how you feel, not from a list of genres.",
+      story: "Muza looks like a chat, but it does one thing. Write “I'm sad” and it won't throw a list at you: it acknowledges the feeling and asks whether you want to stay in it for a while or move out of it, and the answer changes the recommendation completely. It speaks Romanian, switches to English for visitors from abroad, and every title it suggests is checked against TMDB, Open Library and MusicBrainz, so it never recommends a book that doesn't exist.",
+      challenge: "An AI that talks with people about how they feel has to be safe by design. It must never pretend to be a therapist, it must not drift into politics or code, and in a real moment of risk the reply can't be left to a model that could be talked out of its instructions.",
+      solution: "Every message goes through a server-side pipeline: a deterministic filter first, then a Gemini classifier at temperature 0 that fails closed, then routing. Crisis messages get a fixed, human-written text with Romanian helplines and no model is called; off-topic requests get a fixed refusal. Only on-topic messages reach the recommender, whose structured output is verified against real catalogues. Only Cloud Functions can write to Firestore, conversation content isn't logged, and a prepaid credit wallet with Stripe top-ups keeps costs under control.",
+      deliverables: [
+        { title: "Conversational curator", desc: "Films, books, music and theatre picked from your mood, with the “stay or move on?” question." },
+        { title: "Safety layer", desc: "A regex pre-filter, a fail-closed AI classifier and fixed, human-written crisis replies that never pass through a model." },
+        { title: "Verified titles", desc: "Every recommendation is checked against TMDB, Open Library and MusicBrainz, with covers and links." },
+        { title: "Credits & accounts", desc: "Guest mode in the browser, accounts, a credit wallet and Stripe payments." },
+      ],
+      highlights: [
+        { label: "Model", val: "Gemini" },
+        { label: "Recommends", val: "Film, books, music, theatre" },
+        { label: "Safety", val: "Fail-closed" },
+        { label: "Status", val: "Live" },
+      ],
+      liveLabel: "Try Muza",
+      gallery: [
+        { group: "Web app · muza-scena.web.app", caption: "The start screen: warm dark and old gold, with prompts that begin from a mood, not from a genre." },
+        { group: "Website on a phone", caption: "The same experience on a phone: the chat, the credit balance and the reminder that Muza is not a medical service." },
+      ],
+    },
+
+    "positive-news-agency": {
+      category: "AI Newsroom · MVP",
+      role: "Founder & Full-stack Developer",
+      year: "2026",
+      description: "An ad-free channel for good news only, built around a pipeline of AI agents that find, check and write the stories, and a human editor who presses publish.",
+      summary: "No ads, no panic: a newsroom where AI agents do the legwork and a person keeps the final word.",
+      story: "Positive News Agency started from a simple idea: a place for constructive, solutions-based journalism, without ads and without doomscrolling. I built the whole platform: the public site with its categories, the “5 good news in 5 minutes” newsletter, a page where anyone can send in good news, the support page with one-off donations and monthly membership, and the admin where editors review every article before it goes out.",
+      challenge: "AI can write a lot of text cheaply, but news has to be true. The system had to be fast and cheap to run, and still never publish anything unverified on its own.",
+      solution: "A modular pipeline of eight agents (source scanner, positive filter, research, fact-check, writer, editor, SEO & social and a quality gate) moves an article from draft to approved. Publishing is blocked unless the article was approved first, and only a human can press it. The AI provider is abstracted (OpenAI, Gemini, Anthropic, DeepSeek) and every call is logged against a monthly budget, with the cost per article shown in the dashboard.",
+      deliverables: [
+        { title: "Public news site", desc: "Categories, article pages with their sources, a newsletter sign-up and a form for sending in good news." },
+        { title: "Agent pipeline", desc: "Eight specialised AI agents, from RSS scanning to fact-checking and the final quality gate." },
+        { title: "Editorial admin", desc: "Statuses from draft to published, with publishing reserved for a human editor." },
+        { title: "Cost control", desc: "AI costs per day and per month, the average cost per article and a monthly budget limit." },
+      ],
+      highlights: [
+        { label: "Agents", val: "8 in the pipeline" },
+        { label: "Publishing", val: "Human-approved" },
+        { label: "AI providers", val: "Interchangeable" },
+        { label: "Status", val: "MVP" },
+      ],
+      liveLabel: "Visit website",
+      gallery: [
+        { group: "Website · Positive News Agency", caption: "The home page: constructive journalism, categories and the latest stories, with no ads anywhere." },
+        { group: "Website · Positive News Agency", caption: "The support page: one-off donations, monthly membership and the founding-supporters goal." },
+        { group: "Website on a phone", caption: "The site on a phone, mobile-first, with the categories right under the headline." },
+      ],
+    },
+
+    bookloop: {
+      category: "Book-Swap Community",
+      role: "Product, Mobile & Web Developer",
+      year: "2025 — Present",
+      description: "A community for readers who want to pass good books on: swap books with people nearby, chat once a swap is accepted and meet at local reading events.",
+      summary: "Three surfaces, one community: a Flutter app for readers, a public website and a webadmin for the people who run it.",
+      story: "BookLoop is for anyone who just finished a good book and doesn't want it to gather dust. Readers add the books they're ready to give away, browse what others offer, send a swap proposal and, once it's accepted, agree on the details in a realtime chat. Profiles, shelves, favourites and badges make the community easier to trust, and local events bring readers to the same table.",
+      challenge: "A swap app only works if people trust each other and the flow is clear from start to finish: no lost messages, no awkward haggling in the comments.",
+      solution: "A clear four-step flow (add the book, send a proposal, accept the swap, agree on the details), with the chat opening only after a swap is accepted. The Flutter app, the Next.js site and the webadmin share one Supabase backend for authentication, data, storage and realtime, and the webadmin shows the community's users, books, swaps, conversations and event sign-ups. The app is in closed testing on Google Play.",
+      deliverables: [
+        { title: "Mobile app", desc: "A Flutter app for Android and iOS: books, swap proposals, realtime chat, profiles and events." },
+        { title: "Public website", desc: "Presents the community and the flow, with privacy, terms and account-deletion pages." },
+        { title: "Webadmin", desc: "A dashboard for users, books, swaps, conversations and event sign-ups." },
+      ],
+      highlights: [
+        { label: "Platforms", val: "Android, iOS, web" },
+        { label: "Backend", val: "Supabase realtime" },
+        { label: "Flow", val: "4 steps" },
+        { label: "Status", val: "Closed testing" },
+      ],
+      liveLabel: "Visit website",
+      gallery: [
+        { group: "Website · bookloop-5a7b7.web.app", caption: "The home page: a community for readers, with the way into the closed test." },
+        { group: "Website · bookloop-5a7b7.web.app", caption: "The main flow, from an added book to an accepted swap, and what keeps swaps clear." },
+        { group: "Website · bookloop-5a7b7.web.app", caption: "For readers and for the team: what readers get, and the webadmin that shows the state of the community." },
+      ],
+    },
+
     portfolio: {
       title: "Personal Brand Site",
       category: "Web / React",
@@ -497,8 +583,8 @@ export default {
         points: [
           "Design, build and launch mobile apps, web apps and admin panels for small businesses and organisations, from requirements to store releases and hosting.",
           "Build AI agents: LLM assistants on WhatsApp and the web, with business rules enforced on the server and a hand-off to a human (Gemini on Vertex AI and other providers).",
-          "Shipped: Teatrul Scena (website, Flutter app, admin panel), Gent's Club & Gent's Kids (2 websites, booking app, AI booking agent), SmartStudents (app, web portal, admin, desktop software, AI assistant), 'SUP Radio (streaming site and app), Vaskmedmeg (app and website).",
-          "In development: Teravelle (local-products marketplace), Hotar (territory-capture running game), RecepAI (AI receptionist for clinics), Muza (AI cultural curator), Positive News Agency and BookLoop.",
+          "Shipped: Teatrul Scena (website, Flutter app, admin panel), Gent's Club & Gent's Kids (2 websites, booking app, AI booking agent), SmartStudents (app, web portal, admin, desktop software, AI assistant), 'SUP Radio (streaming site and app), Vaskmedmeg (app and website), Muza (AI cultural curator).",
+          "In development: Teravelle (local-products marketplace), Hotar (territory-capture running game), RecepAI (AI receptionist for clinics), Positive News Agency (AI newsroom) and BookLoop (book-swap app).",
           "Stack: Flutter, React Native (Expo), React / Next.js, TypeScript, Firebase (Auth, Firestore, Cloud Functions), .NET, Python. Practices: clean architecture (MVVM), CI/CD (Codemagic, GitHub Actions), unit and widget tests.",
         ],
       },

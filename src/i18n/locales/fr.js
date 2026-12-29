@@ -50,6 +50,7 @@ export default {
     "projects.filterAll": "Tous les projets",
     "projects.filterMobile": "Applications mobiles",
     "projects.filterEco": "Écosystèmes complets",
+    "projects.filterAi": "Agents IA",
     "projects.ctaEyebrow": "Ouvert aux collaborations",
     "projects.ctaTitle": "Un projet ambitieux en tête ?",
     "projects.ctaSub":
@@ -372,6 +373,103 @@ export default {
       ],
     },
 
+    muza: {
+      category: "Curateur culturel IA",
+      role: "Fondateur, produit & développeur full-stack",
+      year: "2026",
+      description: "Un curateur IA conversationnel : dites-lui ce que vous ressentez ou ce que vous venez de finir, et il vous recommande un film, un livre, de la musique ou une pièce de théâtre adaptés au moment.",
+      summary: "Pas un moteur de recherche avec de la personnalité : l'œuvre juste dépend du moment que vous vivez, alors Muza part de ce que vous ressentez, pas d'une liste de genres.",
+      story: "Muza ressemble à un chat, mais ne fait qu'une chose. Écrivez « je suis triste » et elle ne vous jette pas une liste : elle accueille l'émotion et vous demande si vous voulez y rester un moment ou en sortir, et la réponse change complètement la recommandation. Elle parle roumain, passe à l'anglais pour les visiteurs étrangers, et chaque titre proposé est vérifié dans TMDB, Open Library et MusicBrainz, pour ne jamais recommander un livre qui n'existe pas.",
+      challenge: "Une IA qui parle aux gens de ce qu'ils ressentent doit être sûre par conception. Elle ne doit jamais se faire passer pour un thérapeute, ne doit pas dériver vers la politique ou le code, et face à un vrai risque la réponse ne peut pas être laissée à un modèle qu'on pourrait convaincre d'ignorer ses instructions.",
+      solution: "Chaque message passe par un pipeline côté serveur : d'abord un filtre déterministe, puis un classifieur Gemini à température 0 qui, en cas d'erreur, choisit l'option sûre, puis le routage. Les messages de crise reçoivent un texte fixe, écrit par un humain, avec les lignes d'écoute roumaines, sans appeler aucun modèle ; les demandes hors sujet reçoivent un refus fixe. Seuls les messages pertinents atteignent le moteur de recommandation, dont la sortie structurée est vérifiée dans de vrais catalogues. Seules les Cloud Functions peuvent écrire dans Firestore, le contenu des conversations n'est pas journalisé, et un portefeuille de crédits rechargeable via Stripe maîtrise les coûts.",
+      deliverables: [
+        { title: "Curateur conversationnel", desc: "Films, livres, musique et théâtre choisis selon votre humeur, avec la question « rester ou passer à autre chose ? »." },
+        {
+          title: "Couche de sécurité",
+          desc: "Préfiltre regex, classifieur IA qui choisit l'option sûre en cas d'erreur et réponses de crise fixes, écrites par un humain, qui ne passent jamais par un modèle.",
+        },
+        { title: "Titres vérifiés", desc: "Chaque recommandation est vérifiée dans TMDB, Open Library et MusicBrainz, avec couvertures et liens." },
+        { title: "Crédits & comptes", desc: "Mode invité dans le navigateur, comptes, portefeuille de crédits et paiements Stripe." },
+      ],
+      highlights: [
+        { label: "Modèle", val: "Gemini" },
+        { label: "Recommande", val: "Films, livres, musique, théâtre" },
+        { label: "Sécurité", val: "Fail-closed" },
+        { label: "Statut", val: "En ligne" },
+      ],
+      liveLabel: "Essayer Muza",
+      gallery: [
+        {
+          group: "Application web · muza-scena.web.app",
+          caption: "L'écran d'accueil : sombre chaleureux et or ancien, avec des suggestions qui partent d'une humeur, pas d'un genre.",
+        },
+        {
+          group: "Site sur téléphone",
+          caption: "La même expérience sur téléphone : le chat, le solde de crédits et le rappel que Muza n'est pas un service médical.",
+        },
+      ],
+    },
+
+    "positive-news-agency": {
+      category: "Rédaction IA · MVP",
+      role: "Fondateur & développeur full-stack",
+      year: "2026",
+      description: "Une chaîne sans publicité, uniquement de bonnes nouvelles, construite autour d'un pipeline d'agents IA qui trouvent, vérifient et rédigent les articles, et d'un éditeur humain qui appuie sur « publier ».",
+      summary: "Pas de pub, pas de panique : une rédaction où les agents IA font le travail de terrain et où un humain a le dernier mot.",
+      story: "Positive News Agency est partie d'une idée simple : un lieu pour un journalisme constructif, axé sur les solutions, sans publicité et sans doomscrolling. J'ai construit toute la plateforme : le site public et ses rubriques, la newsletter « 5 bonnes nouvelles en 5 minutes », une page où chacun peut envoyer une bonne nouvelle, la page de soutien avec dons ponctuels et adhésion mensuelle, et l'admin où les éditeurs relisent chaque article avant sa parution.",
+      challenge: "L'IA peut écrire beaucoup de texte à bas coût, mais l'information doit être vraie. Le système devait être rapide et peu coûteux à faire tourner, sans jamais publier seul quoi que ce soit de non vérifié.",
+      solution: "Un pipeline modulaire de huit agents (veille des sources, filtre positif, recherche, vérification des faits, rédacteur, éditeur, SEO & social et un contrôle qualité) fait passer l'article du brouillon à l'approbation. La publication est bloquée tant que l'article n'a pas été approuvé, et seul un humain peut la déclencher. Le fournisseur d'IA est abstrait (OpenAI, Gemini, Anthropic, DeepSeek), chaque appel est enregistré par rapport à un budget mensuel, et le coût par article s'affiche dans le tableau de bord.",
+      deliverables: [
+        {
+          title: "Site d'information public",
+          desc: "Rubriques, pages d'articles avec leurs sources, inscription à la newsletter et un formulaire pour envoyer de bonnes nouvelles.",
+        },
+        { title: "Pipeline d'agents", desc: "Huit agents IA spécialisés, de la veille RSS à la vérification des faits et au contrôle qualité final." },
+        { title: "Admin éditorial", desc: "Des statuts du brouillon à la publication, la publication étant réservée à un éditeur humain." },
+        { title: "Maîtrise des coûts", desc: "Coûts IA par jour et par mois, coût moyen par article et plafond de budget mensuel." },
+      ],
+      highlights: [
+        { label: "Agents", val: "8 dans le pipeline" },
+        { label: "Publication", val: "Validée par un humain" },
+        { label: "Fournisseurs IA", val: "Interchangeables" },
+        { label: "Statut", val: "MVP" },
+      ],
+      liveLabel: "Voir le site",
+      gallery: [
+        { group: "Site · Positive News Agency", caption: "La page d'accueil : journalisme constructif, rubriques et dernières histoires, sans aucune publicité." },
+        { group: "Site · Positive News Agency", caption: "La page de soutien : dons ponctuels, adhésion mensuelle et l'objectif des soutiens fondateurs." },
+        { group: "Site sur téléphone", caption: "Le site sur téléphone, mobile-first, avec les rubriques juste sous le titre." },
+      ],
+    },
+
+    bookloop: {
+      category: "Communauté d'échange de livres",
+      role: "Produit, développeur mobile & web",
+      year: "2025 — aujourd'hui",
+      description: "Une communauté pour les lecteurs qui veulent faire circuler les bons livres : échanger avec des gens près de chez soi, discuter une fois l'échange accepté et se retrouver lors d'événements de lecture locaux.",
+      summary: "Trois surfaces, une communauté : une application Flutter pour les lecteurs, un site public et un webadmin pour ceux qui la font vivre.",
+      story: "BookLoop s'adresse à quiconque vient de finir un bon livre et ne veut pas qu'il prenne la poussière. Les lecteurs ajoutent les livres qu'ils sont prêts à donner, parcourent ce que proposent les autres, envoient une proposition d'échange et, une fois acceptée, règlent les détails dans un chat en temps réel. Profils, étagères, favoris et badges facilitent la confiance, et les événements locaux réunissent les lecteurs autour de la même table.",
+      challenge: "Une application d'échange ne fonctionne que si les gens se font confiance et si le parcours est clair du début à la fin : pas de messages perdus, pas de marchandage gênant dans les commentaires.",
+      solution: "Un parcours clair en quatre étapes (ajouter le livre, envoyer une proposition, accepter l'échange, convenir des détails), le chat ne s'ouvrant qu'après l'acceptation. L'application Flutter, le site Next.js et le webadmin partagent un même backend Supabase pour l'authentification, les données, le stockage et le temps réel, et le webadmin affiche les utilisateurs, livres, échanges, conversations et inscriptions aux événements. L'application est en test fermé sur Google Play.",
+      deliverables: [
+        { title: "Application mobile", desc: "Une application Flutter pour Android et iOS : livres, propositions d'échange, chat en temps réel, profils et événements." },
+        { title: "Site public", desc: "Présente la communauté et le parcours, avec les pages confidentialité, conditions et suppression de compte." },
+        { title: "Webadmin", desc: "Un tableau de bord pour les utilisateurs, livres, échanges, conversations et inscriptions aux événements." },
+      ],
+      highlights: [
+        { label: "Plateformes", val: "Android, iOS, web" },
+        { label: "Backend", val: "Supabase temps réel" },
+        { label: "Parcours", val: "4 étapes" },
+        { label: "Statut", val: "Test fermé" },
+      ],
+      liveLabel: "Voir le site",
+      gallery: [
+        { group: "Site · bookloop-5a7b7.web.app", caption: "La page d'accueil : une communauté pour les lecteurs, avec l'accès au test fermé." },
+        { group: "Site · bookloop-5a7b7.web.app", caption: "Le parcours principal, du livre ajouté à l'échange accepté, et ce qui rend les échanges clairs." },
+        { group: "Site · bookloop-5a7b7.web.app", caption: "Pour les lecteurs et pour l'équipe : ce que les lecteurs y gagnent, et le webadmin qui montre l'état de la communauté." },
+      ],
+    },
+
     portfolio: {
       title: "Site de marque personnelle",
       category: "Web / React",
@@ -433,8 +531,8 @@ export default {
         points: [
           "Conception, développement et lancement d'applications mobiles, d'applications web et de panneaux d'administration pour des petites entreprises et des organisations, des besoins jusqu'à la publication sur les stores et l'hébergement.",
           "Création d'agents IA : des assistants basés sur des LLM sur WhatsApp et le web, avec les règles métier appliquées côté serveur et un relais vers un humain (Gemini sur Vertex AI et d'autres fournisseurs).",
-          "Livrés : Teatrul Scena (site, application Flutter, panneau d'administration), Gent's Club & Gent's Kids (2 sites, application de réservation, agent IA de réservation), SmartStudents (application, portail web, admin, logiciel de bureau, assistant IA), 'SUP Radio (site et application de streaming), Vaskmedmeg (application et site).",
-          "En développement : Teravelle (marketplace de produits locaux), Hotar (jeu de course à conquête de territoires), RecepAI (réceptionniste IA pour cliniques), Muza (curateur culturel IA), Positive News Agency et BookLoop.",
+          "Livrés : Teatrul Scena (site, application Flutter, panneau d'administration), Gent's Club & Gent's Kids (2 sites, application de réservation, agent IA de réservation), SmartStudents (application, portail web, admin, logiciel de bureau, assistant IA), 'SUP Radio (site et application de streaming), Vaskmedmeg (application et site), Muza (curateur culturel IA).",
+          "En développement : Teravelle (marketplace de produits locaux), Hotar (jeu de course à conquête de territoires), RecepAI (réceptionniste IA pour cliniques), Positive News Agency (rédaction IA) et BookLoop (application d'échange de livres).",
           "Stack : Flutter, React Native (Expo), React / Next.js, TypeScript, Firebase (Auth, Firestore, Cloud Functions), .NET, Python. Pratiques : architecture propre (MVVM), CI/CD (Codemagic, GitHub Actions), tests unitaires et de widgets.",
         ],
       },

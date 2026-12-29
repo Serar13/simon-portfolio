@@ -11,6 +11,7 @@ const FILTERS = [
   { id: "all", key: "projects.filterAll" },
   { id: "mobile", key: "projects.filterMobile" },
   { id: "ecosystem", key: "projects.filterEco" },
+  { id: "ai", key: "projects.filterAi" },
 ];
 
 const matchesFilter = (project, filter) =>

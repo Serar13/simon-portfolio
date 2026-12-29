@@ -50,6 +50,7 @@ export default {
     "projects.filterAll": "Összes munka",
     "projects.filterMobile": "Mobilalkalmazások",
     "projects.filterEco": "Teljes ökoszisztémák",
+    "projects.filterAi": "AI-ügynökök",
     "projects.ctaEyebrow": "Nyitott vagyok az együttműködésre",
     "projects.ctaTitle": "Nagy terved van?",
     "projects.ctaSub":
@@ -381,6 +382,94 @@ export default {
       ],
     },
 
+    muza: {
+      category: "AI kulturális kurátor",
+      role: "Alapító, termék & full-stack fejlesztő",
+      year: "2026",
+      description: "Beszélgető AI-kurátor: elmondod, hogy érzed magad, vagy mit fejeztél be épp, és ajánl egy filmet, könyvet, zenét vagy színdarabot, ami illik a pillanathoz.",
+      summary: "Nem egy személyiséggel felruházott keresőmotor: a megfelelő művészet attól függ, milyen pillanatban vagy, ezért a Muza abból indul ki, amit érzel, nem egy műfajlistából.",
+      story: "A Muza chatnek tűnik, de egyetlen dolgot csinál. Ha azt írod, „szomorú vagyok”, nem zúdít rád egy listát: elismeri az érzést, és megkérdezi, maradnál-e még benne egy kicsit, vagy kilépnél belőle, és a válasz teljesen megváltoztatja az ajánlást. Románul beszél, a külföldi látogatóknak angolra vált, és minden javasolt címet ellenőriz a TMDB, az Open Library és a MusicBrainz adatbázisában, így soha nem ajánl olyan könyvet, ami nem létezik.",
+      challenge: "Egy AI-nak, amely arról beszélget az emberekkel, hogy érzik magukat, eleve biztonságosnak kell lennie. Soha nem adhatja ki magát terapeutának, nem csúszhat el politika vagy kód felé, és egy valódi veszélyhelyzetben a válaszát nem lehet egy olyan modellre bízni, amelyet rá lehet beszélni, hogy figyelmen kívül hagyja az utasításait.",
+      solution: "Minden üzenet egy szerveroldali folyamaton megy át: előbb egy determinisztikus szűrő, aztán egy 0-s hőmérsékletű Gemini-osztályozó, amely hiba esetén a biztonságos irányba dönt, végül az irányítás. A krízisüzenetek egy rögzített, ember által írt szöveget kapnak a romániai segélyvonalakkal, modell meghívása nélkül; a témán kívüli kérések rögzített elutasítást kapnak. Csak a témába vágó üzenetek jutnak el az ajánlóhoz, amelynek strukturált kimenetét valós katalógusokban ellenőrizzük. Firestore-ba csak a Cloud Functions írhat, a beszélgetések tartalmát nem naplózzuk, a költségeket pedig egy Stripe-pal feltölthető kreditegyenleg tartja kordában.",
+      deliverables: [
+        { title: "Beszélgető kurátor", desc: "Filmek, könyvek, zene és színház a hangulatod szerint, a „maradsz vagy továbblépsz?” kérdéssel." },
+        {
+          title: "Biztonsági réteg",
+          desc: "Regex-előszűrő, hiba esetén biztonságos irányba döntő AI-osztályozó és rögzített, ember által írt krízisválaszok, amelyek soha nem mennek át modellen.",
+        },
+        { title: "Ellenőrzött címek", desc: "Minden ajánlást ellenőrzünk a TMDB, az Open Library és a MusicBrainz adatbázisában, borítókkal és linkekkel." },
+        { title: "Kreditek & fiókok", desc: "Vendégmód a böngészőben, fiókok, kreditegyenleg és Stripe-fizetés." },
+      ],
+      highlights: [
+        { label: "Modell", val: "Gemini" },
+        { label: "Ajánl", val: "Film, könyv, zene, színház" },
+        { label: "Biztonság", val: "Fail-closed" },
+        { label: "Állapot", val: "Élesben" },
+      ],
+      liveLabel: "Próbáld ki a Muzát",
+      gallery: [
+        { group: "Webalkalmazás · muza-scena.web.app", caption: "A kezdőképernyő: meleg sötét és óarany, hangulatból, nem műfajból kiinduló javaslatokkal." },
+        { group: "Weboldal telefonon", caption: "Ugyanez telefonon: a chat, a kreditegyenleg és a figyelmeztetés, hogy a Muza nem egészségügyi szolgáltatás." },
+      ],
+    },
+
+    "positive-news-agency": {
+      category: "AI-szerkesztőség · MVP",
+      role: "Alapító & full-stack fejlesztő",
+      year: "2026",
+      description: "Reklámmentes csatorna, csak jó hírekkel, egy AI-ügynökökből álló folyamatra építve, amely megtalálja, ellenőrzi és megírja a híreket, a közzétételt pedig egy emberi szerkesztő hagyja jóvá.",
+      summary: "Reklám és pánik nélkül: egy szerkesztőség, ahol az AI-ügynökök végzik a terepmunkát, az utolsó szó pedig egy emberé.",
+      story: "A Positive News Agency egy egyszerű ötletből indult: egy hely a konstruktív, megoldásközpontú újságírásnak, reklámok és doomscrolling nélkül. Az egész platformot én építettem: a nyilvános oldalt a rovatokkal, az „5 jó hír 5 percben” hírlevelet, egy oldalt, ahol bárki beküldhet egy jó hírt, a támogatói oldalt egyszeri adományokkal és havi tagsággal, valamint az admint, ahol a szerkesztők minden cikket átnéznek megjelenés előtt.",
+      challenge: "Az AI sok szöveget tud olcsón írni, de a híreknek igaznak kell lenniük. A rendszernek gyorsnak és olcsón üzemeltethetőnek kellett lennie, és közben soha nem tehet közzé magától semmi ellenőrizetlent.",
+      solution: "Egy nyolc ügynökből álló moduláris folyamat (forrásfigyelő, pozitív szűrő, kutatás, tényellenőrzés, író, szerkesztő, SEO & social és egy minőségkapu) viszi a cikket a piszkozattól a jóváhagyásig. A közzététel le van tiltva, amíg a cikket nem hagyták jóvá, és csak ember végezheti el. Az AI-szolgáltató absztrahált (OpenAI, Gemini, Anthropic, DeepSeek), minden hívást egy havi kerethez mérve naplózunk, a cikkenkénti költség pedig látszik a dashboardon.",
+      deliverables: [
+        { title: "Nyilvános híroldal", desc: "Rovatok, cikkoldalak a forrásaikkal, hírlevél-feliratkozás és egy űrlap jó hírek beküldéséhez." },
+        { title: "Ügynökfolyamat", desc: "Nyolc specializált AI-ügynök az RSS-figyeléstől a tényellenőrzésen át a végső minőségkapuig." },
+        { title: "Szerkesztői admin", desc: "Állapotok a piszkozattól a megjelenésig, a közzététel emberi szerkesztőnek fenntartva." },
+        { title: "Költségkontroll", desc: "Napi és havi AI-költségek, átlagos cikkenkénti költség és havi költségkeret." },
+      ],
+      highlights: [
+        { label: "Ügynökök", val: "8 a folyamatban" },
+        { label: "Közzététel", val: "Ember hagyja jóvá" },
+        { label: "AI-szolgáltatók", val: "Cserélhetők" },
+        { label: "Állapot", val: "MVP" },
+      ],
+      liveLabel: "Weboldal megnyitása",
+      gallery: [
+        { group: "Weboldal · Positive News Agency", caption: "A kezdőlap: konstruktív újságírás, rovatok és a legfrissebb hírek, sehol egy reklám." },
+        { group: "Weboldal · Positive News Agency", caption: "A támogatói oldal: egyszeri adományok, havi tagság és az alapító támogatók célja." },
+        { group: "Weboldal telefonon", caption: "Az oldal telefonon, mobile-first, a rovatokkal közvetlenül a cím alatt." },
+      ],
+    },
+
+    bookloop: {
+      category: "Könyvcserélő közösség",
+      role: "Termék, mobil- & webfejlesztő",
+      year: "2025 — jelenleg",
+      description: "Közösség olvasóknak, akik továbbadnák a jó könyveket: cserélj könyvet a közeledben élőkkel, beszéljétek meg chaten, ha a csere elfogadva, és találkozzatok helyi olvasós eseményeken.",
+      summary: "Három felület, egy közösség: Flutter-alkalmazás az olvasóknak, nyilvános weboldal és webadmin azoknak, akik működtetik.",
+      story: "A BookLoop mindenkinek szól, aki épp befejezett egy jó könyvet, és nem akarja, hogy porosodjon. Az olvasók feltöltik a könyveket, amelyeket továbbadnának, böngészik, mit kínálnak mások, cserét ajánlanak, és ha elfogadták, valós idejű chaten egyeztetik a részleteket. A profilok, polcok, kedvencek és jelvények megkönnyítik a bizalmat, a helyi események pedig egy asztalhoz ültetik az olvasókat.",
+      challenge: "Egy cserélő alkalmazás csak akkor működik, ha az emberek megbíznak egymásban, és a folyamat elejétől a végéig világos: nincsenek elveszett üzenetek és kínos alkudozás a kommentekben.",
+      solution: "Világos, négylépéses folyamat (feltöltöd a könyvet, cserét ajánlasz, elfogadod, egyeztettek), és a chat csak a csere elfogadása után nyílik meg. A Flutter-alkalmazás, a Next.js-oldal és a webadmin ugyanazt a Supabase-backendet használja hitelesítésre, adatokra, tárolásra és valós idejű működésre, a webadmin pedig mutatja a közösség felhasználóit, könyveit, cseréit, beszélgetéseit és eseményjelentkezéseit. Az alkalmazás zárt tesztelésben van a Google Playen.",
+      deliverables: [
+        { title: "Mobilalkalmazás", desc: "Flutter-alkalmazás Androidra és iOS-re: könyvek, cserejavaslatok, valós idejű chat, profilok és események." },
+        { title: "Nyilvános weboldal", desc: "Bemutatja a közösséget és a folyamatot, adatvédelmi, felhasználási és fióktörlési oldalakkal." },
+        { title: "Webadmin", desc: "Dashboard a felhasználókhoz, könyvekhez, cserékhez, beszélgetésekhez és eseményjelentkezésekhez." },
+      ],
+      highlights: [
+        { label: "Platformok", val: "Android, iOS, web" },
+        { label: "Backend", val: "Supabase realtime" },
+        { label: "Folyamat", val: "4 lépés" },
+        { label: "Állapot", val: "Zárt teszt" },
+      ],
+      liveLabel: "Weboldal megnyitása",
+      gallery: [
+        { group: "Weboldal · bookloop-5a7b7.web.app", caption: "A kezdőlap: közösség olvasóknak, a zárt tesztbe vezető úttal." },
+        { group: "Weboldal · bookloop-5a7b7.web.app", caption: "A fő folyamat a feltöltött könyvtől az elfogadott cseréig, és ami a cseréket átláthatóvá teszi." },
+        { group: "Weboldal · bookloop-5a7b7.web.app", caption: "Olvasóknak és a csapatnak: amit az olvasók kapnak, és a webadmin, amely a közösség állapotát mutatja." },
+      ],
+    },
+
     portfolio: {
       title: "Személyes márka weboldal",
       category: "Web / React",
@@ -442,8 +531,8 @@ export default {
         points: [
           "Mobilalkalmazásokat, webalkalmazásokat és adminfelületeket tervezek, építek és indítok kisvállalkozásoknak és szervezeteknek, az igényektől az áruházi megjelenésig és a tárhelyig.",
           "AI-ügynököket építek: LLM-alapú asszisztenseket WhatsAppon és a weben, ahol az üzleti szabályokat a szerver érvényesíti, és szükség esetén ember veszi át (Gemini a Vertex AI-on és más szolgáltatók).",
-          "Elkészült: Teatrul Scena (weboldal, Flutter-alkalmazás, adminfelület), Gent's Club és Gent's Kids (2 weboldal, foglalási alkalmazás, AI-foglalási ügynök), SmartStudents (alkalmazás, webportál, admin, asztali szoftver, AI-asszisztens), 'SUP Radio (streamingoldal és alkalmazás), Vaskmedmeg (alkalmazás és weboldal).",
-          "Fejlesztés alatt: Teravelle (helyi termékek piactere), Hotar (területfoglalós futójáték), RecepAI (AI-recepciós klinikáknak), Muza (AI kulturális kurátor), Positive News Agency és BookLoop.",
+          "Elkészült: Teatrul Scena (weboldal, Flutter-alkalmazás, adminfelület), Gent's Club és Gent's Kids (2 weboldal, foglalási alkalmazás, AI-foglalási ügynök), SmartStudents (alkalmazás, webportál, admin, asztali szoftver, AI-asszisztens), 'SUP Radio (streamingoldal és alkalmazás), Vaskmedmeg (alkalmazás és weboldal), Muza (AI kulturális kurátor).",
+          "Fejlesztés alatt: Teravelle (helyi termékek piactere), Hotar (területfoglalós futójáték), RecepAI (AI-recepciós klinikáknak), Positive News Agency (AI-szerkesztőség) és BookLoop (könyvcserélő alkalmazás).",
           "Technológiák: Flutter, React Native (Expo), React / Next.js, TypeScript, Firebase (Auth, Firestore, Cloud Functions), .NET, Python. Gyakorlatok: tiszta architektúra (MVVM), CI/CD (Codemagic, GitHub Actions), unit- és widgettesztek.",
         ],
       },

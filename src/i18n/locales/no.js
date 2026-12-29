@@ -50,6 +50,7 @@ export default {
     "projects.filterAll": "Alt arbeid",
     "projects.filterMobile": "Mobilapper",
     "projects.filterEco": "Komplette økosystemer",
+    "projects.filterAi": "AI-agenter",
     "projects.ctaEyebrow": "Åpen for samarbeid",
     "projects.ctaTitle": "Har du et ambisiøst prosjekt?",
     "projects.ctaSub":
@@ -372,6 +373,94 @@ export default {
       ],
     },
 
+    muza: {
+      category: "Kulturell kurator med AI",
+      role: "Grunnlegger, produkt & fullstack-utvikler",
+      year: "2026",
+      description: "En AI-kurator du kan prate med: fortell hvordan du har det eller hva du nettopp ble ferdig med, så anbefaler den en film, en bok, musikk eller en forestilling som passer øyeblikket.",
+      summary: "Ikke en søkemotor med personlighet: riktig kunst avhenger av øyeblikket du er i, så Muza begynner med hvordan du har det, ikke med en liste over sjangre.",
+      story: "Muza ser ut som en chat, men gjør én ting. Skriver du «jeg er lei meg», kaster den ikke en liste på deg: den anerkjenner følelsen og spør om du vil bli i den en stund eller komme deg ut av den, og svaret endrer anbefalingen helt. Den snakker rumensk, bytter til engelsk for besøkende fra utlandet, og hver tittel den foreslår sjekkes mot TMDB, Open Library og MusicBrainz, så den aldri anbefaler en bok som ikke finnes.",
+      challenge: "En AI som snakker med folk om hvordan de har det, må være trygg fra grunnen av. Den må aldri late som den er terapeut, den skal ikke skli over i politikk eller kode, og i et reelt risikoøyeblikk kan ikke svaret overlates til en modell som kan overtales til å ignorere instruksene sine.",
+      solution: "Hver melding går gjennom en pipeline på serveren: først et deterministisk filter, så en Gemini-klassifiserer med temperatur 0 som velger det trygge alternativet ved feil, og til slutt rutingen. Krisemeldinger får en fast, menneskeskrevet tekst med rumenske hjelpetelefoner, uten at noen modell kalles; meldinger utenfor tema får et fast avslag. Bare relevante meldinger når anbefalingene, og det strukturerte resultatet sjekkes mot ekte kataloger. Bare Cloud Functions kan skrive til Firestore, samtaleinnhold logges ikke, og en kredittlommebok med påfyll via Stripe holder kostnadene under kontroll.",
+      deliverables: [
+        { title: "Kurator i chat", desc: "Film, bøker, musikk og teater valgt etter humøret ditt, med spørsmålet «bli eller gå videre?»." },
+        {
+          title: "Sikkerhetslag",
+          desc: "Regex-forfilter, en AI-klassifiserer som velger det trygge alternativet ved feil, og faste, menneskeskrevne krisesvar som aldri går gjennom en modell.",
+        },
+        { title: "Verifiserte titler", desc: "Hver anbefaling sjekkes mot TMDB, Open Library og MusicBrainz, med omslag og lenker." },
+        { title: "Kreditter & kontoer", desc: "Gjestemodus i nettleseren, kontoer, kredittlommebok og betaling med Stripe." },
+      ],
+      highlights: [
+        { label: "Modell", val: "Gemini" },
+        { label: "Anbefaler", val: "Film, bøker, musikk, teater" },
+        { label: "Sikkerhet", val: "Fail-closed" },
+        { label: "Status", val: "Live" },
+      ],
+      liveLabel: "Prøv Muza",
+      gallery: [
+        { group: "Nettapp · muza-scena.web.app", caption: "Startskjermen: varmt mørke og gammelt gull, med forslag som starter fra et humør, ikke en sjanger." },
+        { group: "Nettstedet på mobil", caption: "Samme opplevelse på mobil: chatten, kredittsaldoen og påminnelsen om at Muza ikke er en medisinsk tjeneste." },
+      ],
+    },
+
+    "positive-news-agency": {
+      category: "AI-redaksjon · MVP",
+      role: "Grunnlegger & fullstack-utvikler",
+      year: "2026",
+      description: "En reklamefri kanal med bare gode nyheter, bygget rundt en pipeline av AI-agenter som finner, sjekker og skriver sakene, og en menneskelig redaktør som trykker «publiser».",
+      summary: "Ingen reklame, ingen panikk: en redaksjon der AI-agentene gjør grovarbeidet og et menneske har siste ord.",
+      story: "Positive News Agency startet med en enkel idé: et sted for konstruktiv, løsningsorientert journalistikk, uten reklame og uten doomscrolling. Jeg bygde hele plattformen: det offentlige nettstedet med kategorier, nyhetsbrevet «5 gode nyheter på 5 minutter», en side der hvem som helst kan sende inn en god nyhet, støttesiden med enkeltgaver og månedlig medlemskap, og adminen der redaktørene går gjennom hver artikkel før den publiseres.",
+      challenge: "AI kan skrive mye tekst billig, men nyheter må være sanne. Systemet måtte være raskt og billig i drift, og likevel aldri publisere noe uverifisert på egen hånd.",
+      solution: "En modulær pipeline med åtte agenter (kildeskanner, positivt filter, research, faktasjekk, skribent, redaktør, SEO & sosiale medier og en kvalitetsport) tar artikkelen fra utkast til godkjent. Publisering er sperret hvis artikkelen ikke er godkjent først, og bare et menneske kan utføre den. AI-leverandøren er abstrahert (OpenAI, Gemini, Anthropic, DeepSeek), hvert kall logges mot et månedsbudsjett, og kostnaden per artikkel vises i dashbordet.",
+      deliverables: [
+        { title: "Offentlig nyhetsside", desc: "Kategorier, artikkelsider med kildene sine, påmelding til nyhetsbrev og et skjema for å sende inn gode nyheter." },
+        { title: "Agent-pipeline", desc: "Åtte spesialiserte AI-agenter, fra RSS-skanning til faktasjekk og den siste kvalitetsporten." },
+        { title: "Redaksjonell admin", desc: "Statuser fra utkast til publisert, med publisering forbeholdt en menneskelig redaktør." },
+        { title: "Kostnadskontroll", desc: "AI-kostnader per dag og måned, gjennomsnittlig kostnad per artikkel og en månedlig budsjettgrense." },
+      ],
+      highlights: [
+        { label: "Agenter", val: "8 i pipelinen" },
+        { label: "Publisering", val: "Godkjent av et menneske" },
+        { label: "AI-leverandører", val: "Utskiftbare" },
+        { label: "Status", val: "MVP" },
+      ],
+      liveLabel: "Besøk nettstedet",
+      gallery: [
+        { group: "Nettsted · Positive News Agency", caption: "Forsiden: konstruktiv journalistikk, kategorier og de nyeste sakene, uten reklame noe sted." },
+        { group: "Nettsted · Positive News Agency", caption: "Støttesiden: enkeltgaver, månedlig medlemskap og målet om grunnleggende støttespillere." },
+        { group: "Nettstedet på mobil", caption: "Nettstedet på mobil, mobile-first, med kategoriene rett under overskriften." },
+      ],
+    },
+
+    bookloop: {
+      category: "Fellesskap for bokbytte",
+      role: "Produkt-, mobil- & webutvikler",
+      year: "2025 — i dag",
+      description: "Et fellesskap for lesere som vil gi gode bøker videre: bytt bøker med folk i nærheten, chat når byttet er godtatt, og møtes på lokale lesearrangementer.",
+      summary: "Tre flater, ett fellesskap: en Flutter-app for lesere, et offentlig nettsted og en webadmin for dem som driver det.",
+      story: "BookLoop er for alle som nettopp har lest ut en god bok og ikke vil at den skal samle støv. Leserne legger inn bøkene de er klare til å gi bort, ser hva andre tilbyr, sender et bytteforslag og avtaler detaljene i en sanntidschat når forslaget er godtatt. Profiler, hyller, favoritter og merker gjør det lettere å stole på hverandre, og lokale arrangementer samler leserne rundt samme bord.",
+      challenge: "En bytteapp fungerer bare hvis folk stoler på hverandre og flyten er tydelig fra start til slutt: ingen tapte meldinger og ingen pinlig pruting i kommentarfeltet.",
+      solution: "En tydelig flyt i fire steg (legg inn boken, send forslag, godta byttet, avtal detaljene), der chatten først åpnes når byttet er godtatt. Flutter-appen, Next.js-nettstedet og webadminen deler én Supabase-backend for innlogging, data, lagring og sanntid, og webadminen viser fellesskapets brukere, bøker, bytter, samtaler og påmeldinger til arrangementer. Appen er i lukket testing på Google Play.",
+      deliverables: [
+        { title: "Mobilapp", desc: "En Flutter-app for Android og iOS: bøker, bytteforslag, sanntidschat, profiler og arrangementer." },
+        { title: "Offentlig nettsted", desc: "Presenterer fellesskapet og flyten, med sider for personvern, vilkår og sletting av konto." },
+        { title: "Webadmin", desc: "Et dashbord for brukere, bøker, bytter, samtaler og påmeldinger til arrangementer." },
+      ],
+      highlights: [
+        { label: "Plattformer", val: "Android, iOS, web" },
+        { label: "Backend", val: "Supabase sanntid" },
+        { label: "Flyt", val: "4 steg" },
+        { label: "Status", val: "Lukket testing" },
+      ],
+      liveLabel: "Besøk nettstedet",
+      gallery: [
+        { group: "Nettsted · bookloop-5a7b7.web.app", caption: "Forsiden: et fellesskap for lesere, med veien inn i den lukkede testen." },
+        { group: "Nettsted · bookloop-5a7b7.web.app", caption: "Hovedflyten, fra innlagt bok til godtatt bytte, og det som gjør byttene tydelige." },
+        { group: "Nettsted · bookloop-5a7b7.web.app", caption: "For lesere og for teamet: hva leserne får, og webadminen som viser tilstanden i fellesskapet." },
+      ],
+    },
+
     portfolio: {
       title: "Nettsted for personlig merkevare",
       category: "Web / React",
@@ -433,8 +522,8 @@ export default {
         points: [
           "Utformer, bygger og lanserer mobilapper, nettapper og adminpaneler for små bedrifter og organisasjoner, fra krav til publisering i appbutikkene og hosting.",
           "Bygger AI-agenter: LLM-assistenter på WhatsApp og nett, der forretningsreglene håndheves på serveren og et menneske kan ta over (Gemini på Vertex AI og andre leverandører).",
-          "Levert: Teatrul Scena (nettsted, Flutter-app, adminpanel), Gent's Club og Gent's Kids (2 nettsteder, bookingapp, AI-bookingagent), SmartStudents (app, nettportal, admin, skrivebordsprogram, AI-assistent), 'SUP Radio (strømmenettsted og app), Vaskmedmeg (app og nettsted).",
-          "Under utvikling: Teravelle (markedsplass for lokale produkter), Hotar (løpespill der du erobrer territorier), RecepAI (AI-resepsjonist for klinikker), Muza (kulturell kurator med AI), Positive News Agency og BookLoop.",
+          "Levert: Teatrul Scena (nettsted, Flutter-app, adminpanel), Gent's Club og Gent's Kids (2 nettsteder, bookingapp, AI-bookingagent), SmartStudents (app, nettportal, admin, skrivebordsprogram, AI-assistent), 'SUP Radio (strømmenettsted og app), Vaskmedmeg (app og nettsted), Muza (kulturell kurator med AI).",
+          "Under utvikling: Teravelle (markedsplass for lokale produkter), Hotar (løpespill der du erobrer territorier), RecepAI (AI-resepsjonist for klinikker), Positive News Agency (AI-redaksjon) og BookLoop (app for bokbytte).",
           "Teknologi: Flutter, React Native (Expo), React / Next.js, TypeScript, Firebase (Auth, Firestore, Cloud Functions), .NET, Python. Praksis: ren arkitektur (MVVM), CI/CD (Codemagic, GitHub Actions), enhets- og widgettester.",
         ],
       },

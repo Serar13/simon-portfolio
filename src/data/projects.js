@@ -17,6 +17,14 @@ import vaskmedmegWebBlogg from "../assets/projects/gallery/vaskmedmeg/web-blogg.
 import vaskmedmegMwebHome from "../assets/projects/gallery/vaskmedmeg/mweb-home.webp";
 import vaskmedmegMwebButikk from "../assets/projects/gallery/vaskmedmeg/mweb-butikk.webp";
 import cultureNodeWeb from "../assets/projects/web/culture-node-desktop.webp";
+import muzaWebHome from "../assets/projects/gallery/muza/web-home.webp";
+import muzaMwebHome from "../assets/projects/gallery/muza/mweb-home.webp";
+import newsWebHome from "../assets/projects/gallery/positive-news-agency/web-home.webp";
+import newsWebSupport from "../assets/projects/gallery/positive-news-agency/web-support.webp";
+import newsMwebHome from "../assets/projects/gallery/positive-news-agency/mweb-home.webp";
+import bookloopWebHome from "../assets/projects/gallery/bookloop/web-home.webp";
+import bookloopWebFlow from "../assets/projects/gallery/bookloop/web-flow.webp";
+import bookloopWebReaders from "../assets/projects/gallery/bookloop/web-readers.webp";
 
 // ---- Gallery screenshots (real captures; see tools/capture.mjs) ----
 import teatruWebRepertoriu from "../assets/projects/gallery/teatrul-scena/web-repertoriu.webp";
@@ -71,7 +79,7 @@ export const projects = [
     title: "SmartStudents",
     accent: "cyan",
     featured: true,
-    kinds: ["mobile", "ecosystem"],
+    kinds: ["mobile", "ecosystem", "ai"],
     previewUrl: "smartstudent.ro",
     desktopImage: smartWebHome,
     mobileImage: smartAppReduceri,
@@ -92,7 +100,7 @@ export const projects = [
     title: "Gent's Club & Gent's Kids",
     accent: "amber",
     featured: true,
-    kinds: ["mobile", "ecosystem"],
+    kinds: ["mobile", "ecosystem", "ai"],
     previewUrl: "gentsclub.ro",
     desktopImage: gentsWebClub,
     // One browser, two sites: the mockup switches between these tabs.
@@ -170,6 +178,59 @@ export const projects = [
       { src: vaskmedmegPoster, kind: "phone" },
       { src: vaskmedmegDaily, kind: "phone" },
       { src: vaskmedmegCalendar, kind: "phone" },
+    ],
+  },
+  {
+    id: "muza",
+    title: "Muza",
+    accent: "amber",
+    featured: true,
+    kinds: ["ai"],
+    previewUrl: "muza-scena.web.app",
+    desktopImage: muzaWebHome,
+    webOnly: true,
+    tech: ["AI Agent", "Gemini", "React", "Firebase", "Cloud Functions", "Stripe", "TMDB", "Open Library", "MusicBrainz"],
+    links: { live: "https://muza-scena.web.app", github: "https://github.com/Serar13" },
+    gallery: [
+      { src: muzaWebHome, kind: "desktop" },
+      { src: muzaMwebHome, kind: "phone" },
+    ],
+  },
+  {
+    id: "positive-news-agency",
+    title: "Positive News Agency",
+    accent: "cyan",
+    featured: false,
+    kinds: ["ai", "ecosystem"],
+    previewUrl: "positive-news-agency--positivenews-c6511.us-central1.hosted.app",
+    desktopImage: newsWebHome,
+    webOnly: true,
+    tech: ["Multi-agent AI", "Next.js", "React", "TypeScript", "Tailwind CSS", "Firebase", "App Hosting", "RSS"],
+    links: {
+      live: "https://positive-news-agency--positivenews-c6511.us-central1.hosted.app",
+      github: "https://github.com/Serar13",
+    },
+    gallery: [
+      { src: newsWebHome, kind: "desktop" },
+      { src: newsWebSupport, kind: "desktop" },
+      { src: newsMwebHome, kind: "phone" },
+    ],
+  },
+  {
+    id: "bookloop",
+    title: "BookLoop",
+    accent: "amber",
+    featured: false,
+    kinds: ["ecosystem"],
+    previewUrl: "bookloop-5a7b7.web.app",
+    desktopImage: bookloopWebHome,
+    webOnly: true,
+    tech: ["Mobile App", "Website", "Web Admin", "Flutter", "Next.js", "Supabase", "Realtime Chat"],
+    links: { live: "https://bookloop-5a7b7.web.app", github: "https://github.com/Serar13" },
+    gallery: [
+      { src: bookloopWebHome, kind: "desktop" },
+      { src: bookloopWebFlow, kind: "desktop" },
+      { src: bookloopWebReaders, kind: "desktop" },
     ],
   },
   {

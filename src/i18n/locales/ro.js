@@ -50,6 +50,7 @@ export default {
     "projects.filterAll": "Toate",
     "projects.filterMobile": "Aplicații mobile",
     "projects.filterEco": "Ecosisteme complete",
+    "projects.filterAi": "Agenți AI",
     "projects.ctaEyebrow": "Deschis la colaborări",
     "projects.ctaTitle": "Ai un proiect ambițios în minte?",
     "projects.ctaSub":
@@ -426,6 +427,94 @@ export default {
       ],
     },
 
+    muza: {
+      category: "Curator cultural cu AI",
+      role: "Fondator, produs & dezvoltator full-stack",
+      year: "2026",
+      description: "Un curator cultural conversațional: îi spui cum te simți sau ce ai terminat de citit, și îți recomandă un film, o carte, muzică sau o piesă de teatru potrivite momentului.",
+      summary: "Nu e un motor de căutare cu personalitate: arta potrivită depinde de momentul în care ești, așa că Muza pornește de la ce simți, nu de la o listă de genuri.",
+      story: "Muza arată ca un chat, dar face un singur lucru. Dacă îi scrii „sunt trist”, nu îți aruncă o listă: îți validează starea și te întreabă dacă vrei să rămâi o vreme în ea sau să ieși din ea, iar răspunsul schimbă complet recomandarea. Vorbește română, trece pe engleză pentru vizitatorii din străinătate, iar fiecare titlu propus e verificat în TMDB, Open Library și MusicBrainz, ca să nu recomande niciodată o carte care nu există.",
+      challenge: "Un AI care vorbește cu oamenii despre cum se simt trebuie să fie sigur prin construcție. Nu are voie să pretindă că e terapeut, nu are voie să alunece în politică sau cod, iar într-un moment real de risc răspunsul nu poate fi lăsat unui model care ar putea fi convins să-și ignore instrucțiunile.",
+      solution: "Fiecare mesaj trece printr-o conductă pe server: întâi un filtru determinist, apoi un clasificator Gemini cu temperatura 0 care, la eroare, alege varianta sigură, apoi rutarea. Mesajele de criză primesc un text fix, scris de om, cu liniile de ajutor din România, fără să fie apelat vreun model; cererile din afara subiectului primesc un refuz fix. Doar mesajele relevante ajung la recomandări, iar rezultatul structurat e verificat în cataloage reale. Doar Cloud Functions pot scrie în Firestore, conținutul conversațiilor nu e logat, iar un portofel de credite cu reîncărcare prin Stripe ține costurile sub control.",
+      deliverables: [
+        { title: "Curator conversațional", desc: "Filme, cărți, muzică și teatru alese după starea ta, cu întrebarea „rămâi sau ieși?”." },
+        {
+          title: "Strat de siguranță",
+          desc: "Prefiltru regex, clasificator AI care alege varianta sigură la eroare și răspunsuri de criză fixe, scrise de om, care nu trec niciodată printr-un model.",
+        },
+        { title: "Titluri verificate", desc: "Fiecare recomandare e verificată în TMDB, Open Library și MusicBrainz, cu coperți și linkuri." },
+        { title: "Credite & conturi", desc: "Mod vizitator în browser, conturi, portofel de credite și plăți prin Stripe." },
+      ],
+      highlights: [
+        { label: "Model", val: "Gemini" },
+        { label: "Recomandă", val: "Filme, cărți, muzică, teatru" },
+        { label: "Siguranță", val: "Fail-closed" },
+        { label: "Status", val: "Live" },
+      ],
+      liveLabel: "Încearcă Muza",
+      gallery: [
+        { group: "Aplicație web · muza-scena.web.app", caption: "Ecranul de start: întuneric cald și auriu vechi, cu sugestii care pornesc de la o stare, nu de la un gen." },
+        { group: "Website pe telefon", caption: "Aceeași experiență pe telefon: chatul, soldul de credite și mențiunea că Muza nu e un serviciu medical." },
+      ],
+    },
+
+    "positive-news-agency": {
+      category: "Redacție cu AI · MVP",
+      role: "Fondator & dezvoltator full-stack",
+      year: "2026",
+      description: "Un canal fără reclame, doar cu vești bune, construit în jurul unei conducte de agenți AI care găsesc, verifică și scriu știrile, și al unui editor uman care apasă „publică”.",
+      summary: "Fără reclame, fără panică: o redacție în care agenții AI fac munca de teren, iar ultimul cuvânt îl are un om.",
+      story: "Positive News Agency a pornit de la o idee simplă: un loc pentru jurnalism constructiv, bazat pe soluții, fără reclame și fără doomscrolling. Am construit toată platforma: site-ul public cu categorii, newsletterul „5 vești bune în 5 minute”, o pagină prin care oricine poate trimite o veste bună, pagina de susținere cu donații unice și membership lunar, și adminul în care editorii verifică fiecare articol înainte să apară.",
+      challenge: "AI-ul poate scrie mult text ieftin, dar știrile trebuie să fie adevărate. Sistemul trebuia să fie rapid și ieftin de rulat, și totuși să nu publice niciodată singur ceva neverificat.",
+      solution: "O conductă modulară de opt agenți (scanare surse, filtru pozitiv, documentare, fact-check, redactor, editor, SEO & social și o poartă de calitate) duce articolul de la draft la aprobat. Publicarea e blocată dacă articolul nu a fost aprobat înainte și doar un om o poate face. Furnizorul AI e abstractizat (OpenAI, Gemini, Anthropic, DeepSeek), iar fiecare apel e înregistrat față de un buget lunar, cu costul per articol afișat în dashboard.",
+      deliverables: [
+        { title: "Site public de știri", desc: "Categorii, pagini de articol cu sursele lor, abonare la newsletter și un formular pentru vești bune." },
+        { title: "Conducta de agenți", desc: "Opt agenți AI specializați, de la scanarea RSS până la fact-check și poarta finală de calitate." },
+        { title: "Admin editorial", desc: "Statusuri de la draft la publicat, cu publicarea rezervată unui editor uman." },
+        { title: "Controlul costurilor", desc: "Costuri AI pe zi și pe lună, costul mediu per articol și o limită de buget lunar." },
+      ],
+      highlights: [
+        { label: "Agenți", val: "8 în conductă" },
+        { label: "Publicare", val: "Aprobată de om" },
+        { label: "Furnizori AI", val: "Interschimbabili" },
+        { label: "Status", val: "MVP" },
+      ],
+      liveLabel: "Vezi website-ul",
+      gallery: [
+        { group: "Site · Positive News Agency", caption: "Pagina principală: jurnalism constructiv, categorii și ultimele știri, fără nicio reclamă." },
+        { group: "Site · Positive News Agency", caption: "Pagina de susținere: donații unice, membership lunar și obiectivul de susținători fondatori." },
+        { group: "Website pe telefon", caption: "Site-ul pe telefon, mobile-first, cu categoriile chiar sub titlu." },
+      ],
+    },
+
+    bookloop: {
+      category: "Comunitate de schimb de cărți",
+      role: "Produs, dezvoltator mobil & web",
+      year: "2025 — Prezent",
+      description: "O comunitate pentru cititorii care vor să dea mai departe cărțile bune: schimbi cărți cu oameni din apropiere, vorbiți pe chat după ce schimbul e acceptat și vă întâlniți la evenimente locale de lectură.",
+      summary: "Trei suprafețe, o singură comunitate: o aplicație Flutter pentru cititori, un site public și un webadmin pentru cei care o administrează.",
+      story: "BookLoop e pentru oricine a terminat o carte bună și nu vrea s-o lase să adune praf. Cititorii adaugă cărțile pe care sunt gata să le dea, văd ce oferă ceilalți, trimit o propunere de schimb și, după ce e acceptată, stabilesc detaliile într-un chat în timp real. Profilurile, rafturile, favoritele și badge-urile fac comunitatea mai ușor de crezut, iar evenimentele locale îi aduc pe cititori la aceeași masă.",
+      challenge: "O aplicație de schimb merge doar dacă oamenii au încredere unii în alții și dacă fluxul e clar de la cap la coadă: fără mesaje pierdute și fără negocieri stânjenitoare în comentarii.",
+      solution: "Un flux clar în patru pași (adaugi cartea, trimiți propunerea, accepți schimbul, stabiliți detaliile), cu chatul deschis doar după ce schimbul e acceptat. Aplicația Flutter, site-ul Next.js și webadminul folosesc același backend Supabase pentru autentificare, date, stocare și realtime, iar webadminul arată utilizatorii, cărțile, schimburile, conversațiile și participările la evenimente. Aplicația e în closed testing pe Google Play.",
+      deliverables: [
+        { title: "Aplicația mobilă", desc: "Aplicație Flutter pentru Android și iOS: cărți, propuneri de schimb, chat în timp real, profiluri și evenimente." },
+        { title: "Site public", desc: "Prezintă comunitatea și fluxul, cu paginile de confidențialitate, termeni și ștergere cont." },
+        { title: "Webadmin", desc: "Un dashboard pentru utilizatori, cărți, schimburi, conversații și participări la evenimente." },
+      ],
+      highlights: [
+        { label: "Platforme", val: "Android, iOS, web" },
+        { label: "Backend", val: "Supabase realtime" },
+        { label: "Flux", val: "4 pași" },
+        { label: "Status", val: "Closed testing" },
+      ],
+      liveLabel: "Vezi website-ul",
+      gallery: [
+        { group: "Site · bookloop-5a7b7.web.app", caption: "Pagina principală: o comunitate pentru cititori, cu intrarea în testarea închisă." },
+        { group: "Site · bookloop-5a7b7.web.app", caption: "Fluxul principal, de la cartea adăugată la schimbul acceptat, și ce face schimburile clare." },
+        { group: "Site · bookloop-5a7b7.web.app", caption: "Pentru cititori și pentru echipă: ce câștigă cititorii și webadminul care arată starea comunității." },
+      ],
+    },
+
     portfolio: {
       title: "Site de brand personal",
       category: "Web / React",
@@ -496,8 +585,8 @@ export default {
         points: [
           "Proiectez, construiesc și lansez aplicații mobile, aplicații web și panouri de administrare pentru firme mici și organizații, de la cerințe până la publicarea în magazine și pe hosting.",
           "Construiesc agenți AI: asistenți bazați pe LLM pe WhatsApp și web, cu regulile de business aplicate pe server și predare către un om (Gemini pe Vertex AI și alți furnizori).",
-          "Livrate: Teatrul Scena (site, aplicație Flutter, panou de administrare), Gent's Club și Gent's Kids (2 site-uri, aplicație de programări, agent AI de programări), SmartStudents (aplicație, portal web, admin, software desktop, asistent AI), 'SUP Radio (site și aplicație de streaming), Vaskmedmeg (aplicație și site).",
-          "În dezvoltare: Teravelle (piață de produse locale), Hotar (joc de alergare cu capturare de teritorii), RecepAI (recepționer AI pentru clinici), Muza (curator cultural cu AI), Positive News Agency și BookLoop.",
+          "Livrate: Teatrul Scena (site, aplicație Flutter, panou de administrare), Gent's Club și Gent's Kids (2 site-uri, aplicație de programări, agent AI de programări), SmartStudents (aplicație, portal web, admin, software desktop, asistent AI), 'SUP Radio (site și aplicație de streaming), Vaskmedmeg (aplicație și site), Muza (curator cultural cu AI).",
+          "În dezvoltare: Teravelle (piață de produse locale), Hotar (joc de alergare cu capturare de teritorii), RecepAI (recepționer AI pentru clinici), Positive News Agency (redacție cu agenți AI) și BookLoop (aplicație de schimb de cărți).",
           "Stack: Flutter, React Native (Expo), React / Next.js, TypeScript, Firebase (Auth, Firestore, Cloud Functions), .NET, Python. Practici: arhitectură curată (MVVM), CI/CD (Codemagic, GitHub Actions), teste unitare și de widget.",
         ],
       },

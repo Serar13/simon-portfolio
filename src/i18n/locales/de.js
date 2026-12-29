@@ -50,6 +50,7 @@ export default {
     "projects.filterAll": "Alle Arbeiten",
     "projects.filterMobile": "Mobile Apps",
     "projects.filterEco": "Komplette Ökosysteme",
+    "projects.filterAi": "KI-Agenten",
     "projects.ctaEyebrow": "Offen für Zusammenarbeit",
     "projects.ctaTitle": "Du hast ein ambitioniertes Projekt?",
     "projects.ctaSub":
@@ -372,6 +373,94 @@ export default {
       ],
     },
 
+    muza: {
+      category: "KI-Kulturkurator",
+      role: "Gründer, Produkt & Full-Stack-Entwickler",
+      year: "2026",
+      description: "Ein KI-Kurator zum Chatten: Sag ihm, wie du dich fühlst oder was du gerade beendet hast, und er empfiehlt einen Film, ein Buch, Musik oder ein Theaterstück, das zum Moment passt.",
+      summary: "Keine Suchmaschine mit Persönlichkeit: Welche Kunst passt, hängt vom Moment ab, deshalb beginnt Muza bei deinem Gefühl, nicht bei einer Liste von Genres.",
+      story: "Muza sieht aus wie ein Chat, macht aber genau eine Sache. Schreibst du „Ich bin traurig“, wirft sie dir keine Liste hin: Sie nimmt das Gefühl ernst und fragt, ob du noch eine Weile darin bleiben oder herauskommen möchtest, und die Antwort verändert die Empfehlung komplett. Sie spricht Rumänisch, wechselt für Besucher aus dem Ausland ins Englische, und jeder vorgeschlagene Titel wird bei TMDB, Open Library und MusicBrainz geprüft, damit sie nie ein Buch empfiehlt, das es nicht gibt.",
+      challenge: "Eine KI, die mit Menschen darüber spricht, wie es ihnen geht, muss von Grund auf sicher sein. Sie darf nie vorgeben, Therapeutin zu sein, darf nicht in Politik oder Code abdriften, und in einem echten Risikomoment darf die Antwort nicht einem Modell überlassen werden, das man zum Ignorieren seiner Anweisungen überreden könnte.",
+      solution: "Jede Nachricht durchläuft eine serverseitige Pipeline: zuerst ein deterministischer Filter, dann ein Gemini-Klassifikator mit Temperatur 0, der im Fehlerfall die sichere Seite wählt, dann das Routing. Krisennachrichten erhalten einen festen, von Menschen geschriebenen Text mit rumänischen Hilfetelefonen, ohne dass ein Modell aufgerufen wird; themenfremde Anfragen eine feste Absage. Nur passende Nachrichten erreichen die Empfehlung, deren strukturierte Ausgabe gegen echte Kataloge geprüft wird. Nur Cloud Functions dürfen in Firestore schreiben, Gesprächsinhalte werden nicht geloggt, und ein Guthaben-Wallet mit Stripe-Aufladung hält die Kosten im Griff.",
+      deliverables: [
+        { title: "Kurator im Chat", desc: "Filme, Bücher, Musik und Theater nach deiner Stimmung, mit der Frage „bleiben oder weitergehen?“." },
+        {
+          title: "Sicherheitsschicht",
+          desc: "Regex-Vorfilter, ein KI-Klassifikator, der im Zweifel sicher entscheidet, und feste, von Menschen geschriebene Krisenantworten, die nie durch ein Modell laufen.",
+        },
+        { title: "Geprüfte Titel", desc: "Jede Empfehlung wird bei TMDB, Open Library und MusicBrainz geprüft, mit Covern und Links." },
+        { title: "Guthaben & Konten", desc: "Gastmodus im Browser, Konten, ein Guthaben-Wallet und Zahlungen über Stripe." },
+      ],
+      highlights: [
+        { label: "Modell", val: "Gemini" },
+        { label: "Empfiehlt", val: "Film, Bücher, Musik, Theater" },
+        { label: "Sicherheit", val: "Fail-closed" },
+        { label: "Status", val: "Live" },
+      ],
+      liveLabel: "Muza ausprobieren",
+      gallery: [
+        { group: "Web-App · muza-scena.web.app", caption: "Der Startbildschirm: warmes Dunkel und Altgold, mit Vorschlägen, die bei einer Stimmung beginnen, nicht bei einem Genre." },
+        { group: "Website auf dem Smartphone", caption: "Dasselbe auf dem Handy: der Chat, das Guthaben und der Hinweis, dass Muza kein medizinischer Dienst ist." },
+      ],
+    },
+
+    "positive-news-agency": {
+      category: "KI-Redaktion · MVP",
+      role: "Gründer & Full-Stack-Entwickler",
+      year: "2026",
+      description: "Ein werbefreier Kanal nur für gute Nachrichten, aufgebaut um eine Pipeline aus KI-Agenten, die Geschichten finden, prüfen und schreiben, und eine menschliche Redaktion, die auf „Veröffentlichen“ drückt.",
+      summary: "Keine Werbung, keine Panik: eine Redaktion, in der KI-Agenten die Fleißarbeit machen und ein Mensch das letzte Wort hat.",
+      story: "Positive News Agency begann mit einer einfachen Idee: ein Ort für konstruktiven, lösungsorientierten Journalismus, ohne Werbung und ohne Doomscrolling. Ich habe die ganze Plattform gebaut: die öffentliche Seite mit Rubriken, den Newsletter „5 gute Nachrichten in 5 Minuten“, eine Seite, auf der jede und jeder eine gute Nachricht einsenden kann, die Unterstützungsseite mit Einzelspenden und Monatsmitgliedschaft und den Admin-Bereich, in dem die Redaktion jeden Artikel vor dem Erscheinen prüft.",
+      challenge: "KI kann viel Text billig schreiben, aber Nachrichten müssen stimmen. Das System sollte schnell und günstig im Betrieb sein und trotzdem nie selbstständig etwas Ungeprüftes veröffentlichen.",
+      solution: "Eine modulare Pipeline aus acht Agenten (Quellen-Scanner, Positiv-Filter, Recherche, Faktencheck, Autor, Redakteur, SEO & Social und ein Qualitäts-Gate) bringt einen Artikel vom Entwurf bis zur Freigabe. Veröffentlichen ist gesperrt, solange der Artikel nicht freigegeben wurde, und nur ein Mensch kann es auslösen. Der KI-Anbieter ist abstrahiert (OpenAI, Gemini, Anthropic, DeepSeek), jeder Aufruf wird gegen ein Monatsbudget protokolliert, und die Kosten pro Artikel stehen im Dashboard.",
+      deliverables: [
+        { title: "Öffentliche Nachrichtenseite", desc: "Rubriken, Artikelseiten mit ihren Quellen, Newsletter-Anmeldung und ein Formular für gute Nachrichten." },
+        { title: "Agenten-Pipeline", desc: "Acht spezialisierte KI-Agenten, vom RSS-Scan über den Faktencheck bis zum finalen Qualitäts-Gate." },
+        { title: "Redaktions-Admin", desc: "Status vom Entwurf bis zur Veröffentlichung, wobei das Veröffentlichen einem Menschen vorbehalten ist." },
+        { title: "Kostenkontrolle", desc: "KI-Kosten pro Tag und Monat, durchschnittliche Kosten pro Artikel und ein monatliches Budgetlimit." },
+      ],
+      highlights: [
+        { label: "Agenten", val: "8 in der Pipeline" },
+        { label: "Veröffentlichung", val: "Von Menschen freigegeben" },
+        { label: "KI-Anbieter", val: "Austauschbar" },
+        { label: "Status", val: "MVP" },
+      ],
+      liveLabel: "Website besuchen",
+      gallery: [
+        { group: "Website · Positive News Agency", caption: "Die Startseite: konstruktiver Journalismus, Rubriken und die neuesten Geschichten, nirgends Werbung." },
+        { group: "Website · Positive News Agency", caption: "Die Unterstützungsseite: Einzelspenden, Monatsmitgliedschaft und das Ziel der Gründungsunterstützer." },
+        { group: "Website auf dem Smartphone", caption: "Die Seite auf dem Handy, mobile-first, mit den Rubriken direkt unter der Schlagzeile." },
+      ],
+    },
+
+    bookloop: {
+      category: "Bücher-Tausch-Community",
+      role: "Produkt-, Mobile- & Web-Entwickler",
+      year: "2025 — heute",
+      description: "Eine Community für Leserinnen und Leser, die gute Bücher weitergeben wollen: Bücher mit Menschen in der Nähe tauschen, nach angenommenem Tausch chatten und sich bei lokalen Lese-Events treffen.",
+      summary: "Drei Oberflächen, eine Community: eine Flutter-App für Lesende, eine öffentliche Website und ein Webadmin für das Team dahinter.",
+      story: "BookLoop ist für alle, die gerade ein gutes Buch beendet haben und es nicht verstauben lassen wollen. Lesende stellen die Bücher ein, die sie abgeben möchten, stöbern im Angebot der anderen, schicken einen Tauschvorschlag und klären nach der Annahme die Details im Echtzeit-Chat. Profile, Regale, Favoriten und Abzeichen schaffen Vertrauen, und lokale Events bringen die Lesenden an einen Tisch.",
+      challenge: "Eine Tausch-App funktioniert nur, wenn die Leute einander vertrauen und der Ablauf von Anfang bis Ende klar ist: keine verlorenen Nachrichten, kein peinliches Feilschen in den Kommentaren.",
+      solution: "Ein klarer Ablauf in vier Schritten (Buch einstellen, Vorschlag senden, Tausch annehmen, Details klären), wobei der Chat erst nach angenommenem Tausch öffnet. Die Flutter-App, die Next.js-Seite und der Webadmin teilen ein Supabase-Backend für Login, Daten, Speicher und Echtzeit, und der Webadmin zeigt Nutzer, Bücher, Tausche, Gespräche und Event-Anmeldungen. Die App ist im geschlossenen Test bei Google Play.",
+      deliverables: [
+        { title: "Mobile App", desc: "Eine Flutter-App für Android und iOS: Bücher, Tauschvorschläge, Echtzeit-Chat, Profile und Events." },
+        { title: "Öffentliche Website", desc: "Stellt die Community und den Ablauf vor, mit Datenschutz-, AGB- und Kontolöschungsseiten." },
+        { title: "Webadmin", desc: "Ein Dashboard für Nutzer, Bücher, Tausche, Gespräche und Event-Anmeldungen." },
+      ],
+      highlights: [
+        { label: "Plattformen", val: "Android, iOS, Web" },
+        { label: "Backend", val: "Supabase Realtime" },
+        { label: "Ablauf", val: "4 Schritte" },
+        { label: "Status", val: "Geschlossener Test" },
+      ],
+      liveLabel: "Website besuchen",
+      gallery: [
+        { group: "Website · bookloop-5a7b7.web.app", caption: "Die Startseite: eine Community für Lesende, mit dem Weg in den geschlossenen Test." },
+        { group: "Website · bookloop-5a7b7.web.app", caption: "Der Hauptablauf vom eingestellten Buch bis zum angenommenen Tausch, und was Tausche klar macht." },
+        { group: "Website · bookloop-5a7b7.web.app", caption: "Für Lesende und fürs Team: was Lesende davon haben, und der Webadmin mit dem Zustand der Community." },
+      ],
+    },
+
     portfolio: {
       title: "Personal-Brand-Website",
       category: "Web / React",
@@ -433,8 +522,8 @@ export default {
         points: [
           "Konzeption, Entwicklung und Launch von mobilen Apps, Web-Apps und Admin-Panels für kleine Unternehmen und Organisationen, von den Anforderungen bis zur Store-Veröffentlichung und zum Hosting.",
           "Entwicklung von KI-Agenten: LLM-Assistenten auf WhatsApp und im Web, mit serverseitig durchgesetzten Geschäftsregeln und Übergabe an einen Menschen (Gemini auf Vertex AI und andere Anbieter).",
-          "Ausgeliefert: Teatrul Scena (Website, Flutter-App, Admin-Panel), Gent's Club & Gent's Kids (2 Websites, Buchungs-App, KI-Buchungsagent), SmartStudents (App, Webportal, Admin, Desktop-Software, KI-Assistent), 'SUP Radio (Streaming-Website und App), Vaskmedmeg (App und Website).",
-          "In Entwicklung: Teravelle (Marktplatz für lokale Produkte), Hotar (Lauf-Spiel mit Gebietseroberung), RecepAI (KI-Rezeption für Kliniken), Muza (KI-Kulturkurator), Positive News Agency und BookLoop.",
+          "Ausgeliefert: Teatrul Scena (Website, Flutter-App, Admin-Panel), Gent's Club & Gent's Kids (2 Websites, Buchungs-App, KI-Buchungsagent), SmartStudents (App, Webportal, Admin, Desktop-Software, KI-Assistent), 'SUP Radio (Streaming-Website und App), Vaskmedmeg (App und Website), Muza (KI-Kulturkurator).",
+          "In Entwicklung: Teravelle (Marktplatz für lokale Produkte), Hotar (Lauf-Spiel mit Gebietseroberung), RecepAI (KI-Rezeption für Kliniken), Positive News Agency (KI-Redaktion) und BookLoop (Bücher-Tausch-App).",
           "Stack: Flutter, React Native (Expo), React / Next.js, TypeScript, Firebase (Auth, Firestore, Cloud Functions), .NET, Python. Praktiken: Clean Architecture (MVVM), CI/CD (Codemagic, GitHub Actions), Unit- und Widget-Tests.",
         ],
       },
