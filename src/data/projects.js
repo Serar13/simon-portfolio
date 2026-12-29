@@ -221,7 +221,7 @@ export const projects = [
     title: "BookLoop",
     accent: "amber",
     featured: false,
-    kinds: ["ecosystem"],
+    kinds: ["mobile", "ecosystem"],
     previewUrl: "bookloop-5a7b7.web.app",
     desktopImage: bookloopWebHome,
     webOnly: true,
