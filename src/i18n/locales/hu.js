@@ -388,7 +388,7 @@ export default {
       year: "2026",
       description: "Beszélgető AI-kurátor: elmondod, hogy érzed magad, vagy mit fejeztél be épp, és ajánl egy filmet, könyvet, zenét vagy színdarabot, ami illik a pillanathoz.",
       summary: "Nem egy személyiséggel felruházott keresőmotor: a megfelelő művészet attól függ, milyen pillanatban vagy, ezért a Muza abból indul ki, amit érzel, nem egy műfajlistából.",
-      story: "A Muza chatnek tűnik, de egyetlen dolgot csinál. Ha azt írod, „szomorú vagyok”, nem zúdít rád egy listát: elismeri az érzést, és megkérdezi, maradnál-e még benne egy kicsit, vagy kilépnél belőle, és a válasz teljesen megváltoztatja az ajánlást. Románul beszél, a külföldi látogatóknak angolra vált, és minden javasolt címet ellenőriz a TMDB, az Open Library és a MusicBrainz adatbázisában, így soha nem ajánl olyan könyvet, ami nem létezik.",
+      story: "A Muza chatnek tűnik, de egyetlen dolgot csinál. Ha azt írod, „szomorú vagyok”, nem zúdít rád egy listát: elismeri az érzést, és megkérdezi, maradnál-e még benne egy kicsit, vagy kilépnél belőle, és a válasz teljesen megváltoztatja az ajánlást. Románul beszél, a külföldi látogatóknak angolra vált, és a javasolt könyveket és zenéket ellenőrzi az Open Library és a MusicBrainz adatbázisában, így soha nem ajánl olyan könyvet, ami nem létezik.",
       challenge: "Egy AI-nak, amely arról beszélget az emberekkel, hogy érzik magukat, eleve biztonságosnak kell lennie. Soha nem adhatja ki magát terapeutának, nem csúszhat el politika vagy kód felé, és egy valódi veszélyhelyzetben a válaszát nem lehet egy olyan modellre bízni, amelyet rá lehet beszélni, hogy figyelmen kívül hagyja az utasításait.",
       solution: "Minden üzenet egy szerveroldali folyamaton megy át: előbb egy determinisztikus szűrő, aztán egy 0-s hőmérsékletű Gemini-osztályozó, amely hiba esetén a biztonságos irányba dönt, végül az irányítás. A krízisüzenetek egy rögzített, ember által írt szöveget kapnak a romániai segélyvonalakkal, modell meghívása nélkül; a témán kívüli kérések rögzített elutasítást kapnak. Csak a témába vágó üzenetek jutnak el az ajánlóhoz, amelynek strukturált kimenetét valós katalógusokban ellenőrizzük. Firestore-ba csak a Cloud Functions írhat, a beszélgetések tartalmát nem naplózzuk, a költségeket pedig egy Stripe-pal feltölthető kreditegyenleg tartja kordában.",
       deliverables: [
@@ -397,7 +397,7 @@ export default {
           title: "Biztonsági réteg",
           desc: "Regex-előszűrő, hiba esetén biztonságos irányba döntő AI-osztályozó és rögzített, ember által írt krízisválaszok, amelyek soha nem mennek át modellen.",
         },
-        { title: "Ellenőrzött címek", desc: "Minden ajánlást ellenőrzünk a TMDB, az Open Library és a MusicBrainz adatbázisában, borítókkal és linkekkel." },
+        { title: "Ellenőrzött címek", desc: "A könyv- és zeneajánlásokat az Open Library és a MusicBrainz adatbázisában ellenőrizzük, mielőtt hozzád érnek." },
         { title: "Kreditek & fiókok", desc: "Vendégmód a böngészőben, fiókok, kreditegyenleg és Stripe-fizetés." },
       ],
       highlights: [

@@ -379,7 +379,7 @@ export default {
       year: "2026",
       description: "En AI-kurator du kan prate med: fortell hvordan du har det eller hva du nettopp ble ferdig med, så anbefaler den en film, en bok, musikk eller en forestilling som passer øyeblikket.",
       summary: "Ikke en søkemotor med personlighet: riktig kunst avhenger av øyeblikket du er i, så Muza begynner med hvordan du har det, ikke med en liste over sjangre.",
-      story: "Muza ser ut som en chat, men gjør én ting. Skriver du «jeg er lei meg», kaster den ikke en liste på deg: den anerkjenner følelsen og spør om du vil bli i den en stund eller komme deg ut av den, og svaret endrer anbefalingen helt. Den snakker rumensk, bytter til engelsk for besøkende fra utlandet, og hver tittel den foreslår sjekkes mot TMDB, Open Library og MusicBrainz, så den aldri anbefaler en bok som ikke finnes.",
+      story: "Muza ser ut som en chat, men gjør én ting. Skriver du «jeg er lei meg», kaster den ikke en liste på deg: den anerkjenner følelsen og spør om du vil bli i den en stund eller komme deg ut av den, og svaret endrer anbefalingen helt. Den snakker rumensk, bytter til engelsk for besøkende fra utlandet, og bøkene og musikken den foreslår sjekkes mot Open Library og MusicBrainz, så den aldri anbefaler en bok som ikke finnes.",
       challenge: "En AI som snakker med folk om hvordan de har det, må være trygg fra grunnen av. Den må aldri late som den er terapeut, den skal ikke skli over i politikk eller kode, og i et reelt risikoøyeblikk kan ikke svaret overlates til en modell som kan overtales til å ignorere instruksene sine.",
       solution: "Hver melding går gjennom en pipeline på serveren: først et deterministisk filter, så en Gemini-klassifiserer med temperatur 0 som velger det trygge alternativet ved feil, og til slutt rutingen. Krisemeldinger får en fast, menneskeskrevet tekst med rumenske hjelpetelefoner, uten at noen modell kalles; meldinger utenfor tema får et fast avslag. Bare relevante meldinger når anbefalingene, og det strukturerte resultatet sjekkes mot ekte kataloger. Bare Cloud Functions kan skrive til Firestore, samtaleinnhold logges ikke, og en kredittlommebok med påfyll via Stripe holder kostnadene under kontroll.",
       deliverables: [
@@ -388,7 +388,7 @@ export default {
           title: "Sikkerhetslag",
           desc: "Regex-forfilter, en AI-klassifiserer som velger det trygge alternativet ved feil, og faste, menneskeskrevne krisesvar som aldri går gjennom en modell.",
         },
-        { title: "Verifiserte titler", desc: "Hver anbefaling sjekkes mot TMDB, Open Library og MusicBrainz, med omslag og lenker." },
+        { title: "Verifiserte titler", desc: "Bok- og musikkforslag sjekkes mot Open Library og MusicBrainz før de når deg." },
         { title: "Kreditter & kontoer", desc: "Gjestemodus i nettleseren, kontoer, kredittlommebok og betaling med Stripe." },
       ],
       highlights: [

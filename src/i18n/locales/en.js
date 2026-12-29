@@ -434,13 +434,13 @@ export default {
       year: "2026",
       description: "A conversational AI curator: tell it how you feel or what you just finished, and it recommends a film, a book, music or a play that fits the moment.",
       summary: "Not a search engine with a personality: the right art depends on the moment you're in, so Muza starts from how you feel, not from a list of genres.",
-      story: "Muza looks like a chat, but it does one thing. Write “I'm sad” and it won't throw a list at you: it acknowledges the feeling and asks whether you want to stay in it for a while or move out of it, and the answer changes the recommendation completely. It speaks Romanian, switches to English for visitors from abroad, and every title it suggests is checked against TMDB, Open Library and MusicBrainz, so it never recommends a book that doesn't exist.",
+      story: "Muza looks like a chat, but it does one thing. Write “I'm sad” and it won't throw a list at you: it acknowledges the feeling and asks whether you want to stay in it for a while or move out of it, and the answer changes the recommendation completely. It speaks Romanian, switches to English for visitors from abroad, and the books and music it suggests are checked against Open Library and MusicBrainz, so it never recommends a book that doesn't exist.",
       challenge: "An AI that talks with people about how they feel has to be safe by design. It must never pretend to be a therapist, it must not drift into politics or code, and in a real moment of risk the reply can't be left to a model that could be talked out of its instructions.",
       solution: "Every message goes through a server-side pipeline: a deterministic filter first, then a Gemini classifier at temperature 0 that fails closed, then routing. Crisis messages get a fixed, human-written text with Romanian helplines and no model is called; off-topic requests get a fixed refusal. Only on-topic messages reach the recommender, whose structured output is verified against real catalogues. Only Cloud Functions can write to Firestore, conversation content isn't logged, and a prepaid credit wallet with Stripe top-ups keeps costs under control.",
       deliverables: [
         { title: "Conversational curator", desc: "Films, books, music and theatre picked from your mood, with the “stay or move on?” question." },
         { title: "Safety layer", desc: "A regex pre-filter, a fail-closed AI classifier and fixed, human-written crisis replies that never pass through a model." },
-        { title: "Verified titles", desc: "Every recommendation is checked against TMDB, Open Library and MusicBrainz, with covers and links." },
+        { title: "Verified titles", desc: "Book and music suggestions are checked against Open Library and MusicBrainz before they reach you." },
         { title: "Credits & accounts", desc: "Guest mode in the browser, accounts, a credit wallet and Stripe payments." },
       ],
       highlights: [

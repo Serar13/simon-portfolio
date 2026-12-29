@@ -433,7 +433,7 @@ export default {
       year: "2026",
       description: "Un curator cultural conversațional: îi spui cum te simți sau ce ai terminat de citit, și îți recomandă un film, o carte, muzică sau o piesă de teatru potrivite momentului.",
       summary: "Nu e un motor de căutare cu personalitate: arta potrivită depinde de momentul în care ești, așa că Muza pornește de la ce simți, nu de la o listă de genuri.",
-      story: "Muza arată ca un chat, dar face un singur lucru. Dacă îi scrii „sunt trist”, nu îți aruncă o listă: îți validează starea și te întreabă dacă vrei să rămâi o vreme în ea sau să ieși din ea, iar răspunsul schimbă complet recomandarea. Vorbește română, trece pe engleză pentru vizitatorii din străinătate, iar fiecare titlu propus e verificat în TMDB, Open Library și MusicBrainz, ca să nu recomande niciodată o carte care nu există.",
+      story: "Muza arată ca un chat, dar face un singur lucru. Dacă îi scrii „sunt trist”, nu îți aruncă o listă: îți validează starea și te întreabă dacă vrei să rămâi o vreme în ea sau să ieși din ea, iar răspunsul schimbă complet recomandarea. Vorbește română, trece pe engleză pentru vizitatorii din străinătate, iar cărțile și muzica propuse sunt verificate în Open Library și MusicBrainz, ca să nu recomande niciodată o carte care nu există.",
       challenge: "Un AI care vorbește cu oamenii despre cum se simt trebuie să fie sigur prin construcție. Nu are voie să pretindă că e terapeut, nu are voie să alunece în politică sau cod, iar într-un moment real de risc răspunsul nu poate fi lăsat unui model care ar putea fi convins să-și ignore instrucțiunile.",
       solution: "Fiecare mesaj trece printr-o conductă pe server: întâi un filtru determinist, apoi un clasificator Gemini cu temperatura 0 care, la eroare, alege varianta sigură, apoi rutarea. Mesajele de criză primesc un text fix, scris de om, cu liniile de ajutor din România, fără să fie apelat vreun model; cererile din afara subiectului primesc un refuz fix. Doar mesajele relevante ajung la recomandări, iar rezultatul structurat e verificat în cataloage reale. Doar Cloud Functions pot scrie în Firestore, conținutul conversațiilor nu e logat, iar un portofel de credite cu reîncărcare prin Stripe ține costurile sub control.",
       deliverables: [
@@ -442,7 +442,7 @@ export default {
           title: "Strat de siguranță",
           desc: "Prefiltru regex, clasificator AI care alege varianta sigură la eroare și răspunsuri de criză fixe, scrise de om, care nu trec niciodată printr-un model.",
         },
-        { title: "Titluri verificate", desc: "Fiecare recomandare e verificată în TMDB, Open Library și MusicBrainz, cu coperți și linkuri." },
+        { title: "Titluri verificate", desc: "Cărțile și muzica recomandate sunt verificate în Open Library și MusicBrainz înainte să ajungă la tine." },
         { title: "Credite & conturi", desc: "Mod vizitator în browser, conturi, portofel de credite și plăți prin Stripe." },
       ],
       highlights: [

@@ -379,7 +379,7 @@ export default {
       year: "2026",
       description: "Ein KI-Kurator zum Chatten: Sag ihm, wie du dich fühlst oder was du gerade beendet hast, und er empfiehlt einen Film, ein Buch, Musik oder ein Theaterstück, das zum Moment passt.",
       summary: "Keine Suchmaschine mit Persönlichkeit: Welche Kunst passt, hängt vom Moment ab, deshalb beginnt Muza bei deinem Gefühl, nicht bei einer Liste von Genres.",
-      story: "Muza sieht aus wie ein Chat, macht aber genau eine Sache. Schreibst du „Ich bin traurig“, wirft sie dir keine Liste hin: Sie nimmt das Gefühl ernst und fragt, ob du noch eine Weile darin bleiben oder herauskommen möchtest, und die Antwort verändert die Empfehlung komplett. Sie spricht Rumänisch, wechselt für Besucher aus dem Ausland ins Englische, und jeder vorgeschlagene Titel wird bei TMDB, Open Library und MusicBrainz geprüft, damit sie nie ein Buch empfiehlt, das es nicht gibt.",
+      story: "Muza sieht aus wie ein Chat, macht aber genau eine Sache. Schreibst du „Ich bin traurig“, wirft sie dir keine Liste hin: Sie nimmt das Gefühl ernst und fragt, ob du noch eine Weile darin bleiben oder herauskommen möchtest, und die Antwort verändert die Empfehlung komplett. Sie spricht Rumänisch, wechselt für Besucher aus dem Ausland ins Englische, und vorgeschlagene Bücher und Musik werden bei Open Library und MusicBrainz geprüft, damit sie nie ein Buch empfiehlt, das es nicht gibt.",
       challenge: "Eine KI, die mit Menschen darüber spricht, wie es ihnen geht, muss von Grund auf sicher sein. Sie darf nie vorgeben, Therapeutin zu sein, darf nicht in Politik oder Code abdriften, und in einem echten Risikomoment darf die Antwort nicht einem Modell überlassen werden, das man zum Ignorieren seiner Anweisungen überreden könnte.",
       solution: "Jede Nachricht durchläuft eine serverseitige Pipeline: zuerst ein deterministischer Filter, dann ein Gemini-Klassifikator mit Temperatur 0, der im Fehlerfall die sichere Seite wählt, dann das Routing. Krisennachrichten erhalten einen festen, von Menschen geschriebenen Text mit rumänischen Hilfetelefonen, ohne dass ein Modell aufgerufen wird; themenfremde Anfragen eine feste Absage. Nur passende Nachrichten erreichen die Empfehlung, deren strukturierte Ausgabe gegen echte Kataloge geprüft wird. Nur Cloud Functions dürfen in Firestore schreiben, Gesprächsinhalte werden nicht geloggt, und ein Guthaben-Wallet mit Stripe-Aufladung hält die Kosten im Griff.",
       deliverables: [
@@ -388,7 +388,7 @@ export default {
           title: "Sicherheitsschicht",
           desc: "Regex-Vorfilter, ein KI-Klassifikator, der im Zweifel sicher entscheidet, und feste, von Menschen geschriebene Krisenantworten, die nie durch ein Modell laufen.",
         },
-        { title: "Geprüfte Titel", desc: "Jede Empfehlung wird bei TMDB, Open Library und MusicBrainz geprüft, mit Covern und Links." },
+        { title: "Geprüfte Titel", desc: "Buch- und Musikempfehlungen werden bei Open Library und MusicBrainz geprüft, bevor sie dich erreichen." },
         { title: "Guthaben & Konten", desc: "Gastmodus im Browser, Konten, ein Guthaben-Wallet und Zahlungen über Stripe." },
       ],
       highlights: [

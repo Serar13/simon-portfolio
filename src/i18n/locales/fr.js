@@ -379,7 +379,7 @@ export default {
       year: "2026",
       description: "Un curateur IA conversationnel : dites-lui ce que vous ressentez ou ce que vous venez de finir, et il vous recommande un film, un livre, de la musique ou une pièce de théâtre adaptés au moment.",
       summary: "Pas un moteur de recherche avec de la personnalité : l'œuvre juste dépend du moment que vous vivez, alors Muza part de ce que vous ressentez, pas d'une liste de genres.",
-      story: "Muza ressemble à un chat, mais ne fait qu'une chose. Écrivez « je suis triste » et elle ne vous jette pas une liste : elle accueille l'émotion et vous demande si vous voulez y rester un moment ou en sortir, et la réponse change complètement la recommandation. Elle parle roumain, passe à l'anglais pour les visiteurs étrangers, et chaque titre proposé est vérifié dans TMDB, Open Library et MusicBrainz, pour ne jamais recommander un livre qui n'existe pas.",
+      story: "Muza ressemble à un chat, mais ne fait qu'une chose. Écrivez « je suis triste » et elle ne vous jette pas une liste : elle accueille l'émotion et vous demande si vous voulez y rester un moment ou en sortir, et la réponse change complètement la recommandation. Elle parle roumain, passe à l'anglais pour les visiteurs étrangers, et les livres et la musique proposés sont vérifiés dans Open Library et MusicBrainz, pour ne jamais recommander un livre qui n'existe pas.",
       challenge: "Une IA qui parle aux gens de ce qu'ils ressentent doit être sûre par conception. Elle ne doit jamais se faire passer pour un thérapeute, ne doit pas dériver vers la politique ou le code, et face à un vrai risque la réponse ne peut pas être laissée à un modèle qu'on pourrait convaincre d'ignorer ses instructions.",
       solution: "Chaque message passe par un pipeline côté serveur : d'abord un filtre déterministe, puis un classifieur Gemini à température 0 qui, en cas d'erreur, choisit l'option sûre, puis le routage. Les messages de crise reçoivent un texte fixe, écrit par un humain, avec les lignes d'écoute roumaines, sans appeler aucun modèle ; les demandes hors sujet reçoivent un refus fixe. Seuls les messages pertinents atteignent le moteur de recommandation, dont la sortie structurée est vérifiée dans de vrais catalogues. Seules les Cloud Functions peuvent écrire dans Firestore, le contenu des conversations n'est pas journalisé, et un portefeuille de crédits rechargeable via Stripe maîtrise les coûts.",
       deliverables: [
@@ -388,7 +388,7 @@ export default {
           title: "Couche de sécurité",
           desc: "Préfiltre regex, classifieur IA qui choisit l'option sûre en cas d'erreur et réponses de crise fixes, écrites par un humain, qui ne passent jamais par un modèle.",
         },
-        { title: "Titres vérifiés", desc: "Chaque recommandation est vérifiée dans TMDB, Open Library et MusicBrainz, avec couvertures et liens." },
+        { title: "Titres vérifiés", desc: "Les livres et la musique recommandés sont vérifiés dans Open Library et MusicBrainz avant de vous parvenir." },
         { title: "Crédits & comptes", desc: "Mode invité dans le navigateur, comptes, portefeuille de crédits et paiements Stripe." },
       ],
       highlights: [

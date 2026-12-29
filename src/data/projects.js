@@ -189,7 +189,7 @@ export const projects = [
     previewUrl: "muza-scena.web.app",
     desktopImage: muzaWebHome,
     webOnly: true,
-    tech: ["AI Agent", "Gemini", "React", "Firebase", "Cloud Functions", "Stripe", "TMDB", "Open Library", "MusicBrainz"],
+    tech: ["AI Agent", "Gemini", "React", "Firebase", "Cloud Functions", "Stripe", "Open Library", "MusicBrainz"],
     links: { live: "https://muza-scena.web.app", github: "https://github.com/Serar13" },
     gallery: [
       { src: muzaWebHome, kind: "desktop" },

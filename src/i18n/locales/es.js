@@ -379,7 +379,7 @@ export default {
       year: "2026",
       description: "Un comisario cultural con IA para conversar: cuéntale cómo te sientes o qué acabas de terminar, y te recomienda una película, un libro, música o una obra de teatro que encajen con el momento.",
       summary: "No es un buscador con personalidad: el arte adecuado depende del momento en que estás, así que Muza parte de cómo te sientes, no de una lista de géneros.",
-      story: "Muza parece un chat, pero hace una sola cosa. Si le escribes «estoy triste», no te lanza una lista: reconoce lo que sientes y te pregunta si quieres quedarte un rato en ese estado o salir de él, y la respuesta cambia por completo la recomendación. Habla rumano, cambia al inglés para los visitantes extranjeros, y cada título que propone se comprueba en TMDB, Open Library y MusicBrainz, para no recomendar nunca un libro que no existe.",
+      story: "Muza parece un chat, pero hace una sola cosa. Si le escribes «estoy triste», no te lanza una lista: reconoce lo que sientes y te pregunta si quieres quedarte un rato en ese estado o salir de él, y la respuesta cambia por completo la recomendación. Habla rumano, cambia al inglés para los visitantes extranjeros, y los libros y la música que propone se comprueban en Open Library y MusicBrainz, para no recomendar nunca un libro que no existe.",
       challenge: "Una IA que habla con la gente sobre cómo se siente tiene que ser segura desde el diseño. Nunca debe hacerse pasar por terapeuta, no puede desviarse hacia la política o el código, y en un momento de riesgo real la respuesta no puede quedar en manos de un modelo al que se podría convencer de ignorar sus instrucciones.",
       solution: "Cada mensaje pasa por un pipeline en el servidor: primero un filtro determinista, luego un clasificador Gemini a temperatura 0 que, ante un error, elige la opción segura, y después el enrutado. Los mensajes de crisis reciben un texto fijo, escrito por una persona, con las líneas de ayuda de Rumanía, sin llamar a ningún modelo; las peticiones fuera de tema reciben un rechazo fijo. Solo los mensajes pertinentes llegan al recomendador, cuya salida estructurada se verifica en catálogos reales. Solo las Cloud Functions pueden escribir en Firestore, el contenido de las conversaciones no se registra y un monedero de créditos recargable con Stripe mantiene los costes bajo control.",
       deliverables: [
@@ -388,7 +388,7 @@ export default {
           title: "Capa de seguridad",
           desc: "Prefiltro regex, un clasificador de IA que ante un error elige la opción segura y respuestas de crisis fijas, escritas por personas, que nunca pasan por un modelo.",
         },
-        { title: "Títulos verificados", desc: "Cada recomendación se comprueba en TMDB, Open Library y MusicBrainz, con portadas y enlaces." },
+        { title: "Títulos verificados", desc: "Los libros y la música recomendados se comprueban en Open Library y MusicBrainz antes de llegar a ti." },
         { title: "Créditos & cuentas", desc: "Modo invitado en el navegador, cuentas, monedero de créditos y pagos con Stripe." },
       ],
       highlights: [
